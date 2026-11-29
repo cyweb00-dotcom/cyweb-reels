@@ -1,2 +1,4 @@
 templates/laptop-16x9/sfx_?.wav
 templates/laptop-16x9/music_?.wav
+__pycache__/
+sfx_mix.wav
