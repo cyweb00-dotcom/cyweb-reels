@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="lib3.js"></script><script src="wa_path.js"></script><script src="ui5.js"></script><link rel="stylesheet" href="base5.css"><style>
+.grid{position:absolute;left:-200px;top:-200px;width:2400px;height:1500px;background-image:linear-gradient(rgba(3,23,63,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(3,23,63,.045) 1px,transparent 1px);background-size:64px 64px}
+.mask{position:absolute;left:0;right:0;overflow:hidden;text-align:center;padding-bottom:10px}
+.mask>div{font-family:"Inter Display";font-size:100px;font-weight:800;letter-spacing:-4px;line-height:1.08;color:#03173F}
+#hlogo{position:absolute;left:900px;top:120px;width:120px;opacity:0}
+#steps{position:absolute;left:310px;top:34px;width:1300px;height:90px;opacity:0}
+#steps .ln{position:absolute;left:30px;top:27px;width:1240px;height:4px;border-radius:2px;background:#e3e9f2}
+#steps .lf{position:absolute;left:30px;top:27px;width:0;height:4px;border-radius:2px;background:#0058F3}
+.st{position:absolute;top:0;width:300px;margin-left:-150px;text-align:center}
+.st .n{width:58px;height:58px;margin:0 auto;border-radius:50%;background:#fff;border:3px solid #d5deea;color:#9aa8bd;font-size:24px;font-weight:800;line-height:52px;display:flex;align-items:center;justify-content:center}
+.st .tt{margin-top:8px;font-size:22px;font-weight:700;color:#9aa8bd;white-space:nowrap}
+.hlb{position:absolute;border:3px solid #0058F3;border-radius:16px;box-shadow:0 0 0 6px rgba(0,88,243,.15);opacity:0;pointer-events:none;z-index:8}
+#notes{z-index:3}
+.skb{position:absolute;background:#eef1f5;border-radius:8px}
+#toast{position:absolute;right:30px;top:84px;width:270px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(3,23,63,.2);display:flex;gap:10px;align-items:center;opacity:0;z-index:9}
+</style></head><body><div id="s">
+ <div id="bg"><div class="grid" id="grid"></div><div style="position:absolute;left:1400px;top:-250px;width:800px;height:800px;border-radius:50%;background:rgba(0,88,243,.08);filter:blur(60px)"></div><div style="position:absolute;left:-250px;top:650px;width:700px;height:700px;border-radius:50%;background:rgba(61,155,255,.08);filter:blur(60px)"></div></div>
+ <div id="cam"></div>
+ <div id="ov">
+  <img id="hlogo" src="assets/logo.png">
+  <div class="mask" style="top:330px"><div id="t1">This is how we build</div></div>
+  <div class="mask" style="top:445px"><div id="t2" style="font-weight:300">a website for <span style="font-weight:800;color:#0058F3">your business.</span></div></div>
+  <div id="topband" style="position:absolute;left:0;top:0;width:1920px;height:190px;background:linear-gradient(180deg,#fff 62%,rgba(255,255,255,0));opacity:0"></div>
+  <div id="steps"><div class="ln"></div><div class="lf" id="lf"></div></div>
+  <div id="fade" style="position:absolute;left:0;top:880px;width:1920px;height:200px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
+  <div id="subs"><div class="pill"></div></div>
+  <img id="wm" src="assets/logo.png">
+ </div>
+</div>
+<script>
+const O=0.3, L=[
+ {s:0+O,e:2.33+O,text:'This is how we build a website for your business.',hide:true},
+ {s:2.87+O,e:6.30+O,text:'Step one: we learn what you do, and who your customers are.'},
+ {s:6.83+O,e:10.02+O,text:'Step two: we design a clean, modern website,'},
+ {s:10.02+O,e:13.83+O,text:'with your real photos, your services, and your contact details.'},
+ {s:14.26+O,e:18.50+O,text:'Step three: it looks great on every phone, tablet and laptop.'},
+ {s:18.95+O,e:21.39+O,text:'And step four: your customers can call you,'},
+ {s:21.56+O,e:24.34+O,text:'message you on WhatsApp, or book, in one tap.'},
+ {s:24.97+O,e:26.85+O,text:'Want a website like this for your business?',hide:true},
+ {s:27.18+O,e:30.05+O,text:"Send us a DM or leave a comment, and we'll contact you.",hide:true}], END=30.05+O;
+const T=L.map(l=>l.s);
+const $=id=>document.getElementById(id);
+// stepper
+const SN=['Discover','Design','Every device','One-tap contact'];
+SN.forEach((n,i)=>$('steps').insertAdjacentHTML('beforeend',`<div class="st" id="stp${i}" style="left:${30+i*413}px"><div class="n">${i+1}</div><div class="tt">${n}</div></div>`));
+const STEP=[T[1],T[2],T[4],T[5],T[7]];
+const cam=$('cam');
+const {lap,scr}=U.laptop(cam);
+const R=U.desktop(scr,{});
+R.page.innerHTML=U.siteHTML(); R.page.style.height='1250px';
+const appName=scr.querySelector('.mbar span');
+// skeleton (wireframe) shown before the design fills in
+R.pg.insertAdjacentHTML('beforeend',`<div id="skel" style="position:absolute;inset:0;background:#fff;z-index:4;opacity:0">
+ <div class="skb" style="left:36px;top:16px;width:150px;height:32px"></div><div class="skb" style="left:740px;top:13px;width:144px;height:38px;border-radius:19px"></div>
+ <div class="skb" style="left:36px;top:92px;width:140px;height:22px"></div><div class="skb" style="left:36px;top:130px;width:420px;height:44px"></div><div class="skb" style="left:36px;top:184px;width:360px;height:44px"></div>
+ <div class="skb" style="left:36px;top:290px;width:400px;height:14px"></div><div class="skb" style="left:36px;top:314px;width:300px;height:14px"></div>
+ <div class="skb" style="left:36px;top:352px;width:160px;height:48px;border-radius:24px"></div><div class="skb" style="left:208px;top:352px;width:130px;height:48px;border-radius:24px"></div>
+ <div class="skb" style="left:500px;top:88px;width:384px;height:312px;border-radius:22px"></div>
+ <div class="skb" style="left:36px;top:440px;width:870px;height:160px;border-radius:18px"></div></div>
+ <div id="toast"><div class="chk" style="background:#22c55e">${U.I.check}</div><div><div style="font-size:14px;font-weight:700">Booking request sent</div><div style="font-size:12px;color:#4a5b76">Example Studio will confirm</div></div></div>`);
+// macOS Notes window with the project brief (step one)
+const BR=['Hair salon in Cyprus','Services: cut, colour, styling','Customers: locals of all ages','Goal: more online bookings'];
+scr.querySelector('.win').insertAdjacentHTML('afterend',`<div class="win" id="notes">
+ <div style="position:absolute;left:0;top:0;width:200px;height:496px;background:#f2f2f4;border-right:1px solid #e0e0e4">
+  <div class="tl" style="left:16px;background:#ff5f57"></div><div class="tl" style="left:36px;background:#febc2e"></div><div class="tl" style="left:56px;background:#28c840"></div>
+  <div style="position:absolute;left:18px;top:58px;font-size:11px;font-weight:700;color:#9a9aa0">iCloud</div>
+  ${['All iCloud','Notes','Clients','Ideas'].map((x,i)=>`<div style="position:absolute;left:10px;top:${78+i*30}px;width:180px;height:26px;border-radius:6px;${i==2?'background:#dcdce1;':''}font-size:13px;line-height:26px;padding-left:30px;color:#1d1d1f"><svg style="position:absolute;left:8px;top:6px" width="14" height="14" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z" fill="none" stroke="#e8a400" stroke-width="2"/></svg>${x}</div>`).join('')}</div>
+ <div style="position:absolute;left:200px;top:0;width:250px;height:496px;background:#fbfbfc;border-right:1px solid #ececf0">
+  <div style="position:absolute;left:16px;top:16px;font-size:15px;font-weight:700;color:#1d1d1f">Clients</div>
+  ${[['Example Studio','Website brief'],['Café Ideas','Menu and photos'],['Meeting notes','Next steps']].map((x,i)=>`<div style="position:absolute;left:8px;top:${50+i*62}px;width:234px;height:56px;border-radius:8px;${i==0?'background:#fde68a;':''}padding:8px 12px"><div style="font-size:13px;font-weight:700;color:#1d1d1f">${x[0]}</div><div style="font-size:12px;color:#6e6e73;margin-top:3px">${x[1]}</div></div>`).join('')}</div>
+ <div style="position:absolute;left:450px;top:0;width:470px;height:496px;background:#fff;padding:26px 30px;color:#1d1d1f">
+  <div style="font-size:12px;color:#9a9aa0;text-align:center">Today at 10:24</div>
+  <div style="font-size:30px;font-weight:800;margin-top:14px;letter-spacing:-.5px">Example Studio</div>
+  <div style="font-size:16px;color:#6e6e73;margin-top:4px">Website brief</div>
+  ${BR.map((b,i)=>`<div style="font-size:19px;margin-top:${i?12:22}px;display:flex;gap:10px"><span style="color:#e8a400">•</span><span id="br${i}"></span></div>`).join('')}
+ </div></div>`);
+const notes=$('notes'), safari=scr.querySelector('.win');
+const pcEl=$('pc');
+pcEl.insertAdjacentHTML('beforeend',`<div class="hlb" id="hP" style="left:488px;top:76px;width:408px;height:336px"></div><div class="hlb" id="hS" style="left:24px;top:428px;width:872px;height:196px"></div><div class="hlb" id="hC" style="left:512px;top:984px;width:384px;height:194px"></div>`);
+const ipad=U.ipad(cam,1490,330), droid=U.android(cam,1905,350);
+[1,2,3].forEach(i=>{$('ph'+i).style.opacity=1;$('st'+i).style.opacity=0;});
+const scur=U.cursor(scr);
+const ec=U.endCard($('ov'),'Want a website like this?');
+function scrollY(t){const a=E(P(t,11.5,12.1)),b=E(P(t,12.7,13.3));return 300*a*(1-b)+806*b;}
+const VC={x:960,y:560,s:.95,cx:960,cy:560};
+const KF=[{t:0,x:960,y:600,s:.95,cx:960,cy:560},{t:3.0,x:960,y:600,s:.95,cx:960,cy:560},{t:3.8,...VC},{t:4.2,...VC},{t:4.9,x:1185,y:470,s:1.55,cx:960,cy:575},{t:6.8,x:1185,y:470,s:1.55,cx:960,cy:575},{t:7.5,...VC},
+ {t:10.3,...VC},{t:10.9,x:1192,y:552,s:1.5,cx:960,cy:575},{t:11.5,x:1192,y:552,s:1.5,cx:960,cy:575},{t:12.0,x:950,y:534,s:1.4,cx:960,cy:575},{t:12.6,x:950,y:534,s:1.4,cx:960,cy:575},{t:13.2,x:1204,y:583,s:1.6,cx:960,cy:575},{t:14.3,x:1204,y:583,s:1.6,cx:960,cy:575},
+ {t:15.1,x:1320,y:560,s:.78,cx:960,cy:540},{t:18.9,x:1320,y:560,s:.78,cx:960,cy:540},{t:19.7,x:1204,y:583,s:1.6,cx:960,cy:575},{t:24.6,x:1204,y:583,s:1.6,cx:960,cy:575},{t:25.2,...VC}];
+function hl(id,t,a,b){const e=$(id);const k=E(P(t,a,a+.35)),o=1-E(P(t,b,b+.3));e.style.opacity=t<a?0:k*o;e.style.transform=`scale(${1.05-.05*k})`;}
+function pulse(el,t,a){const k=P(t,a,a+.6);el.style.transform=(t>=a&&t<a+.6)?`scale(${1+.12*Math.sin(k*Math.PI)})`:'scale(1)';el.style.boxShadow=(t>=a&&t<a+.8)?`0 0 0 ${6*Math.sin(Math.min(1,P(t,a,a+.8))*Math.PI)}px rgba(0,88,243,.35)`:'none';}
+const cbtn=[...$('contact').querySelectorAll('div[style*="flex:"]')];
+function frame(t){
+  $('grid').style.transform=`translate(${-(t*18)%64}px,${-(t*10)%64}px)`;
+  // ---- hook: logo + title ----
+  const hl0=E(P(t,.1,.6)); $('hlogo').style.opacity=hl0*(1-E(P(t,2.6,3.0))); $('hlogo').style.transform=`translateY(${(1-hl0)*20}px)`;
+  const tk1=E(P(t,.25,.75)), tk2=E(P(t,.55,1.05)), tx=E(P(t,2.55,2.95));
+  $('t1').style.transform=`translateY(${(1-tk1)*110-tx*110}%)`; $('t2').style.transform=`translateY(${(1-tk2)*110-tx*110}%)`;
+  // ---- stepper ----
+  const sv=E(P(t,2.8,3.3)), sx=E(P(t,24.7,25.1)); $('steps').style.opacity=sv*(1-sx); $('topband').style.opacity=sv*(1-sx); $('steps').style.transform=`translateY(${(1-sv)*-30}px)`;
+  let cur=-1; for(let i=0;i<4;i++) if(t>=STEP[i]) cur=i;
+  for(let i=0;i<4;i++){const st=$("stp"+i),n=st.querySelector('.n'),tt=st.querySelector('.tt');
+    const done=i<cur, act=i==cur;
+    n.style.background=done||act?'#0058F3':'#fff'; n.style.borderColor=done||act?'#0058F3':'#d5deea'; n.style.color=done||act?'#fff':'#9aa8bd';
+    n.innerHTML=done?U.I.check.replace('width="16" height="16"','width="26" height="26"'):String(i+1);
+    tt.style.color=act?'#03173F':(done?'#4a5b76':'#9aa8bd');
+    const k=act?EB(P(t,STEP[i],STEP[i]+.5)):1; n.style.transform=`scale(${act?(.85+.15*k)*1.08:1})`;}
+  const prog=cur<0?0:(cur+Math.min(1,P(t,STEP[cur],STEP[cur+1]||END)))/4; $('lf').style.width=(1240*Math.min(1,prog*4/3>1?1:prog*4/3))+'px';
+  // ---- laptop ----
+  const lk=EIO(P(t,2.7,3.6)); lap.style.opacity=t<2.7?0:1-E(P(t,24.7,25.1));
+  lap.style.transform=t<3.6?`perspective(2200px) translateY(${(1-lk)*620}px) rotateX(${(1-lk)*22}deg)`:(t>=24.7?`translateY(${E(P(t,24.7,25.1))*320}px)`:'none');
+  // step 1: Notes brief typed line by line
+  const nv=1-E(P(t,7.0,7.5)); notes.style.opacity=nv; notes.style.transform=`scale(${1-.04*(1-nv)})`;
+  appName.textContent=t<7.2?'Notes':'Safari';
+  BR.forEach((b,i)=>{const a=4.3+i*.55;const n=Math.floor(clamp((t-a)*34,0,b.length));$('br'+i).textContent=b.slice(0,n);});
+  // step 2: Safari, wireframe, then the real design
+  const sk=E(P(t,7.9,8.2))*(1-E(P(t,9.0,9.6))); $('skel').style.opacity=sk;
+  U.addr(R,t,{text:'examplestudio.com',typeAt:7.3,cps:22,loadAt:8.15,loadDur:.6});
+  const ds=E(P(t,8.8,9.5)); R.page.style.opacity=t<7.9?0:ds; R.page.style.transform=`translateY(${(1-ds)*14}px)`;
+  R.page.style.top=(-scrollY(t))+'px';
+  hl('hP',t,10.55,11.5); hl('hS',t,12.1,12.7); hl('hC',t,13.35,14.3);
+  // step 3: tablet and Android phone join the laptop
+  const ti=E(P(t,14.7,15.4)), to=E(P(t,18.7,19.2)); ipad.style.transform=`translateX(${(1-ti)*700+to*700}px)`; ipad.style.opacity=(ti>0&&to<1)?1:0;
+  const di=E(P(t,15.0,15.7)); droid.style.transform=`translateX(${(1-di)*700+to*700}px)`; droid.style.opacity=(di>0&&to<1)?1:0;
+  // step 4: one tap to call, WhatsApp or book
+  hl('hC',t,19.8,24.6);
+  [[T[5]+1.0,0],[T[6]+.2,1],[T[6]+1.7,2]].forEach(([a,i])=>pulse(cbtn[i],t,a));
+  U.moveCursor(scur,t,[[22.3,560,300],[23.6,778,505],[24.0,778,505]],22.3,24.6,23.65);
+  const tt2=E(P(t,23.85,24.25)); $('toast').style.opacity=tt2*(1-E(P(t,24.6,24.9))); $('toast').style.transform=`translateY(${(1-tt2)*-14}px)`;
+  U.applyCam(cam,U.camAt(t,KF));
+  // ---- end card ----
+  U.endAnim(ec,t,24.95,T[8]);
+  $('wm').style.opacity=(t>3.2&&t<24.8)?1:0;
+  U.subs($('subs'),t,L,END);
+}
+window.frame=frame;
+</script></body></html>

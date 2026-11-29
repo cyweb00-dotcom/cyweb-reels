@@ -1,0 +1,245 @@
+window.U={};
+const I={ // simple line icons
+ lock:'<svg width="12" height="13" viewBox="0 0 12 13" style="vertical-align:-1px;margin-right:6px"><rect x="1" y="5.5" width="10" height="7" rx="1.8" fill="#6e6e73"/><path d="M3.3 5.5V4a2.7 2.7 0 0 1 5.4 0v1.5" fill="none" stroke="#6e6e73" stroke-width="1.5"/></svg>',
+ sidebar:'<svg class="ti" style="left:84px" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#6e6e73" stroke-width="1.7"/><path d="M9 5v14" stroke="#6e6e73" stroke-width="1.7"/></svg>',
+ back:'<svg class="ti" style="left:128px" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="#6e6e73" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ fwd:'<svg class="ti" style="left:160px;opacity:.4" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="#6e6e73" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ share:'<svg class="ti" style="left:700px" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M7 11H5v9h14v-9h-2" fill="none" stroke="#6e6e73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ plus:'<svg class="ti" style="left:744px" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#6e6e73" stroke-width="2" stroke-linecap="round"/></svg>',
+ tabs:'<svg class="ti" style="left:788px" viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="12" rx="2.5" fill="none" stroke="#6e6e73" stroke-width="1.7"/><path d="M8 4h9a3 3 0 0 1 3 3v9" fill="none" stroke="#6e6e73" stroke-width="1.7"/></svg>',
+ reload:'<svg width="14" height="14" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#6e6e73" stroke-width="2.4" stroke-linecap="round"/><path d="M17.5 3.5v4h-4" fill="none" stroke="#6e6e73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ wifi:'<svg width="16" height="12" viewBox="0 0 16 12" style="vertical-align:-1px"><path d="M1 4.2a10 10 0 0 1 14 0M3.4 6.6a6.5 6.5 0 0 1 9.2 0M5.8 9a3 3 0 0 1 4.4 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ batt:'<svg width="24" height="12" viewBox="0 0 24 12" style="vertical-align:-1px"><rect x=".7" y=".7" width="20" height="10.6" rx="3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14" height="7.2" rx="1.6" fill="#fff"/><rect x="22" y="4" width="1.6" height="4" rx=".8" fill="#fff" fill-opacity=".7"/></svg>',
+ cursor:'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M5 2.5l14 8.6-6.3 1.4 3.6 7.1-2.9 1.4-3.5-7.1L5 18.3z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+ check:'<svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ tickR:'<svg width="16" height="11" viewBox="0 0 16 11"><path d="M1 6l3 3L10 2M5.5 6l3 3L14.5 2" fill="none" stroke="#53bdeb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ tickG:'<svg width="16" height="11" viewBox="0 0 16 11"><path d="M1 6l3 3L10 2M5.5 6l3 3L14.5 2" fill="none" stroke="#8696a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+U.I=I;
+U.wa=(fill='#fff',size=22)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${fill}" d="${WA_PATH}"/></svg>`;
+// ---------- camera ----------
+U.camAt=(t,kf)=>{const d={x:960,y:540,s:1,cx:960,cy:540};
+  const f=o=>Object.assign({},d,o);
+  if(t<=kf[0].t) return f(kf[0]);
+  for(let i=0;i<kf.length-1;i++){const a=f(kf[i]),b=f(kf[i+1]);
+    if(t<=b.t){const k=EIO(P(t,a.t,b.t));const r={};['x','y','s','cx','cy'].forEach(q=>r[q]=a[q]+(b[q]-a[q])*k);return r;}}
+  return f(kf[kf.length-1]);};
+U.applyCam=(el,c)=>{el.style.transform=`translate(${c.cx}px,${c.cy}px) scale(${c.s}) translate(${-c.x}px,${-c.y}px)`;};
+// ---------- MacBook ----------
+U.laptop=(parent)=>{parent.insertAdjacentHTML('beforeend',`<div id="lap"><div id="shadow"></div><div id="base"><i></i></div><div id="lid"><div id="notch"><i></i></div><div id="scr"></div></div></div>`);
+  return {lap:parent.querySelector('#lap'),scr:parent.querySelector('#scr')};};
+// ---------- macOS + Safari ----------
+U.desktop=(scr,o={})=>{const app=o.app||'Safari';
+  scr.insertAdjacentHTML('beforeend',`<div class="wall"></div>
+  <div class="mbar"><span style="left:16px;font-weight:700">${app}</span><span style="left:76px">File</span><span style="left:114px">Edit</span><span style="left:152px">View</span><span style="left:196px">History</span><span style="left:258px">Bookmarks</span><span style="left:336px">Window</span><span style="left:400px">Help</span>
+   <span style="right:150px">${I.wifi}</span><span style="right:112px">${I.batt}</span><span style="right:14px">${o.time||'Wed 11:48 PM'}</span></div>
+  <div class="win"><div class="tb">
+     <div class="tl" style="left:16px;background:#ff5f57"></div><div class="tl" style="left:36px;background:#febc2e"></div><div class="tl" style="left:56px;background:#28c840"></div>
+     ${I.sidebar}${I.back}${I.fwd}
+     <div class="addr"><span class="u"></span><span style="position:absolute;right:10px;top:10px">${I.reload}</span><div class="pb"></div></div>
+     ${I.share}${I.plus}${I.tabs}
+   </div><div class="pg"><div class="page"></div></div></div>
+  <div class="dock">
+    <div class="di" style="background:#fff"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="#3f8cff"/><path d="M8 9h.01M16 9h.01M8 15c2.5 2 5.5 2 8 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="di" style="background:linear-gradient(#5ac8fa,#0a84ff)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M15.5 8.5l-2.2 5-4.8 1.9 2.2-5z" fill="#fff"/></svg></div>
+    <div class="di" style="background:#25D366">${U.wa('#fff',20)}</div>
+    <div class="di" style="background:#fff"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="#fff" stroke="#ff3b30" stroke-width="1.5"/><path d="M4 9h16" stroke="#ff3b30" stroke-width="3"/><text x="12" y="18" font-size="7" text-anchor="middle" fill="#111" font-family="Inter">29</text></svg></div>
+    <div class="di" style="background:linear-gradient(#a2a2a7,#6e6e73)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg></div>
+  </div><div id="glare"></div>`);
+  const q=s=>scr.querySelector(s);
+  return {win:q('.win'),u:q('.addr .u'),pb:q('.addr .pb'),pg:q('.pg'),page:q('.page'),dock:q('.dock')};};
+U.addr=(r,t,o)=>{ // o: text, typeAt (null = already loaded), cps, loadAt, loadDur
+  const cps=o.cps||17, la=o.loadAt, ld=o.loadDur||.8;
+  if(o.typeAt!=null && t<o.typeAt){r.u.style.left='14px';r.u.style.transform='none';r.u.style.color='#8e8e93';r.u.innerHTML='Search or enter website name';}
+  else if(o.typeAt!=null && t<la){const n=Math.floor(clamp((t-o.typeAt)*cps,0,o.text.length));r.u.style.left='14px';r.u.style.transform='none';r.u.style.color='#1d1d1f';
+    r.u.innerHTML=o.text.slice(0,n)+`<span class="caret" style="opacity:${(Math.floor(t*3)%2||n<o.text.length)?1:0}"></span>`;}
+  else {r.u.style.left='50%';r.u.style.transform='translateX(-50%)';r.u.style.color='#1d1d1f';r.u.innerHTML=I.lock+o.text;}
+  const k=E(P(t,la,la+ld)); r.pb.style.width=(k*100)+'%'; r.pb.style.opacity=(t>=la&&t<la+ld+.2)?1:0;};
+U.mnotif=(scr,o)=>{scr.insertAdjacentHTML('beforeend',`<div class="mnotif"><div class="ai">${U.wa('#fff',22)}</div><div><b>${o.title}</b><div class="nt">${o.body}</div></div><small>now</small></div>`);return scr.lastElementChild;};
+U.notifAnim=(el,t,a,hold=2.4)=>{if(t<a){el.style.opacity=0;return;}const k=E(P(t,a,a+.45)),o=1-E(P(t,a+hold,a+hold+.4));el.style.opacity=Math.min(k,o);el.style.transform=`translateX(${(1-k)*60}px)`;};
+U.cursor=(host)=>{host.insertAdjacentHTML('beforeend',`<div class="cur">${I.cursor}</div><div class="ring"></div>`);const r=host.lastElementChild;return {c:r.previousElementSibling,r:r};};
+U.moveCursor=(cu,t,kf,a,b,clickAt)=>{placeCursor(cu.c,t,kf,a,b);
+  if(clickAt!=null){const l=kf[kf.length-1];ring(cu.r,t,clickAt,l[1],l[2],.5);
+    cu.c.style.transform=(t>=clickAt&&t<clickAt+.15)?'scale(.85)':'scale(1)';}};
+// ---------- subtitles (karaoke) ----------
+U.subs=(host,t,L,END)=>{let k=-1;for(let i=0;i<L.length;i++) if(t>=L[i].s) k=i;
+  const pill=host.querySelector('.pill');
+  if(k<0||L[k].hide||t>(L[k+1]?L[k+1].s:END+.5)){host.style.opacity=0;return;}
+  const line=L[k];
+  if(host.dataset.k!=String(k)){host.dataset.k=String(k);
+    pill.innerHTML=line.text.split(' ').map(w=>`<span class="w">${w} </span>`).join('');}
+  const ws=[...pill.querySelectorAll('.w')];const tot=line.text.replace(/ /g,'').length;let cum=0;
+  ws.forEach(w=>{const st=line.s+(line.e-line.s)*cum/tot;cum+=w.textContent.trim().length;
+    const nx=line.s+(line.e-line.s)*cum/tot;
+    w.style.color= t<st?'rgba(3,23,63,.28)':(t<nx+.05?'#0058F3':'#03173F');});
+  const a=E(P(t,line.s-.05,line.s+.25)); const nxs=L[k+1]?L[k+1].s:END+.5; const o=1-E(P(t,nxs-.2,nxs));
+  host.style.opacity=Math.min(a,o); host.style.transform=`translateY(${(1-a)*14}px)`;};
+// ---------- sites ----------
+U.siteHTML=()=>`
+<div id="ann" style="position:absolute;left:0;top:0;width:920px;height:34px;background:#0058F3;color:#fff;font-size:14px;font-weight:600;line-height:34px;text-align:center;transform:translateY(-34px)">New: now open on Sundays <span style="opacity:.8;font-weight:500">· Updated today</span></div>
+<div id="pc" style="position:absolute;left:0;top:0;width:920px;height:1250px;background:#fff;color:#03173F">
+ <div style="position:absolute;left:0;top:0;width:920px;height:64px;border-bottom:1px solid #eef1f6;background:rgba(255,255,255,.96)">
+  <div style="position:absolute;left:36px;top:16px;width:32px;height:32px;border-radius:10px;background:#03173F;color:#fff;font-size:13px;font-weight:800;line-height:32px;text-align:center">ES</div>
+  <div style="position:absolute;left:78px;top:20px;font-weight:800;font-size:18px;letter-spacing:-.3px">Example Studio</div>
+  <div style="position:absolute;left:420px;top:23px;font-size:14px;color:#4a5b76;font-weight:500">Services</div>
+  <div style="position:absolute;left:500px;top:23px;font-size:14px;color:#4a5b76;font-weight:500">Gallery</div>
+  <div style="position:absolute;left:574px;top:23px;font-size:14px;color:#4a5b76;font-weight:500">Find us</div>
+  <div id="bNav" style="position:absolute;left:740px;top:13px;width:144px;height:38px;border-radius:19px;background:#0058F3;color:#fff;font-size:14px;font-weight:700;line-height:38px;text-align:center">Book a visit</div>
+ </div>
+ <div style="position:absolute;left:36px;top:92px;padding:5px 12px;border-radius:99px;background:#EAF2FF;color:#0058F3;font-size:12px;font-weight:700">Hair salon · Cyprus</div>
+ <div id="h1x" style="position:absolute;left:36px;top:126px;width:440px;font-size:44px;font-weight:800;letter-spacing:-1.4px;line-height:1.06">Hair, colour &amp; styling you'll love.</div>
+ <div style="position:absolute;left:36px;top:288px;width:420px;font-size:16px;color:#4a5b76;line-height:1.45">Friendly stylists, real results and online booking in seconds.</div>
+ <div id="bBook" style="position:absolute;left:36px;top:352px;width:160px;height:48px;border-radius:24px;background:#0058F3;color:#fff;font-weight:700;font-size:15px;line-height:48px;text-align:center;box-shadow:0 8px 20px rgba(0,88,243,.3)">Book a visit</div>
+ <div style="position:absolute;left:208px;top:352px;width:130px;height:48px;border-radius:24px;border:2px solid #03173F;font-weight:700;font-size:15px;line-height:44px;text-align:center">Call now</div>
+ <div style="position:absolute;left:500px;top:88px;width:384px;height:312px;border-radius:22px;background:url(assets/salon.jpg) center/cover"></div>
+ <div style="position:absolute;left:518px;top:330px;width:210px;height:54px;border-radius:14px;background:#fff;box-shadow:0 10px 24px rgba(3,23,63,.18);padding:8px 12px">
+   <div style="font-size:11px;color:#4a5b76;font-weight:600"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px"></span>Next free slot</div>
+   <div style="font-size:15px;font-weight:800;margin-top:2px">Today, 17:30</div></div>
+ <div style="position:absolute;left:36px;top:440px;font-size:26px;font-weight:800;letter-spacing:-.6px">Services</div>
+ ${[['Cut','Precise, modern cuts','M6 6l12 12M18 6L6 18'],['Colour','From natural to bold','M12 3c3 4 6 7 6 10a6 6 0 0 1-12 0c0-3 3-6 6-10z'],['Styling','For every occasion','M12 3l2.4 5.6L20 9.5l-4.3 3.8 1.2 5.9L12 16.4l-4.9 2.8 1.2-5.9L4 9.5l5.6-.9z']].map((s,i)=>`
+  <div style="position:absolute;left:${36+i*288}px;top:484px;width:270px;height:128px;border-radius:18px;background:#F4F9FF;padding:18px 20px">
+   <div style="width:36px;height:36px;border-radius:10px;background:#0058F3;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24"><path d="${s[2]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div style="font-size:18px;font-weight:800;margin-top:12px">${s[0]}</div><div style="font-size:13px;color:#4a5b76;margin-top:3px">${s[1]}</div></div>`).join('')}
+ <div style="position:absolute;left:36px;top:660px;font-size:26px;font-weight:800;letter-spacing:-.6px">Our work</div>
+ ${['salon','stylist','colour'].map((p,i)=>`
+  <div style="position:absolute;left:${36+i*288}px;top:706px;width:270px;height:200px;border-radius:18px;overflow:hidden;background:#e9edf3">
+   <div id="st${i+1}" style="position:absolute;inset:0;background:linear-gradient(135deg,#dfe4ec,#c7ced9)"><div style="position:absolute;left:0;right:0;top:78px;text-align:center;font-size:22px;font-weight:800;letter-spacing:6px;color:rgba(3,23,63,.25);transform:rotate(-12deg)">STOCK PHOTO</div></div>
+   <div id="ph${i+1}" style="position:absolute;inset:0;background:url(assets/${p}.jpg) center/cover;opacity:0"></div></div>`).join('')}
+ <div style="position:absolute;left:36px;top:950px;font-size:26px;font-weight:800;letter-spacing:-.6px">Find us</div>
+ <div style="position:absolute;left:36px;top:996px;width:470px;height:170px;border-radius:18px;overflow:hidden;background:#eef2f7">
+   <svg width="470" height="170" viewBox="0 0 470 170"><path d="M0 120 C120 100 200 140 470 90" stroke="#fff" stroke-width="14" fill="none"/><path d="M160 0 L210 170" stroke="#fff" stroke-width="10"/><path d="M0 40 L470 60" stroke="#fff" stroke-width="7"/><path d="M330 0 L300 170" stroke="#fff" stroke-width="7"/><rect x="40" y="62" width="90" height="40" rx="6" fill="#dde5ef"/><rect x="230" y="70" width="60" height="30" rx="6" fill="#dde5ef"/><rect x="360" y="100" width="80" height="50" rx="6" fill="#d4f0dc"/></svg>
+   <div id="pin" style="position:absolute;left:220px;top:52px;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0058F3;box-shadow:0 6px 16px rgba(0,88,243,.45)"><div style="position:absolute;left:9px;top:9px;width:12px;height:12px;border-radius:50%;background:#fff"></div></div></div>
+ <div id="contact" style="position:absolute;left:524px;top:996px;width:360px;height:170px;border-radius:18px;background:#03173F;color:#fff;padding:18px 20px">
+   <div style="font-size:13px;color:#9fb6e0;font-weight:600"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px"></span>Open today · 9:00 to 19:00</div>
+   <div style="font-size:19px;font-weight:800;margin-top:6px">Talk to us in one tap</div>
+   <div style="display:flex;gap:8px;margin-top:16px">
+    <div style="flex:1;height:40px;border-radius:20px;background:#fff;color:#03173F;font-size:13px;font-weight:700;line-height:40px;text-align:center">Call now</div>
+    <div style="flex:1.2;height:40px;border-radius:20px;background:#25D366;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px">${U.wa('#fff',16)}WhatsApp</div>
+    <div style="flex:1;height:40px;border-radius:20px;background:#0058F3;color:#fff;font-size:13px;font-weight:700;line-height:40px;text-align:center">Book online</div></div></div>
+ <div style="position:absolute;left:0;top:1196px;width:920px;height:54px;background:#03173F;color:#fff;font-size:13px;line-height:54px;text-align:center;opacity:.97">Built by the CYWEB team · cywebdev.com</div>
+</div>`;
+U.oldSiteHTML=()=>`
+<div style="position:absolute;inset:0;background:#d9d9d9 repeating-linear-gradient(45deg,#d4d4d4 0 4px,#dcdcdc 4px 8px)">
+ <div style="position:absolute;left:80px;top:10px;width:760px;height:600px;background:#fff;border:3px outset #bbb;font-family:'Liberation Serif','Times New Roman',serif;color:#000">
+  <div style="background:#000080;color:#ffff00;font-size:28px;font-weight:700;text-align:center;padding:8px 0">Welcome to Example Studio!!!</div>
+  <div style="background:#ffff99;color:#cc0000;font-size:13px;padding:3px 8px;white-space:nowrap;overflow:hidden"><span id="mq" style="display:inline-block">*** NEW *** We now do colour!!! *** Call us for more info *** NEW *** We now do colour!!! ***</span></div>
+  <div style="font-size:13px;padding:6px 10px"><u style="color:#0000ee">Home</u> | <u style="color:#0000ee">About us</u> | <u style="color:#0000ee">Services</u> | <u style="color:#551a8b">Gallery</u> | <u style="color:#0000ee">Contact</u></div>
+  <hr style="margin:2px 8px">
+  <div style="display:flex;gap:12px;padding:8px 10px">
+   <div style="width:210px;height:150px;flex:none;border:1px solid #888;background:#eee;font-size:11px;color:#555;padding:4px">&#9633; image1.jpg</div>
+   <div style="font-size:13px;line-height:1.35">We are a hair salon. We offer hair services, colour and more. For more information please call us during opening hours. We are open most days. Please see the contact page for our phone number and address. Thank you for visiting our website.<br><br><u style="color:#0000ee">Click here</u> to contact us.</div>
+  </div>
+  <div style="padding:4px 10px;font-size:12px">You are visitor number <span style="font-family:monospace;background:#000;color:#0f0;padding:0 4px">000342</span> &nbsp; Best viewed at 800x600</div>
+  <div style="margin:6px 10px;display:inline-block;padding:2px 10px;background:#ddd;border:2px outset #aaa;font-size:12px;font-family:Arial,sans-serif">Contact</div>
+ </div>
+</div>`;
+// ---------- WhatsApp Web (light, current layout) ----------
+U.waHTML=()=>`
+<div style="position:absolute;inset:0;background:#fff;color:#111b21;font-family:'Inter',sans-serif">
+ <div style="position:absolute;left:0;top:0;width:330px;height:444px;border-right:1px solid #e9edef">
+  <div style="position:absolute;left:18px;top:14px;font-size:21px;font-weight:700">Chats</div>
+  <svg style="position:absolute;left:262px;top:16px" width="20" height="20" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3" fill="none" stroke="#54656f" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <svg style="position:absolute;left:296px;top:16px" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="#54656f"/><circle cx="12" cy="12" r="1.8" fill="#54656f"/><circle cx="12" cy="19" r="1.8" fill="#54656f"/></svg>
+  <div style="position:absolute;left:14px;top:54px;width:302px;height:34px;border-radius:17px;background:#f0f2f5;font-size:13px;line-height:34px;color:#667781;padding-left:38px">Search<svg style="position:absolute;left:12px;top:9px" width="16" height="16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#667781" stroke-width="2"/><path d="M16 16l4 4" stroke="#667781" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div style="position:absolute;left:14px;top:98px;display:flex;gap:6px;font-size:12px;font-weight:600">
+   <span style="padding:5px 12px;border-radius:14px;background:#d9fdd3;color:#008069">All</span><span style="padding:5px 12px;border-radius:14px;background:#f0f2f5;color:#54656f">Unread</span><span style="padding:5px 12px;border-radius:14px;background:#f0f2f5;color:#54656f">Favourites</span><span style="padding:5px 12px;border-radius:14px;background:#f0f2f5;color:#54656f">Groups</span></div>
+  ${[['AM','Andreas M.','Hi, do you have a table for 2 tomorr...','11:48 pm',1,'#0058F3','prev','ptime','pbadge'],['MK','Maria K.','✓✓ See you on Friday','Yesterday',0,'#c2185b'],['NP','Nikos P.','Do you open on Sunday?','Yesterday',0,'#2e7d32'],['EL','Elena S.','✓✓ Thank you so much','Monday',0,'#6a1b9a']].map((c,i)=>`
+   <div style="position:absolute;left:0;top:${136+i*68}px;width:330px;height:68px;${i==0?'background:#f0f2f5':''}">
+    <div style="position:absolute;left:14px;top:11px;width:46px;height:46px;border-radius:50%;background:${c[5]};color:#fff;font-size:15px;font-weight:700;line-height:46px;text-align:center">${c[0]}</div>
+    <div style="position:absolute;left:72px;top:13px;font-size:15px;font-weight:600">${c[1]}</div>
+    <div ${c[6]?`id="${c[6]}"`:''} style="position:absolute;left:72px;top:36px;width:200px;font-size:13px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c[2]}</div>
+    <div ${c[7]?`id="${c[7]}"`:''} style="position:absolute;right:14px;top:14px;font-size:11px;color:${c[4]?'#1daa61':'#667781'};font-weight:${c[4]?600:400}">${c[3]}</div>
+    ${c[4]?`<div id="${c[8]}" style="position:absolute;right:14px;top:36px;width:20px;height:20px;border-radius:50%;background:#25D366;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center">1</div>`:''}
+    <div style="position:absolute;left:72px;right:0;bottom:0;height:1px;background:#f0f2f5"></div></div>`).join('')}
+ </div>
+ <div style="position:absolute;left:330px;top:0;width:590px;height:444px;background:#efeae2;overflow:hidden">
+  <div style="position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle at 10px 10px,rgba(0,0,0,.05) 2px,transparent 2.5px),radial-gradient(circle at 30px 34px,rgba(0,0,0,.04) 3px,transparent 3.5px);background-size:48px 48px"></div>
+  <div style="position:absolute;left:0;top:0;width:590px;height:58px;background:#f0f2f5;border-left:1px solid #e9edef">
+   <div style="position:absolute;left:14px;top:9px;width:40px;height:40px;border-radius:50%;background:#0058F3;color:#fff;font-size:14px;font-weight:700;line-height:40px;text-align:center">AM</div>
+   <div style="position:absolute;left:66px;top:10px;font-size:15px;font-weight:600">Andreas M.</div>
+   <div id="status" style="position:absolute;left:66px;top:31px;font-size:12px;color:#667781">online</div>
+   <svg style="position:absolute;left:510px;top:19px" width="20" height="20" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="#54656f" stroke-width="2"/><path d="M16 16l4 4" stroke="#54656f" stroke-width="2" stroke-linecap="round"/></svg>
+   <svg style="position:absolute;left:550px;top:19px" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="#54656f"/><circle cx="12" cy="12" r="1.8" fill="#54656f"/><circle cx="12" cy="19" r="1.8" fill="#54656f"/></svg></div>
+  <div id="msgs" style="position:absolute;left:0;top:58px;width:590px;height:324px;padding:10px 40px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;overflow:hidden">
+   <div style="align-self:center;padding:4px 10px;border-radius:7px;background:#fff;font-size:11px;color:#54656f;font-weight:600;margin-bottom:6px;box-shadow:0 1px .5px rgba(11,20,26,.13)">TODAY</div></div>
+  <div style="position:absolute;left:0;top:382px;width:590px;height:62px;background:#f0f2f5">
+   <svg style="position:absolute;left:16px;top:20px" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#54656f" stroke-width="2" stroke-linecap="round"/></svg>
+   <div style="position:absolute;left:50px;top:11px;width:484px;height:40px;border-radius:9px;background:#fff;font-size:14px;line-height:40px;color:#667781;padding-left:44px">Type a message<svg style="position:absolute;left:12px;top:10px" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#54656f" stroke-width="1.8"/><path d="M8.5 14.5c2 2 5 2 7 0" stroke="#54656f" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="#54656f"/><circle cx="15" cy="10" r="1.2" fill="#54656f"/></svg></div>
+   <svg style="position:absolute;left:548px;top:19px" width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#54656f"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#54656f" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></div>
+ </div>
+</div>`;
+U.bubble=(id,side,html,time,ticks)=>`<div class="rw ${side}" id="${id}" style="display:none;width:100%;justify-content:${side=='in'?'flex-start':'flex-end'}">
+ <div style="position:relative;max-width:340px;padding:6px 9px 5px 10px;border-radius:8px;${side=='in'?'background:#fff;border-top-left-radius:0':'background:#d9fdd3;border-top-right-radius:0'};font-size:15px;line-height:1.35;box-shadow:0 1px .5px rgba(11,20,26,.13)">
+  ${html}<span style="float:right;margin:6px 0 -4px 10px;font-size:11px;color:#667781;display:inline-flex;align-items:center;gap:3px">${time}${ticks?`<span class="tk">${I.tickG}</span>`:''}</span></div></div>`;
+// ---------- phones ----------
+U.mobileSite=(pfx)=>`
+<div style="position:relative;width:100%;height:100%;background:#fff;color:#03173F">
+ <div style="position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;background:#03173F;color:#fff;font-size:10px;font-weight:800;line-height:26px;text-align:center">ES</div>
+ <div style="position:absolute;left:48px;top:16px;font-size:14px;font-weight:800">Example Studio</div>
+ <svg style="position:absolute;right:14px;top:16px" width="20" height="18" viewBox="0 0 20 18"><path d="M2 3h16M2 9h16M2 15h16" stroke="#03173F" stroke-width="2" stroke-linecap="round"/></svg>
+ <div style="position:absolute;left:14px;top:50px;right:14px;height:130px;border-radius:14px;background:url(assets/salon.jpg) center/cover"></div>
+ <div style="position:absolute;left:14px;top:194px;right:14px;font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1.08">Hair, colour &amp; styling you'll love.</div>
+ <div style="position:absolute;left:14px;top:256px;right:14px;font-size:12px;color:#4a5b76;line-height:1.4">Friendly stylists, real results and online booking in seconds.</div>
+ <div id="${pfx}Book" style="position:absolute;left:14px;right:14px;top:300px;height:48px;border-radius:24px;background:#0058F3;color:#fff;font-size:15px;font-weight:700;line-height:48px;text-align:center;box-shadow:0 8px 18px rgba(0,88,243,.3)">Book a visit</div>
+ <div id="${pfx}Call" style="position:absolute;left:14px;right:14px;top:358px;height:48px;border-radius:24px;border:2px solid #03173F;font-size:15px;font-weight:700;line-height:44px;text-align:center">Call now</div>
+</div>`;
+U.android=(host,x,y)=>{host.insertAdjacentHTML('beforeend',`
+<div class="phone" id="android" style="position:absolute;left:${x}px;top:${y}px;width:270px;height:560px;border-radius:40px;background:#1b1c1f;padding:8px;box-shadow:0 30px 70px rgba(3,23,63,.3),inset 0 0 0 2px #3a3c42">
+ <div style="position:relative;width:254px;height:544px;border-radius:32px;overflow:hidden;background:#fff">
+  <div style="position:absolute;left:0;top:0;width:254px;height:28px;font-size:12px;font-weight:600;color:#202124"><span style="position:absolute;left:18px;top:7px">11:48</span>
+   <span style="position:absolute;right:16px;top:8px;display:flex;gap:4px;align-items:center"><svg width="12" height="11" viewBox="0 0 12 11"><path d="M1 10L11 1v9z" fill="#202124"/></svg><svg width="17" height="10" viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.5" fill="none" stroke="#202124" stroke-width="1.2"/><rect x="2.4" y="2.4" width="13" height="7.2" rx="1.4" fill="#202124"/></svg></span>
+   <div style="position:absolute;left:121px;top:8px;width:12px;height:12px;border-radius:50%;background:#111"></div></div>
+  <div style="position:absolute;left:0;top:28px;width:254px;height:50px;background:#fff;border-bottom:1px solid #eee">
+   <svg style="position:absolute;left:12px;top:15px" width="20" height="20" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linejoin="round"/></svg>
+   <div style="position:absolute;left:40px;top:8px;width:150px;height:34px;border-radius:17px;background:#f1f3f4;font-size:12px;line-height:34px;color:#202124;padding-left:28px;white-space:nowrap;overflow:hidden"><svg style="position:absolute;left:10px;top:11px" width="12" height="12" viewBox="0 0 24 24"><path d="M4 7h10M4 17h6M18 7h2M14 17h6" stroke="#5f6368" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.5" fill="none" stroke="#5f6368" stroke-width="2"/><circle cx="12" cy="17" r="2.5" fill="none" stroke="#5f6368" stroke-width="2"/></svg>examplestudio.com</div>
+   <div style="position:absolute;left:200px;top:15px;width:20px;height:20px;border:2px solid #5f6368;border-radius:5px;font-size:11px;font-weight:700;line-height:16px;text-align:center;color:#5f6368">1</div>
+   <svg style="position:absolute;left:228px;top:15px" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="#5f6368"/><circle cx="12" cy="12" r="2" fill="#5f6368"/><circle cx="12" cy="19" r="2" fill="#5f6368"/></svg></div>
+  <div style="position:absolute;left:0;top:78px;width:254px;height:446px;overflow:hidden">${U.mobileSite('a')}</div>
+  <div style="position:absolute;left:0;top:524px;width:254px;height:20px;background:#fff"><div style="position:absolute;left:87px;top:8px;width:80px;height:4px;border-radius:2px;background:#202124"></div></div>
+ </div></div>`);return host.querySelector('#android');};
+U.iphone=(host,x,y)=>{host.insertAdjacentHTML('beforeend',`
+<div class="phone" id="iphone" style="position:absolute;left:${x}px;top:${y}px;width:270px;height:560px;border-radius:48px;background:#121212;padding:9px;box-shadow:0 30px 70px rgba(3,23,63,.3),inset 0 0 0 2px #4a4a4e">
+ <div style="position:relative;width:252px;height:542px;border-radius:40px;overflow:hidden;background:#fff">
+  <div style="position:absolute;left:83px;top:10px;width:86px;height:25px;border-radius:13px;background:#000;z-index:3"></div>
+  <div style="position:absolute;left:0;top:0;width:252px;height:44px;font-size:13px;font-weight:600;color:#000"><span style="position:absolute;left:30px;top:15px">11:48</span>
+   <span style="position:absolute;right:22px;top:16px;display:flex;gap:4px;align-items:center"><svg width="16" height="10" viewBox="0 0 16 10"><rect x="0" y="6" width="3" height="4" rx="1" fill="#000"/><rect x="4.3" y="4" width="3" height="6" rx="1" fill="#000"/><rect x="8.6" y="2" width="3" height="8" rx="1" fill="#000"/><rect x="12.9" y="0" width="3" height="10" rx="1" fill="#000"/></svg><svg width="22" height="11" viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="3" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.6" fill="#000"/></svg></span></div>
+  <div style="position:absolute;left:0;top:44px;width:252px;height:400px;overflow:hidden">${U.mobileSite('i')}</div>
+  <div style="position:absolute;left:0;top:444px;width:252px;height:98px;background:rgba(249,249,251,.96);border-top:1px solid #e5e5ea">
+   <div style="position:absolute;left:12px;top:8px;width:228px;height:36px;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);font-size:13px;line-height:36px;text-align:center;color:#000"><span style="position:absolute;left:10px;font-size:12px;font-weight:600">AA</span>${I.lock}examplestudio.com<span style="position:absolute;right:10px;top:1px">${I.reload}</span></div>
+   <div style="position:absolute;left:0;top:52px;width:252px;display:flex;justify-content:space-around">
+    ${['M15 5l-7 7 7 7','M9 5l7 7-7 7','M12 3v12M8 7l4-4 4 4M7 11H5v9h14v-9h-2','M5 4h9a4 4 0 0 1 4 4v12l-5-3-5 3V4','M4 7h12v12H4zM8 4h12v12'].map((d,i)=>`<svg width="20" height="20" viewBox="0 0 24 24"><path d="${d}" fill="none" stroke="#0a84ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="${i==1?.35:1}"/></svg>`).join('')}</div>
+   <div style="position:absolute;left:86px;top:86px;width:80px;height:5px;border-radius:3px;background:#000"></div></div>
+ </div></div>`);return host.querySelector('#iphone');};
+// ---------- professional end card ----------
+U.endCard=(host,head)=>{host.insertAdjacentHTML('beforeend',`<div class="endcard" id="ec">
+ <div class="lg"><img src="assets/logo.png"><div class="shine"></div></div>
+ <div class="tagl">Websites for local businesses in Cyprus</div><div class="bar"></div>
+ <div class="head">${head}</div>
+ <div class="acts">
+  <div class="act" id="ea1"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z M10 13l11-10" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></i>Send us a DM</div>
+  <div class="act" id="ea2"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle class="dt" cx="9" cy="10.5" r="1.3" fill="#fff"/><circle class="dt" cx="12" cy="10.5" r="1.3" fill="#fff"/><circle class="dt" cx="15" cy="10.5" r="1.3" fill="#fff"/></svg></i>Leave a comment</div></div>
+ <div class="call">We'll contact you.</div>
+ <div class="site">cywebdev.com</div></div>`);return host.querySelector('#ec');};
+U.endAnim=(ec,t,a,ctaAt)=>{ // a = card start, ctaAt = when the voice says "send us a DM"
+  ec.style.opacity=t<a?0:E(P(t,a,a+.35));
+  const lg=ec.querySelector('.lg'),k=P(t,a+.1,a+.9);lg.style.opacity=E(k);lg.style.transform=`scale(${.75+.25*EB(k)})`;lg.style.filter=k<1?`blur(${(1-E(k))*12}px)`:'none';
+  ec.querySelector('.shine').style.backgroundPosition=`${100-E(P(t,a+.9,a+1.8))*100}% 0`;
+  const tg=E(P(t,a+.6,a+1.1));const tl=ec.querySelector('.tagl');tl.style.opacity=tg;tl.style.letterSpacing=(4+6*(1-tg))+'px';
+  ec.querySelector('.bar').style.transform=`scaleX(${E(P(t,a+.8,a+1.3))})`;
+  const h=ec.querySelector('.head'),hk=E(P(t,a+.9,a+1.4));h.style.opacity=hk;h.style.transform=`translateY(${(1-hk)*40}px)`;
+  ['ea1','ea2'].forEach((id,i)=>{const e=ec.querySelector('#'+id);const s=ctaAt+i*.45;const kk=P(t,s,s+.5);e.style.opacity=t<s?0:Math.min(1,kk*3);e.style.transform=`translateY(${(1-EB(kk))*40}px) scale(${.9+.1*EB(kk)})`;});
+  const plane=ec.querySelector('#ea1 svg');plane.style.transform=`translate(${Math.sin(t*3)*2}px,${-Math.abs(Math.sin(t*3))*2}px)`;
+  ec.querySelectorAll('#ea2 .dt').forEach((d,i)=>d.style.opacity=.35+.65*Math.max(0,Math.sin(t*6-i*.9)));
+  const c=E(P(t,ctaAt+1.3,ctaAt+1.8));const cl=ec.querySelector('.call');cl.style.opacity=c;cl.style.transform=`translateY(${(1-c)*20}px)`;
+  ec.querySelector('.site').style.opacity=E(P(t,ctaAt+1.6,ctaAt+2.1));};
+
+U.ipad=(host,x,y)=>{host.insertAdjacentHTML('beforeend',`
+<div class="phone" id="ipad" style="position:absolute;left:${x}px;top:${y}px;width:380px;height:520px;border-radius:30px;background:#141416;padding:12px;box-shadow:0 30px 70px rgba(3,23,63,.28),inset 0 0 0 2px #4a4a4e">
+ <div style="position:relative;width:356px;height:496px;border-radius:20px;overflow:hidden;background:#fff">
+  <div style="position:absolute;left:0;top:0;width:356px;height:22px;font-size:11px;font-weight:600;color:#000"><span style="position:absolute;left:16px;top:5px">11:48</span><span style="position:absolute;right:14px;top:6px"><svg width="20" height="10" viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="3" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.2"/><rect x="2.4" y="2.4" width="15" height="7.2" rx="1.6" fill="#000"/></svg></span></div>
+  <div style="position:absolute;left:0;top:22px;width:356px;height:40px;background:#f7f7f9;border-bottom:1px solid #e5e5ea">
+   <svg style="position:absolute;left:12px;top:11px" width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#0a84ff" stroke-width="1.8"/><path d="M9 5v14" stroke="#0a84ff" stroke-width="1.8"/></svg>
+   <div style="position:absolute;left:78px;top:7px;width:200px;height:26px;border-radius:8px;background:#e9e9ed;font-size:11px;line-height:26px;text-align:center;color:#000">${I.lock}examplestudio.com</div>
+   <svg style="position:absolute;right:12px;top:11px" width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#0a84ff" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div style="position:absolute;left:0;top:62px;width:356px;height:434px;overflow:hidden">${U.mobileSite('t')}</div>
+ </div></div>`);return host.querySelector('#ipad');};
