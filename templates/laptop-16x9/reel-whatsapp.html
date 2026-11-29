@@ -35,7 +35,7 @@
   <svg id="moon" width="100" height="100" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#ffd66b"/></svg>
   <div id="asleep">You're asleep.</div>
   <div id="dn">Day <span style="font-weight:300">and</span> night.</div>
-  <div id="fade" style="position:absolute;left:0;top:880px;width:1920px;height:200px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
+  <div id="fade" style="position:absolute;left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
   <div id="subs"><div class="pill"></div></div>
   <img id="wm" src="assets/logo.png">
  </div>
@@ -58,6 +58,8 @@ $('noti').querySelector('.ai').innerHTML=U.wa('#fff',48);
 // stars
 for(let i=0;i<60;i++){const st=document.createElement('div');st.className='star';st.style.left=(Math.sin(i*12.9898)*.5+.5)*1920+'px';st.style.top=(Math.sin(i*78.233)*.5+.5)*1080+'px';st.style.opacity=.3+.7*((i*37)%10)/10;$('night').appendChild(st);}
 const cam=$('cam');
+const DS=U.depth($('bg'),7), FL=U.flashEl($('ov'));
+const LW=U.letters($('who')), LN=U.letters($('notyou')), LA=U.letters($('asleep')), LD=U.letters($('dn'));
 const {lap,scr}=U.laptop(cam);
 const R=U.desktop(scr,{});
 R.page.innerHTML=U.waHTML(); R.page.style.height='444px';
@@ -85,20 +87,21 @@ function frame(t){
   const ds=[...document.querySelectorAll('#clock .d>span')];
   ds.forEach((d,i)=>{const k=E(P(t,.15+i*.09,.6+i*.09));d.style.transform=`translateY(${(1-k)*-110}%)`;});
   $('clock').querySelector('small').style.opacity=E(P(t,.6,1.0));
+  U.count(ds[4],t,.55,.9,4,8);
   const up=E(P(t,T[2]-.25,T[2]+.25)); $('clock').style.transform=`translateY(${-up*80}px) scale(${1-up*.25})`; $('clock').style.opacity=1-up;
   // notification drops in with a spring
   const nk=P(t,T[1]-.05,T[1]+.55); $('noti').style.opacity=t<T[1]-.05?0:Math.min(1,nk*3)*(1-up); $('noti').style.transform=`translateY(${(1-EB(nk))*-120}px) scale(${.9+.1*EB(nk)})`;
   // "Who answers?" punch
-  const wk=P(t,T[2],T[2]+.35), wo=E(P(t,T[3]-.15,T[3]+.15)); $('who').style.opacity=t<T[2]?0:Math.min(1,wk*3)*(1-wo); $('who').style.transform=`scale(${1.25-.25*E(wk)}) translateY(${-wo*60}px)`;
+  const wk=P(t,T[2],T[2]+.35), wo=E(P(t,T[3]-.15,T[3]+.15)); $('who').style.opacity=t<T[2]-.05?0:1; $('who').style.transform=`scale(${1.12-.12*E(wk)})`; U.lettersIn(LW,t,T[2]-.05,.03,.4); U.lettersOut(LW,t,T[3]-.2);
   // "Not you." then night falls: "You're asleep."
-  const ny=E(P(t,T[3],T[3]+.35)), nyo=E(P(t,T[3]+.75,T[3]+1.0)); $('notyou').style.opacity=ny*(1-nyo); $('notyou').style.transform=`translateY(${(1-ny)*50}px)`;
+  const ny=E(P(t,T[3],T[3]+.35)), nyo=E(P(t,T[3]+.75,T[3]+1.0)); $('notyou').style.opacity=t<T[3]-.05?0:1; U.lettersIn(LN,t,T[3]-.05,.035,.4); U.lettersOut(LN,t,T[3]+.75);
   const nt=E(P(t,T[3]+.7,T[3]+1.1)), day=E(P(t,6.6,7.1)); $('night').style.opacity=nt*(1-day);
   document.querySelectorAll('.star').forEach((st,i)=>st.style.transform=`scale(${.6+.4*Math.sin(t*3+i)})`);
-  const as=E(P(t,T[3]+.9,T[3]+1.3)); $('asleep').style.opacity=as*(1-day); $('asleep').style.transform=`translateY(${(1-as)*40}px)`;
+  const as=E(P(t,T[3]+.9,T[3]+1.3)); $('asleep').style.opacity=(t<T[3]+.85?0:1)*(1-day); U.lettersIn(LA,t,T[3]+.85,.03,.5);
   $('moon').style.opacity=as*(1-day); $('moon').style.transform=`translateY(${(1-as)*30+Math.sin(t*2)*6}px) rotate(${Math.sin(t)*6}deg)`;
   // ---- laptop rises with WhatsApp Web ----
   const lk=EIO(P(t,6.7,7.6)); lap.style.opacity=t<6.7?0:1-E(P(t,13.1,13.6));
-  lap.style.transform=t<7.6?`perspective(2200px) translateY(${(1-lk)*700}px) rotateX(${(1-lk)*24}deg)`:(t>=13.1?`translateY(${E(P(t,13.1,13.6))*300}px)`:'none');
+  lap.style.transform=t<7.6?`perspective(2200px) translateY(${(1-lk)*700}px) rotateX(${(1-lk)*24}deg)`:(t>=13.1?`translateY(${E(P(t,13.1,13.6))*300}px)`:U.orbit(t));
   U.addr(R,t,{text:'web.whatsapp.com',typeAt:null,loadAt:-5});
   row('m2',t,7.85);
   const pulse=(t>9.2&&t<9.9)?(.5+.5*Math.sin((t-9.2)*14)):0; $('qr').style.boxShadow=pulse?`0 0 0 ${2+pulse*3}px rgba(0,88,243,.35)`:'none';
@@ -111,8 +114,10 @@ function frame(t){
   // floating booking card + service chips
   const bk=P(t,11.2,11.8); $('bk').style.opacity=t<11.2?0:Math.min(1,bk*3)*(1-E(P(t,13.1,13.5))); $('bk').style.transform=`translateY(${(1-EB(bk))*40}px) scale(${.9+.1*EB(bk)})`;
   ['c1','c2','c3','c4'].forEach((id,i)=>{const a=T[7]+i*.16;const k=P(t,a,a+.5);const e=$(id);e.style.opacity=t<a?0:Math.min(1,k*3)*(1-E(P(t,13.1,13.5)));e.style.transform=`translateY(${(1-EB(k))*30+Math.sin(t*1.6+i)*6}px)`;});
-  const dn=E(P(t,T[7],T[7]+.4)); $('dn').style.opacity=dn*(1-E(P(t,13.1,13.5))); $('dn').style.transform=`translateY(${(1-dn)*-30}px)`;
-  U.applyCam(cam,U.camAt(t,KF));
+  $('dn').style.opacity=(t<T[7]-.05?0:1)*(1-E(P(t,13.1,13.5))); U.lettersIn(LD,t,T[7]-.05,.025,.45);
+  const C=U.camLive(U.camAt(t,KF),t,[T[1],T[4],T[5],T[6],7.85,9.95,10.45,T[7]]); U.applyCam(cam,C); U.depthAnim(DS,t,C);
+  U.flash(FL,t,[6.75,13.35]);
+  U.punch($('s'),t);
   // ---- end card ----
   U.endAnim(ec,t,13.4,T[9]);
   $('fade').style.opacity=1-parseFloat($('night').style.opacity||0);

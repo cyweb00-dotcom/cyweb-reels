@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><script src="lib3.js"></script><script src="wa_path.js"></script><script src="ui5.js"></script><link rel="stylesheet" href="base5.css"><style>
 .stripes{position:absolute;left:-600px;top:-600px;width:3200px;height:2400px;background:repeating-linear-gradient(135deg,rgba(3,23,63,.035) 0 22px,transparent 22px 70px)}
-.mask{position:absolute;overflow:hidden;white-space:nowrap;padding-bottom:12px}
+.mask{position:absolute;overflow:visible;white-space:nowrap;padding-bottom:12px}
 .mask>div{font-family:"Inter Display";font-size:112px;font-weight:800;letter-spacing:-4.5px;line-height:1.08;color:#03173F}
 #oldL{position:absolute;inset:0;z-index:1}
 .pg .page{z-index:2}
@@ -24,7 +24,7 @@
   <div id="hook">
    <div class="mask" style="left:90px;top:300px"><div id="hk1">Would you</div></div>
    <div class="mask" style="left:90px;top:428px"><div id="hk2">book here?</div></div>
-   <div class="mask" style="left:90px;top:360px"><div id="hk3">Or <span style="color:#0058F3">here?</span></div></div>
+   <div class="mask" style="left:90px;top:360px"><div id="hk3">Or <span class="hasmk" style="color:#0058F3;padding:0 8px"><span class="mk"></span>here?</span></div></div>
    <div class="mask" style="left:90px;top:300px"><div id="hk4">Same</div></div>
    <div class="mask" style="left:90px;top:428px"><div id="hk5">business.</div></div>
    <div class="mask" style="left:90px;top:300px"><div id="hk6" style="font-weight:300">Different first</div></div>
@@ -32,7 +32,7 @@
   </div>
   <div class="callout" id="chk"><div class="tag">EVERY SITE WE BUILD HAS</div>
   </div>
-  <div id="fade" style="position:absolute;left:0;top:880px;width:1920px;height:200px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
+  <div id="fade" style="position:absolute;left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
   <div id="subs"><div class="pill"></div></div>
   <img id="wm" src="assets/logo.png">
  </div>
@@ -46,8 +46,10 @@ const O=0.3, L=[
  {s:12.80+O,e:14.82+O,text:'Want a website like this for your business?',hide:true},{s:15.23+O,e:18.20+O,text:"Send us a DM or leave a comment, and we'll contact you.",hide:true}], END=18.20+O;
 const T=L.map(l=>l.s);
 const $=id=>document.getElementById(id);
-$('chk').innerHTML='<div class="tag">EVERY SITE WE BUILD HAS</div>'+['A clear headline','Big buttons on phones','Real photos of your work','An easy way to reach you'].map((x,i)=>`<div class="row" id="k${i}"><span class="chk"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${x}</div>`).join('');
+$('chk').innerHTML='<div class="tag" style="display:flex;justify-content:space-between"><span>EVERY SITE WE BUILD HAS</span><span><span id="kc">0</span>/4</span></div>'+['A clear headline','Big buttons on phones','Real photos of your work','An easy way to reach you'].map((x,i)=>`<div class="row" id="k${i}"><span class="chk"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${x}</div>`).join('');
 const cam=$('cam');
+const DS=U.depth($('bg'),11), FL=U.flashEl($('ov'));
+const LH={};['hk1','hk2','hk3','hk4','hk5','hk6','hk7'].forEach(id=>LH[id]=U.letters($(id)));
 const {lap,scr}=U.laptop(cam);
 const R=U.desktop(scr,{});
 R.page.innerHTML=U.siteHTML(); R.page.style.height='1250px';
@@ -68,14 +70,14 @@ const KF=[{t:0,...V0},{t:5.0,...V0},{t:5.8,...V1},{t:5.9,...V1},{t:6.6,x:756,y:5
  {t:8.6,x:1635,y:600,s:1.45,cx:1210,cy:500},{t:9.9,x:1635,y:600,s:1.45,cx:1210,cy:500},
  {t:10.6,x:950,y:475,s:1.4,cx:1210,cy:470},{t:11.3,x:950,y:475,s:1.4,cx:1210,cy:470},
  {t:12.0,x:1050,y:560,s:1.4,cx:1330,cy:470},{t:12.9,x:1050,y:560,s:1.4,cx:1330,cy:470},{t:13.6,x:960,y:540,s:1,cx:960,cy:540},{t:19.2,x:960,y:540,s:1,cx:960,cy:540}];
-function maskIn(id,t,a,b){const e=$(id);const k=E(P(t,a,a+.45)),o=E(P(t,b,b+.35));e.style.transform=`translateY(${(1-k)*112-o*112}%)`;}
+function maskIn(id,t,a,b){U.lettersIn(LH[id],t,a,.028,.45);U.lettersOut(LH[id],t,b);}
 function scrollY(t){const a=E(P(t,T[6]-.2,T[6]+.5)), b=E(P(t,T[7]-.15,T[7]+.55)), c=E(P(t,12.9,13.4));return (630*a+176*b)*(1-c);}
 function hl(id,t,a,b){const e=$(id);const k=E(P(t,a,a+.35)),o=1-E(P(t,b,b+.3));e.style.opacity=t<a?0:k*o;e.style.transform=`scale(${1.06-.06*k})`;}
 function frame(t){
   $('stripes').style.transform=`translate(${-(t*30)%70}px,${-(t*30)%70}px)`;
   // ---- hook text ----
   maskIn('hk1',t,.1,T[1]-.15); maskIn('hk2',t,.25,T[1]-.1);
-  maskIn('hk3',t,T[1],T[2]-.2);
+  maskIn('hk3',t,T[1],T[2]-.2); U.mark($('hk3').querySelector('.hasmk'),t,T[1]+.35,.35,'#fff'); $('hk3').querySelector('.mk').style.opacity=1-E(P(t,T[2]-.2,T[2]+.05));
   maskIn('hk4',t,T[2],T[3]-.15); maskIn('hk5',t,T[2]+.12,T[3]-.1);
   maskIn('hk6',t,T[3],5.05); maskIn('hk7',t,T[3]+.15,5.1);
   // ---- old site -> new site: circle reveal, then before/after slider ----
@@ -96,7 +98,7 @@ function frame(t){
   U.addr(R,t,{text:'examplestudio.com',typeAt:null,loadAt:T[1]-.25,loadDur:.5});
   // ---- laptop motion ----
   const lk=E(P(t,0,.7)); lap.style.opacity=lk*(1-E(P(t,12.75,13.15)));
-  lap.style.transform=t<.7?`translateY(${(1-lk)*60}px)`:(t>=12.75?`translateY(${E(P(t,12.75,13.15))*320}px)`:'none');
+  lap.style.transform=t<.7?`translateY(${(1-lk)*60}px)`:(t>=12.75?`translateY(${E(P(t,12.75,13.15))*320}px)`:U.orbit(t));
   // ---- checklist panel + highlights ----
   const cp=E(P(t,5.2,5.8)), co=E(P(t,12.8,13.2)); $('chk').style.opacity=cp*(1-co); $('chk').style.transform=`translateX(${(1-cp)*-80-co*80}px)`;
   [T[4]+.9,T[5]+.6,T[6]+.5,T[7]+.6].forEach((a,i)=>{const r=$('k'+i);const on=t>=a;const k=E(P(t,a,a+.4));
@@ -107,7 +109,10 @@ function frame(t){
   const pi=E(P(t,T[5]-.25,T[5]+.45)), po=E(P(t,9.9,10.5)); phone.style.transform=`translateY(${(1-pi)*900+po*900}px) rotate(${(1-pi)*-6}deg)`; phone.style.opacity=(pi>0&&po<1)?1:0;
   hl('hP',t,T[5]+.6,9.9);
   const dof=E(P(t,8.3,8.8))*(1-E(P(t,9.8,10.3))); lap.style.filter=dof>.01?`blur(${dof*6}px)`:'none'; if(dof>.01) lap.style.opacity=1-dof*.6;
-  U.applyCam(cam,U.camAt(t,KF));
+  const C=U.camLive(U.camAt(t,KF),t,[T[1],T[2],T[3],T[4],T[5],T[6],T[7]]); U.applyCam(cam,C); U.depthAnim(DS,t,C);
+  U.flash(FL,t,[T[1]-.05,12.95]);
+  U.punch($('s'),t);
+  $('kc').textContent=[T[4]+.9,T[5]+.6,T[6]+.5,T[7]+.6].filter(a=>t>=a).length;
   // ---- end ----
   U.endAnim(ec,t,13.05,T[9]);
   $('wm').style.opacity=(t>5.3&&t<12.9)?1:0;

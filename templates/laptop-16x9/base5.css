@@ -46,8 +46,8 @@ html,body{margin:0;background:#fff}
 .cur{position:absolute;width:26px;height:26px;pointer-events:none;opacity:0;z-index:60;margin:-3px 0 0 -3px}
 .ring{position:absolute;width:70px;height:70px;border-radius:50%;border:3px solid #0058F3;opacity:0;pointer-events:none;z-index:59}
 /* ---------- overlay ---------- */
-#subs{position:absolute;left:0;right:0;top:956px;display:flex;justify-content:center;opacity:0}
-#subs .pill{max-width:1480px;padding:14px 30px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 12px 40px rgba(3,23,63,.14),0 0 0 1px rgba(3,23,63,.06);font-size:38px;font-weight:600;letter-spacing:-.4px;line-height:1.25;text-align:center}
+#subs{position:absolute;left:0;right:0;top:922px;display:flex;justify-content:center;opacity:0}
+#subs .pill{max-width:1640px;padding:14px 36px;border-radius:24px;background:rgba(255,255,255,.96);box-shadow:0 14px 44px rgba(3,23,63,.16),0 0 0 1px rgba(3,23,63,.06);font-size:52px;font-weight:700;letter-spacing:-.8px;line-height:1.2;text-align:center}
 #subs .w{display:inline-block;white-space:pre;transition:none}
 #wm{position:absolute;left:52px;top:968px;width:96px}
 /* callout cards */
@@ -68,3 +68,7 @@ html,body{margin:0;background:#fff}
 .endcard .act i{width:64px;height:64px;border-radius:18px;background:#0058F3;display:flex;align-items:center;justify-content:center}
 .endcard .call{position:absolute;left:0;right:0;top:760px;text-align:center;font-size:38px;font-weight:700;color:#0058F3;opacity:0}
 .endcard .site{position:absolute;left:0;right:0;top:822px;text-align:center;font-size:24px;font-weight:500;color:#8a97ad;opacity:0}
+
+.mk{position:absolute;left:-10px;right:-10px;top:8%;bottom:4%;background:#0058F3;border-radius:14px;transform-origin:0 50%;transform:scaleX(0);z-index:-1}
+.hasmk{position:relative;display:inline-block;z-index:0}
+#toast .chk path,#bk .chk path{stroke-dashoffset:0}

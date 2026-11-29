@@ -12,17 +12,18 @@
 .hlb{position:absolute;border:3px solid #0058F3;border-radius:16px;box-shadow:0 0 0 6px rgba(0,88,243,.15);opacity:0;pointer-events:none;z-index:8}
 #notes{z-index:3}
 .skb{position:absolute;background:#eef1f5;border-radius:8px}
-#toast{position:absolute;right:30px;top:84px;width:270px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(3,23,63,.2);display:flex;gap:10px;align-items:center;opacity:0;z-index:9}
+#toast{position:absolute;right:30px;bottom:14px;width:270px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 12px 30px rgba(3,23,63,.2);display:flex;gap:10px;align-items:center;opacity:0;z-index:9}
 </style></head><body><div id="s">
  <div id="bg"><div class="grid" id="grid"></div><div style="position:absolute;left:1400px;top:-250px;width:800px;height:800px;border-radius:50%;background:rgba(0,88,243,.08);filter:blur(60px)"></div><div style="position:absolute;left:-250px;top:650px;width:700px;height:700px;border-radius:50%;background:rgba(61,155,255,.08);filter:blur(60px)"></div></div>
  <div id="cam"></div>
  <div id="ov">
   <img id="hlogo" src="assets/logo.png">
-  <div class="mask" style="top:330px"><div id="t1">This is how we build</div></div>
-  <div class="mask" style="top:445px"><div id="t2" style="font-weight:300">a website for <span style="font-weight:800;color:#0058F3">your business.</span></div></div>
+  <div class="mask" style="top:320px;overflow:visible"><div id="t1">This is how we build</div></div>
+  <div class="mask" style="top:438px;overflow:visible"><div id="t2" style="font-weight:300">a website for <span class="hasmk" style="font-weight:800;color:#0058F3;padding:0 6px"><span class="mk"></span>your business.</span></div></div>
+  <div id="chip4" style="position:absolute;left:0;right:0;top:600px;text-align:center;opacity:0"><span style="display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:#03173F;color:#fff;font-size:30px;font-weight:700"><span id="n4" style="display:inline-block;width:26px;text-align:center;color:#3D9BFF">1</span> simple steps</span></div>
   <div id="topband" style="position:absolute;left:0;top:0;width:1920px;height:190px;background:linear-gradient(180deg,#fff 62%,rgba(255,255,255,0));opacity:0"></div>
   <div id="steps"><div class="ln"></div><div class="lf" id="lf"></div></div>
-  <div id="fade" style="position:absolute;left:0;top:880px;width:1920px;height:200px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
+  <div id="fade" style="position:absolute;left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
   <div id="subs"><div class="pill"></div></div>
   <img id="wm" src="assets/logo.png">
  </div>
@@ -45,6 +46,8 @@ const SN=['Discover','Design','Every device','One-tap contact'];
 SN.forEach((n,i)=>$('steps').insertAdjacentHTML('beforeend',`<div class="st" id="stp${i}" style="left:${30+i*413}px"><div class="n">${i+1}</div><div class="tt">${n}</div></div>`));
 const STEP=[T[1],T[2],T[4],T[5],T[7]];
 const cam=$('cam');
+const DS=U.depth($('bg'),3), FL=U.flashEl($('ov'));
+const LT1=U.letters($('t1')), LT2=U.letters($('t2'));
 const {lap,scr}=U.laptop(cam);
 const R=U.desktop(scr,{});
 R.page.innerHTML=U.siteHTML(); R.page.style.height='1250px';
@@ -93,8 +96,10 @@ function frame(t){
   $('grid').style.transform=`translate(${-(t*18)%64}px,${-(t*10)%64}px)`;
   // ---- hook: logo + title ----
   const hl0=E(P(t,.1,.6)); $('hlogo').style.opacity=hl0*(1-E(P(t,2.6,3.0))); $('hlogo').style.transform=`translateY(${(1-hl0)*20}px)`;
-  const tk1=E(P(t,.25,.75)), tk2=E(P(t,.55,1.05)), tx=E(P(t,2.55,2.95));
-  $('t1').style.transform=`translateY(${(1-tk1)*110-tx*110}%)`; $('t2').style.transform=`translateY(${(1-tk2)*110-tx*110}%)`;
+  U.punch($('s'),t);
+  U.lettersIn(LT1,t,.12,.022,.5); U.lettersIn(LT2,t,.45,.022,.5); U.mark($('t2').querySelector('.hasmk'),t,1.35,.45,'#fff');
+  U.lettersOut(LT1,t,2.5); U.lettersOut(LT2,t,2.55); $('t2').querySelector('.mk').style.opacity=1-E(P(t,2.5,2.8));
+  const c4=E(P(t,1.1,1.5))*(1-E(P(t,2.5,2.8))); $('chip4').style.opacity=c4; $('chip4').style.transform=`translateY(${(1-c4)*20}px) scale(${.9+.1*c4})`; U.count($('n4'),t,1.2,.7,1,4);
   // ---- stepper ----
   const sv=E(P(t,2.8,3.3)), sx=E(P(t,24.7,25.1)); $('steps').style.opacity=sv*(1-sx); $('topband').style.opacity=sv*(1-sx); $('steps').style.transform=`translateY(${(1-sv)*-30}px)`;
   let cur=-1; for(let i=0;i<4;i++) if(t>=STEP[i]) cur=i;
@@ -107,7 +112,7 @@ function frame(t){
   const prog=cur<0?0:(cur+Math.min(1,P(t,STEP[cur],STEP[cur+1]||END)))/4; $('lf').style.width=(1240*Math.min(1,prog*4/3>1?1:prog*4/3))+'px';
   // ---- laptop ----
   const lk=EIO(P(t,2.7,3.6)); lap.style.opacity=t<2.7?0:1-E(P(t,24.7,25.1));
-  lap.style.transform=t<3.6?`perspective(2200px) translateY(${(1-lk)*620}px) rotateX(${(1-lk)*22}deg)`:(t>=24.7?`translateY(${E(P(t,24.7,25.1))*320}px)`:'none');
+  lap.style.transform=t<3.6?`perspective(2200px) translateY(${(1-lk)*620}px) rotateX(${(1-lk)*22}deg)`:(t>=24.7?`translateY(${E(P(t,24.7,25.1))*320}px)`:U.orbit(t));
   // step 1: Notes brief typed line by line
   const nv=1-E(P(t,7.0,7.5)); notes.style.opacity=nv; notes.style.transform=`scale(${1-.04*(1-nv)})`;
   appName.textContent=t<7.2?'Notes':'Safari';
@@ -125,8 +130,10 @@ function frame(t){
   hl('hC',t,19.8,24.6);
   [[T[5]+1.0,0],[T[6]+.2,1],[T[6]+1.7,2]].forEach(([a,i])=>pulse(cbtn[i],t,a));
   U.moveCursor(scur,t,[[22.3,560,300],[23.6,778,505],[24.0,778,505]],22.3,24.6,23.65);
-  const tt2=E(P(t,23.85,24.25)); $('toast').style.opacity=tt2*(1-E(P(t,24.6,24.9))); $('toast').style.transform=`translateY(${(1-tt2)*-14}px)`;
-  U.applyCam(cam,U.camAt(t,KF));
+  const tt2=E(P(t,23.85,24.25)); $('toast').style.opacity=tt2*(1-E(P(t,24.6,24.9))); $('toast').style.transform=`translateY(${(1-tt2)*14}px)`;
+  const KICK=[...T.slice(1,7),7.9,8.8];
+  const C=U.camLive(U.camAt(t,KF),t,KICK); U.applyCam(cam,C); U.depthAnim(DS,t,C);
+  U.flash(FL,t,[2.75,T[2]-.05,T[4]-.05,T[5]-.05,24.9]);
   // ---- end card ----
   U.endAnim(ec,t,24.95,T[8]);
   $('wm').style.opacity=(t>3.2&&t<24.8)?1:0;
