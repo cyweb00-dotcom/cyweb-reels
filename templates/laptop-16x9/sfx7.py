@@ -20,7 +20,9 @@ def lowpass(a,fc):  # gentle one-pole low-pass, applied twice
         y=out
     return y
 SOFT={'swish':['swish_2','swish_4','swish_1'],'pop':['pop_4','pop_2'],'click':['click_2'],'type':['type_9','type_10','type_3','type_5'],'confirm':['confirm_1'],'notif':['notif_1']}
+NO_SWISH=True  # zoom/camera swishes removed until the owners send a sound they like
 def build(dur,events,out):
+    if NO_SWISH: events=[e for e in events if e[0]!='swish']
     rng=random.Random(5); N=int(dur*SR)+SR*3; mix=np.zeros((N,2),np.float32); cache={}
     for e in events:
         kind,t,g=e[0],e[1],(e[2] if len(e)>2 else 1.0)
