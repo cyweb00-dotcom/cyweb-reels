@@ -278,3 +278,37 @@ U.depth=(host,seed=1)=>{const sh=[];const R=i=>(Math.sin((i+seed)*12.9898)*43758
    sh.push({el:host.lastElementChild,z,ph:r*6.28,sp:.3+r2*.5});}return sh;};
 U.depthAnim=(sh,t,c)=>{sh.forEach(o=>{const dx=-(c.x-960)*o.z*.35-(c.s-1)*(o.el.offsetLeft-960)*o.z*.5,dy=-(c.y-540)*o.z*.35+Math.sin(t*o.sp+o.ph)*14;
   o.el.style.transform=`translate(${dx}px,${dy}px) rotate(${t*o.sp*12*(o.z>.4?1:-1)}deg)`;});};
+// ================= techniques learned from the reference reel (mixed into our style) =================
+// two-word reveal: word 1 sharpens pale->navy, word 2 starts low-right and settles into the line; exit blurs up-left
+U.stagger2=(w1,w2,t,a,exitAt,exitD=.4)=>{const k1=E(P(t,a,a+.28)),k2=E(P(t,a+.12,a+.5)),ex=E(P(t,exitAt,exitAt+exitD));
+  const col=k=>{const A=[155,176,230],B=[3,23,63];return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`;};
+  [[w1,k1,0,0],[w2,k2,70,30]].forEach(([el,k,dx,dy])=>{el.style.opacity=Math.min(1,k*2.2)*(1-ex);el.style.color=col(k);
+   el.style.filter=(k<.99||ex>0)?`blur(${(1-k)*9+ex*8}px)`:'none';el.style.transform=`translate(${(1-k)*dx-ex*50}px,${(1-k)*dy-ex*28}px)`;});};
+// circle (iris) reveal that becomes the whole background
+U.iris=(el,t,a,d,cx,cy,out=false)=>{const k=E(P(t,a,a+d));const r=(out?1-k:k)*2300;el.style.clipPath=`circle(${r}px at ${cx}px ${cy}px)`;};
+// glassy app icon (white sheen, soft shadow) with a tiny overshoot pop
+U.glassIcon=(host,id,inner,c1='#7af0aa',c2='#25D366',c3='#10a64a',size=200)=>{host.insertAdjacentHTML('beforeend',`<div id="${id}" style="position:absolute;width:${size}px;height:${size}px;border-radius:${size*.23}px;background:linear-gradient(145deg,${c1},${c2} 58%,${c3});box-shadow:0 34px 60px rgba(37,211,102,.32),0 0 0 1px rgba(255,255,255,.5) inset,0 2px 0 rgba(255,255,255,.75) inset,0 -14px 24px rgba(0,0,0,.07) inset;display:flex;align-items:center;justify-content:center;opacity:0"><div style="position:absolute;left:0;right:0;top:0;height:46%;border-radius:${size*.23}px ${size*.23}px 60% 60%/${size*.23}px ${size*.23}px 30% 30%;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))"></div>${inner}</div>`);return host.querySelector('#'+id);};
+U.iconPop=(el,t,a)=>{const p=P(t,a,a+.55),k=t<a?0:EB(p);el.style.opacity=t<a?0:Math.min(1,p*4);el.style.transform=`scale(${Math.max(0,k)}) rotate(${(1-E(p))*-8}deg)`;};
+// thin line that draws itself, with a dot at the head
+U.arcDraw=(path,dot,t,a,d)=>{const L=path.getTotalLength(),k=E(P(t,a,a+d));path.style.strokeDasharray=L;path.style.strokeDashoffset=L*(1-k);
+  const p=path.getPointAtLength(L*k);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.style.opacity=(k>0&&k<1)?1:0;};
+// scan reveal: a blurred blue band sweeps down and uncovers the content
+U.scan=(page,band,t,a,d,H)=>{const k=E(P(t,a,a+d));page.style.clipPath=`inset(0 0 ${(1-k)*100}% 0)`;band.style.top=(k*H-150)+'px';band.style.opacity=(k>0&&k<1)?1:0;};
+// pixel dissolve: a grid of blue blocks fades in, then out, covering the cut
+U.pixels=(host,cell=60)=>{const cols=Math.ceil(1920/cell),rows=Math.ceil(1080/cell),col=['#dbe2f8','#b9cdfb','#c7d9fc','#97abe2','#e5ecfc'],bl=[];
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const r=Math.abs((Math.sin(x*12.9898+y*78.233)*43758.5453)%1);const d=document.createElement('div');
+   d.style.cssText=`position:absolute;left:${x*cell}px;top:${y*cell}px;width:${cell+1}px;height:${cell+1}px;background:${col[(x*7+y*3)%5]};opacity:0`;host.appendChild(d);bl.push({d,r});}return bl;};
+U.pixelsAnim=(bl,t,a,m,b)=>{const pin=P(t,a,m),pout=P(t,m,b);bl.forEach(o=>{const i=clamp((pin-o.r*.62)/.38),u=clamp((pout-o.r*.62)/.38);o.d.style.opacity=t<a?0:(t<m?i*.95:(1-u)*.95);});};
+// sentence that builds word by word (pale -> dark by age) then zooms out to nothing
+U.zoomSentence=(host,words)=>{host.innerHTML=words.map(w=>`<span class="zw" style="display:inline-block;white-space:nowrap">${w}</span>`).join('');return [...host.querySelectorAll('.zw')];};
+U.zoomAnim=(host,ws,t,a,step,shrinkAt,shrinkD,endAt)=>{const sk=E(P(t,shrinkAt,shrinkAt+shrinkD)),fo=E(P(t,endAt,endAt+.25));
+  const col=k=>{const A=[155,176,230],B=[3,23,63];return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`;};
+  ws.forEach((w,i)=>{const s=a+i*step,k=E(P(t,s,s+.32)),age=E(P(t,s+.2,s+.9));w.style.opacity=Math.min(1,k*2.4);w.style.filter=k<.99?`blur(${(1-k)*9}px)`:'none';
+   w.style.transform=`translateY(${(1-k)*22}px)`;w.style.color=col(age);});
+  host.style.gap=(60-46*sk)+'px';host.style.transform=`scale(${1.12-1.0*sk})`;host.style.opacity=1-fo;};
+// hand pointer cursor (open / fist) like the reference
+U.hand=(host)=>{host.insertAdjacentHTML('beforeend',`<div class="hand" style="position:absolute;left:0;top:0;width:34px;height:40px;opacity:0;pointer-events:none;z-index:60;margin:-8px 0 0 -11px">
+ <svg class="hp" viewBox="0 0 24 28" width="34" height="40" style="position:absolute;left:0;top:0"><path d="M9 2.6c0-1 .8-1.8 1.8-1.8s1.8.8 1.8 1.8V11l.5-.1c.9-.2 1.8.3 2 1.1.5-.2 1.2-.1 1.6.3.4.3.6.8.6 1.3.8-.1 1.6.4 1.8 1.2l.4 1.8c.5 2.4-.7 4.8-2.9 5.9l-.8.4H11.4c-1 0-1.9-.5-2.5-1.3L5.4 17.2c-.5-.7-.4-1.6.3-2.1.6-.5 1.5-.4 2 .2l1.3 1.5z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><path d="M14 13.4v3.2M16.4 14v3M18.6 15v2.6" stroke="#111" stroke-width="1.1" stroke-linecap="round"/></svg>
+ <svg class="hf" viewBox="0 0 24 28" width="34" height="40" style="position:absolute;left:0;top:0;opacity:0"><path d="M5.5 13c0-1.4 1.1-2.4 2.5-2.4h9.4c1.5 0 2.7 1.2 2.7 2.7v3.7c0 3.2-2.5 5.7-5.7 5.7h-3.2c-2.5 0-4.3-1.8-4.3-4.3z" fill="#fff" stroke="#111" stroke-width="1.3"/><path d="M9.6 10.6V9.6c0-.8.6-1.4 1.4-1.4s1.4.6 1.4 1.4v1M14.2 10.6V9.9M9.8 14v3.4M13 14v3.4M16.2 14v3.4" stroke="#111" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg></div><div class="ring"></div>`);
+ const r=host.lastElementChild;return {c:r.previousElementSibling,r:r,hp:r.previousElementSibling.querySelector('.hp'),hf:r.previousElementSibling.querySelector('.hf')};};
+U.handState=(cu,fist,press)=>{cu.hp.style.opacity=fist?0:1;cu.hf.style.opacity=fist?1:0;cu.c.style.transform=`scale(${press?.84:1})`;};

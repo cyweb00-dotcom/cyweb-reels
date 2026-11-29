@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="lib3.js"></script><script src="wa_path.js"></script><script src="ui5.js"></script><link rel="stylesheet" href="base5.css"><style>
+.rg{position:absolute;border-radius:50%;border:1.5px solid rgba(3,23,63,.07);transform:translate(-50%,-50%)}
+#clock{position:absolute;left:0;right:0;top:150px;text-align:center;font-family:"Inter Display";font-size:300px;font-weight:600;letter-spacing:-10px;color:#03173F;line-height:1}
+#clock .d{display:inline-block;overflow:hidden;vertical-align:top;height:300px}
+#clock .d>span{display:inline-block}
+#clock small{font-size:80px;font-weight:500;letter-spacing:-2px;margin-left:16px;vertical-align:top;line-height:1;position:relative;top:40px}
+#noti{position:absolute;left:560px;top:690px;width:800px;padding:26px 30px;border-radius:30px;background:#fff;box-shadow:0 30px 80px rgba(3,23,63,.18),0 0 0 1px rgba(3,23,63,.06);display:flex;gap:22px;opacity:0}
+#noti .ai{width:76px;height:76px;border-radius:18px;background:#25D366;display:flex;align-items:center;justify-content:center;flex:none}
+#who{position:absolute;left:0;right:0;top:80px;text-align:center;font-family:"Inter Display";font-size:150px;font-weight:800;letter-spacing:-6px;color:#03173F;white-space:nowrap}
+#who span,#stag span{display:inline-block;margin:0 .12em}
+#stag{position:absolute;left:0;right:0;top:400px;text-align:center;font-family:"Inter Display";font-size:128px;font-weight:700;letter-spacing:-4px;color:#03173F;white-space:nowrap}
+#sky{position:absolute;inset:0;background:#cbe6fe;clip-path:circle(0px at 980px 610px)}
+#zs{position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center;font-family:"Inter Display";font-size:128px;font-weight:700;letter-spacing:-4px;color:#03173F;opacity:0}
+#pix{position:absolute;inset:0;pointer-events:none}
+#scanb{position:absolute;left:0;top:-150px;width:920px;height:150px;background:linear-gradient(180deg,rgba(145,186,254,0),rgba(145,186,254,.5) 55%,rgba(150,190,255,.9));backdrop-filter:blur(7px);z-index:5;opacity:0}
+#dchip{position:absolute;left:0;top:0;padding:8px 18px;border-radius:9px;background:#d9ecff;border:1px solid #b7d4fb;font-size:19px;font-weight:700;color:#0a62c9;box-shadow:0 12px 26px rgba(10,98,201,.25);opacity:0;z-index:55;font-family:Inter,sans-serif}
+#night{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#0a2a66,#03173F 70%);opacity:0}
+.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff}
+#notyou{position:absolute;left:0;right:0;top:330px;text-align:center;font-family:"Inter Display";font-size:150px;font-weight:800;letter-spacing:-6px;color:#03173F;opacity:0}
+#asleep{position:absolute;left:0;right:0;top:500px;text-align:center;font-family:"Inter Display";font-size:110px;font-weight:300;letter-spacing:-4px;color:#fff;opacity:0}
+#moon{position:absolute;left:910px;top:250px;opacity:0}
+.fl{position:absolute;opacity:0}
+.chip{display:flex;align-items:center;gap:14px;padding:18px 28px 18px 18px;border-radius:999px;background:#fff;box-shadow:0 18px 44px rgba(3,23,63,.14),0 0 0 1px rgba(3,23,63,.06);font-size:30px;font-weight:700;color:#03173F;white-space:nowrap}
+.chip i{width:44px;height:44px;border-radius:50%;background:#EAF2FF;display:flex;align-items:center;justify-content:center}
+#bk{position:absolute;left:1480px;top:250px;width:380px;padding:22px 24px;border-radius:24px;background:#fff;box-shadow:0 24px 60px rgba(3,23,63,.16),0 0 0 1px rgba(3,23,63,.06);opacity:0}
+#dn{position:absolute;left:0;right:0;top:64px;text-align:center;font-family:"Inter Display";font-size:96px;font-weight:800;letter-spacing:-4px;color:#03173F;opacity:0}
+#endc{position:absolute;inset:0;opacity:0}
+#endLogo{position:absolute;left:810px;top:150px;width:300px}
+#endT{position:absolute;left:0;right:0;top:450px;text-align:center;font-family:"Inter Display";font-size:96px;font-weight:800;letter-spacing:-4px;color:#03173F}
+#endS{position:absolute;left:0;right:0;top:585px;text-align:center;font-size:40px;font-weight:500;color:#4a5b76}
+#endB{position:absolute;left:50%;top:680px;transform:translateX(-50%);display:flex;gap:18px}
+#endB div{height:84px;line-height:84px;padding:0 46px;border-radius:42px;font-size:36px;font-weight:700;white-space:nowrap}
+</style></head><body><div id="s">
+ <div id="bg"><div class="rg" style="left:960px;top:540px;width:900px;height:900px" id="g1"></div><div class="rg" style="left:960px;top:540px;width:1300px;height:1300px" id="g2"></div><div class="rg" style="left:960px;top:540px;width:1700px;height:1700px" id="g3"></div></div>
+ <div id="cam"></div>
+ <div id="ov">
+  <div id="night"></div>
+  <div id="clock"><span class="d"><span>1</span></span><span class="d"><span>1</span></span><span class="d"><span>:</span></span><span class="d"><span>4</span></span><span class="d"><span>8</span></span><small>PM</small></div>
+  <div id="stag"><span id="sw1">A customer</span><span id="sw2">wants to book.</span></div>
+  <svg id="arcsvg" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0"><path id="arcp" d="M120 940 C 480 990 860 880 980 615" fill="none" stroke="#16b3f0" stroke-width="7" stroke-linecap="round"/><circle id="arcd" r="11" fill="#3b4bb5" opacity="0"/></svg>
+  <div id="sky"><div id="who"><span id="wh1">Who</span><span id="wh2">answers?</span></div>
+  <div id="noti"><div class="ai"></div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:24px;color:#6b7280;font-weight:600"><span>WhatsApp</span><span>now</span></div><div style="font-size:34px;font-weight:800;margin-top:6px;color:#111">Andreas M.</div><div style="font-size:32px;color:#222;margin-top:4px;line-height:1.3">Hi, do you have a table for 2 tomorrow at 20:00?</div></div></div>
+  </div>
+  <div id="notyou">Not you.</div>
+  <svg id="moon" width="100" height="100" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#ffd66b"/></svg>
+  <div id="asleep">You're asleep.</div>
+  <div id="dn">Day <span style="font-weight:300">and</span> night.</div>
+  <div id="zs"></div>
+  <div id="pix"></div>
+  <div id="fade" style="position:absolute;left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
+  <div id="subs"><div class="pill"></div></div>
+  <img id="wm" src="assets/logo.png">
+ </div>
+</div>
+<script>
+const O=0.3, L=[
+ {s:0+O,e:1.59+O,text:"It's 11:48 pm.",hide:true},
+ {s:1.90+O,e:3.15+O,text:'A customer wants to book.',hide:true},
+ {s:3.54+O,e:4.21+O,text:'Who answers?',hide:true},
+ {s:4.50+O,e:6.11+O,text:"Not you. You're asleep.",hide:true},
+ {s:6.50+O,e:8.81+O,text:'Your WhatsApp assistant replies in seconds,'},
+ {s:8.81+O,e:9.99+O,text:'offers the free times,'},
+ {s:9.99+O,e:11.39+O,text:'and confirms the booking.'},
+ {s:11.77+O,e:12.74+O,text:'Day and night.',hide:true},
+ {s:13.14+O,e:14.41+O,text:'Want this for your business?',hide:true},
+ {s:14.78+O,e:17.81+O,text:"Send us a DM or leave a comment, and we'll contact you.",hide:true}], END=17.81+O;
+const T=L.map(l=>l.s);
+const $=id=>document.getElementById(id);
+$('noti').querySelector('.ai').innerHTML=U.wa('#fff',48);
+// stars
+for(let i=0;i<60;i++){const st=document.createElement('div');st.className='star';st.style.left=(Math.sin(i*12.9898)*.5+.5)*1920+'px';st.style.top=(Math.sin(i*78.233)*.5+.5)*1080+'px';st.style.opacity=.3+.7*((i*37)%10)/10;$('night').appendChild(st);}
+const cam=$('cam');
+const DS=U.depth($('bg'),7), FL=U.flashEl($('ov'));
+const LN=U.letters($('notyou')), LA=U.letters($('asleep')), LD=U.letters($('dn'));
+const {lap,scr}=U.laptop(cam);
+const R=U.desktop(scr,{});
+R.page.innerHTML=U.waHTML(); R.page.style.height='444px';
+R.pg.insertAdjacentHTML('beforeend','<div id="scanb"></div>');
+const gi=U.glassIcon($('sky'),'gi','<svg width="112" height="112" viewBox="0 0 24 24" style="position:relative"><path fill="#fff" d="'+WA_PATH+'"/></svg>');
+gi.style.left='860px';gi.style.top='380px';
+const PX=U.pixels($('pix'),60);
+const ZW=U.zoomSentence($('zs'),['Want','this','for','your','business?']);
+const HAND=U.hand(scr);
+const msgs=$('msgs');
+msgs.insertAdjacentHTML('beforeend',
+ U.bubble('m1','in','Hi, do you have a table for 2 tomorrow at 20:00?','11:48 pm',false)+
+ U.bubble('m2','out','Hi Andreas! Yes, 20:00 is free for 2. Which time suits you best?<div id="qr" style="margin:8px -9px -5px -10px;border-top:1px solid rgba(11,20,26,.08)"><div id="q1" style="padding:8px 0;text-align:center;color:#00a5f4;font-weight:600">20:00</div><div style="padding:8px 0;text-align:center;color:#00a5f4;font-weight:600;border-top:1px solid rgba(11,20,26,.08)">21:00</div><div style="padding:8px 0;text-align:center;color:#00a5f4;font-weight:600;border-top:1px solid rgba(11,20,26,.08)">Another time</div></div>','11:48 pm',true)+
+ U.bubble('m3','in','20:00','11:49 pm',false)+
+ U.bubble('m4','out','Booked! Table for 2, tomorrow at 20:00. See you then, Andreas.','11:49 pm',true));
+$('m1').style.display='flex';
+$('scr').insertAdjacentHTML('beforeend','<div id="dchip">20:00</div>');
+// measure where the 20:00 button and the customer's reply bubble sit (chat is a flow layout)
+function posIn(el,root){let x=0,y=0,e=el;while(e&&e!==root){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}return [x+el.offsetWidth/2,y+el.offsetHeight/2];}
+$('m2').style.display='flex';const QP=posIn($('q1'),scr);
+$('m3').style.display='flex';const M3P=posIn($('m3').firstElementChild,scr);
+$('m2').style.display='none';$('m3').style.display='none';
+// floating cards (camera space)
+cam.insertAdjacentHTML('beforeend',`
+ <div id="bk"><div style="display:flex;align-items:center;gap:12px"><div class="chk" style="width:44px;height:44px;background:#22c55e">${U.I.check}</div><div><div style="font-size:14px;font-weight:800;letter-spacing:2px;color:#22a352">NEW BOOKING</div><div style="font-size:24px;font-weight:800">Andreas M. · 2 people</div></div></div>
+  <div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:#F4F9FF;font-size:20px;font-weight:600;color:#03173F;display:flex;justify-content:space-between"><span>Tomorrow</span><span style="color:#0058F3">20:00</span></div></div>
+ <div class="fl" id="c1" style="left:90px;top:330px"><div class="chip"><i><svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="#0058F3" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#0058F3" stroke-width="2" stroke-linecap="round"/></svg></i>Bookings</div></div>
+ <div class="fl" id="c2" style="left:120px;top:480px"><div class="chip"><i><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#0058F3" stroke-width="2" stroke-linejoin="round"/></svg></i>Questions</div></div>
+ <div class="fl" id="c3" style="left:1520px;top:500px"><div class="chip"><i><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0" fill="none" stroke="#0058F3" stroke-width="2" stroke-linejoin="round"/></svg></i>Orders</div></div>
+ <div class="fl" id="c4" style="left:1500px;top:650px"><div class="chip"><i><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" fill="none" stroke="#0058F3" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="#0058F3"/></svg></i>Directions</div></div>`);
+const ec=U.endCard($('ov'),"Let's talk.");
+const KF=[{t:0,x:960,y:540,s:1},{t:7.2,x:960,y:540,s:1},{t:8.0,x:960,y:520,s:1.5,cx:960,cy:480},{t:11.2,x:960,y:520,s:1.5,cx:960,cy:480},{t:12.0,x:960,y:560,s:.92,cx:960,cy:560},{t:18.6,x:960,y:560,s:.92,cx:960,cy:560}];
+function row(id,t,a){const r=$(id);if(t<a){r.style.display='none';return;}r.style.display='flex';const k=E(P(t,a,a+.4));r.style.opacity=k;r.style.transform=`translateY(${(1-k)*18}px) scale(${.96+.04*k})`;r.style.transformOrigin=r.classList.contains('in')?'0 100%':'100% 100%';}
+function frame(t){
+  ['g1','g2','g3'].forEach((id,i)=>$(id).style.transform=`translate(-50%,-50%) scale(${1+Math.sin(t*.7+i)*.025})`);
+  // ---- hook: lock-screen clock ----
+  const ds=[...document.querySelectorAll('#clock .d>span')];
+  ds.forEach((d,i)=>{const k=E(P(t,.15+i*.09,.6+i*.09));d.style.transform=`translateY(${(1-k)*-110}%)`;});
+  $('clock').querySelector('small').style.opacity=E(P(t,.6,1.0));
+  U.count(ds[4],t,.55,.9,4,8);
+  const up=E(P(t,T[1]-.35,T[1]+.05)); $('clock').style.transform=`translateY(${-up*80}px) scale(${1-up*.25})`; $('clock').style.opacity=1-up;
+  // "A customer / wants to book." (two-word reveal), a cyan arc draws, an iris opens into a sky-blue scene
+  U.stagger2($('sw1'),$('sw2'),t,T[1]-.05,3.0,.4);
+  U.arcDraw($('arcp'),$('arcd'),t,2.95,.5); $('arcsvg').style.opacity=1-E(P(t,3.75,4.1));
+  if(t<4.45) U.iris($('sky'),t,3.35,.6,980,610); else U.iris($('sky'),t,4.45,.5,960,540,true);
+  U.iconPop($('gi'),t,3.55);
+  const nk=P(t,3.75,4.3); $('noti').style.opacity=t<3.75?0:Math.min(1,nk*3); $('noti').style.transform=`translateY(${(1-E(nk))*60}px)`;
+  U.stagger2($('wh1'),$('wh2'),t,T[2]-.05,4.35,.35);
+  // "Not you." then night falls: "You're asleep."
+  const ny=E(P(t,T[3],T[3]+.35)), nyo=E(P(t,T[3]+.75,T[3]+1.0)); $('notyou').style.opacity=t<T[3]-.05?0:1; U.lettersIn(LN,t,T[3]-.05,.035,.4); U.lettersOut(LN,t,T[3]+.75);
+  const nt=E(P(t,T[3]+.7,T[3]+1.1)), day=E(P(t,6.6,7.1)); $('night').style.opacity=nt*(1-day);
+  document.querySelectorAll('.star').forEach((st,i)=>st.style.transform=`scale(${.6+.4*Math.sin(t*3+i)})`);
+  const as=E(P(t,T[3]+.9,T[3]+1.3)); $('asleep').style.opacity=(t<T[3]+.85?0:1)*(1-day); U.lettersIn(LA,t,T[3]+.85,.03,.5);
+  $('moon').style.opacity=as*(1-day); $('moon').style.transform=`translateY(${(1-as)*30+Math.sin(t*2)*6}px) rotate(${Math.sin(t)*6}deg)`;
+  // ---- laptop rises with WhatsApp Web ----
+  const lk=EIO(P(t,6.7,7.6)); lap.style.opacity=t<6.7?0:1-E(P(t,13.1,13.6));
+  lap.style.transform=t<7.6?`perspective(2200px) translateY(${(1-lk)*700}px) rotateX(${(1-lk)*24}deg)`:(t>=13.1?`translateY(${E(P(t,13.1,13.6))*300}px)`:U.orbit(t));
+  U.addr(R,t,{text:'web.whatsapp.com',typeAt:null,loadAt:-5});
+  U.scan(R.page,$('scanb'),t,7.0,.9,444);
+  const tapT=9.95, lift=tapT+.12, land=10.55;
+  row('m2',t,8.2);
+  const pulse=(t>9.2&&t<9.9)?(.5+.5*Math.sin((t-9.2)*14)):0; $('qr').style.boxShadow=pulse?`0 0 0 ${2+pulse*3}px rgba(0,88,243,.35)`:'none';
+  // pick the 20:00 button up as a chip, drag it, drop it as the customer's reply
+  const u=E(P(t,lift,land)), cx0=QP[0], cy0=QP[1], cx1=M3P[0]-10, cy1=M3P[1], ctx=(cx0+cx1)/2-70, cty=Math.min(cy0,cy1)-80;
+  const bx=(1-u)*(1-u)*cx0+2*(1-u)*u*ctx+u*u*cx1, by=(1-u)*(1-u)*cy0+2*(1-u)*u*cty+u*u*cy1;
+  const chip=$('dchip'), lf=E(P(t,tapT,lift));
+  chip.style.opacity=(t>=tapT&&t<land+.3)?(t<land?1:1-E(P(t,land,land+.3))):0;
+  chip.style.transform=`translate(${bx-44}px,${by-19}px) rotate(${-4+u*7}deg) scale(${1+.1*lf-.1*E(P(t,land-.12,land))})`;
+  let hx,hy,fist=false,press=false;
+  if(t<tapT-.02){const p=path(t,[[8.9,QP[0]+300,QP[1]+170],[tapT-.12,QP[0]+4,QP[1]+6]]);hx=p[0];hy=p[1];}
+  else if(t<land){hx=bx+4;hy=by+6;fist=t>lift-.05;press=t<tapT+.12;}
+  else{const p=path(t,[[land,bx+4,by+6],[land+.45,M3P[0]+170,M3P[1]+120]]);hx=p[0];hy=p[1];}
+  HAND.c.style.left=hx+'px';HAND.c.style.top=hy+'px';HAND.c.style.opacity=(t>8.9&&t<11.1)?Math.min(1,P(t,8.9,9.15))*(1-E(P(t,10.85,11.1))):0;
+  U.handState(HAND,fist,press); ring(HAND.r,t,tapT,QP[0],QP[1],.5);
+  $('q1').style.opacity=t>=tapT?.3:1; $('q1').style.background=(t>=tapT-.05&&t<lift)?'rgba(0,165,244,.18)':'transparent';
+  row('m3',t,land-.05);
+  row('m4',t,land+.4);
+  document.querySelectorAll('#m2 .tk,#m4 .tk').forEach((e,i)=>{const at=i?11.4:8.9;e.innerHTML=t>=at?U.I.tickR:U.I.tickG;});
+  if(t>=land+.4){$('prev').innerHTML=U.I.tickR+' Booked! Table for 2, tomorrow at 20:00';$('pbadge').style.display='none';$('ptime').style.color='#667781';}
+  // floating booking card + service chips
+  const bk=P(t,11.2,11.8); $('bk').style.opacity=t<11.2?0:Math.min(1,bk*3)*(1-E(P(t,13.1,13.5))); $('bk').style.transform=`translateY(${(1-EB(bk))*40}px) scale(${.9+.1*EB(bk)})`;
+  ['c1','c2','c3','c4'].forEach((id,i)=>{const a=T[7]+i*.16;const k=P(t,a,a+.5);const e=$(id);e.style.opacity=t<a?0:Math.min(1,k*3)*(1-E(P(t,13.1,13.5)));e.style.transform=`translateY(${(1-EB(k))*30+Math.sin(t*1.6+i)*6}px)`;});
+  $('dn').style.opacity=(t<T[7]-.05?0:1)*(1-E(P(t,13.1,13.5))); U.lettersIn(LD,t,T[7]-.05,.025,.45);
+  const C=U.camLive(U.camAt(t,KF),t,[T[1],3.4,T[4],T[5],8.2,9.95,10.55,T[7],14.72]); U.applyCam(cam,C); U.depthAnim(DS,t,C);
+  U.flash(FL,t,[6.75]);
+  U.pixelsAnim(PX,t,13.05,13.55,14.3);
+  U.zoomAnim($('zs'),ZW,t,13.25,.22,14.0,.65,14.7);
+  U.punch($('s'),t);
+  // ---- end card ----
+  U.endAnim(ec,t,14.72,T[9]);
+  $('fade').style.opacity=1-parseFloat($('night').style.opacity||0);
+  $('wm').style.opacity=(t>6.8&&t<13.3)?1:0;
+  U.subs($('subs'),t,L,END);
+}
+window.frame=frame;
+</script></body></html>

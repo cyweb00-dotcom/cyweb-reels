@@ -19,7 +19,7 @@ def lowpass(a,fc):  # gentle one-pole low-pass, applied twice
         for i in range(len(y)): prev=(1-al)*y[i]+al*prev; out[i]=prev
         y=out
     return y
-SOFT={'swish':['swish_2','swish_4','swish_1'],'pop':['pop_4','pop_2'],'click':['click_2'],'type':['type_9','type_10','type_3','type_5'],'confirm':['confirm_1'],'notif':['notif_1']}
+SOFT={'thump':['hit_3'],'swish':['swish_2','swish_4','swish_1'],'pop':['pop_4','pop_2'],'click':['click_2'],'type':['type_9','type_10','type_3','type_5'],'confirm':['confirm_1'],'notif':['notif_1']}
 NO_SWISH=True  # zoom/camera swishes removed until the owners send a sound they like
 def build(dur,events,out):
     if NO_SWISH: events=[e for e in events if e[0]!='swish']
@@ -32,7 +32,7 @@ def build(dur,events,out):
             continue
         name=rng.choice(SOFT[kind]); key=(name,kind)
         if key not in cache:
-            fc={'swish':2600,'type':3200,'pop':3500,'click':3000,'confirm':5000,'notif':5000}[kind]
+            fc={'thump':420,'swish':2600,'type':3200,'pop':3500,'click':3000,'confirm':5000,'notif':5000}[kind]
             cache[key]=lowpass(load(name),fc)
         a=cache[key]*g; i=int(t*SR); mix[i:i+len(a)]+=a[:N-i]
     # small room so everything blends with the music
