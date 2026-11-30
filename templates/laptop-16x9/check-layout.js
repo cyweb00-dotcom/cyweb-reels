@@ -13,7 +13,7 @@ const [,, file, stepArg] = process.argv; const step = +(stepArg || .25);
   const spokenText = await p.evaluate(() => (typeof L !== 'undefined' ? L.map(l => l.text).join(' ') : ''));
   const end = await p.evaluate(() => (typeof END !== 'undefined' ? END : 20));
   const norm = s => s.toLowerCase().replace(/[’']/g, "'").replace(/(\d)([a-z])/g,'$1 $2').replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
-  const spoken = new Set(norm(spokenText));
+  const spoken = new Set(norm(spokenText)); const spokenList = [...spoken]; // words being typed (prefixes of spoken words) are allowed
   const unspoken = new Map(), overlaps = new Map(); let prevKeys = new Set();
   for (let t = 0; t < end; t += step) {
     const res = await p.evaluate(t => {
@@ -36,7 +36,7 @@ const [,, file, stepArg] = process.argv; const step = +(stepArg || .25);
       out.groups = [...groups.values()]; out.groups.forEach(g => { const h = g.b - g.t; g.t += h * .18; g.b -= h * .18; }); out.groups.forEach(g => { g.full = g.el.closest('#subs') ? '' : (g.el.innerText || g.txt); delete g.el; out.words.push(g.full); }); return out;
     }, t);
     res.words.join(' ');
-    for (const w of norm(res.words.join(' '))) if (!spoken.has(w) && !/^\d+$/.test(w)) { if (!unspoken.has(w)) unspoken.set(w, t); }
+    for (const w of norm(res.words.join(' '))) if (!spoken.has(w) && !/^\d+$/.test(w) && !spokenList.some(s => s.startsWith(w))) { if (!unspoken.has(w)) unspoken.set(w, t); }
     const g = res.groups; const curKeys = new Set();
     for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) {
       const A = g[i], B = g[j]; const ix = Math.min(A.r, B.r) - Math.max(A.l, B.l), iy = Math.min(A.b, B.b) - Math.max(A.t, B.t);
