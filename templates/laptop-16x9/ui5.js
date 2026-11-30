@@ -213,25 +213,23 @@ U.iphone=(host,x,y)=>{host.insertAdjacentHTML('beforeend',`
 // ---------- professional end card ----------
 U.endCard=(host,head)=>{host.insertAdjacentHTML('beforeend',`<div class="endcard" id="ec">
  <div class="lg"><img src="assets/logo.png"><div class="shine"></div></div>
- <div class="tagl">Websites for local businesses in Cyprus</div><div class="bar"></div>
+ <div class="bar"></div>
  <div class="head">${head}</div>
  <div class="acts">
   <div class="act" id="ea1"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z M10 13l11-10" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></i>Send us a DM</div>
   <div class="act" id="ea2"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle class="dt" cx="9" cy="10.5" r="1.3" fill="#fff"/><circle class="dt" cx="12" cy="10.5" r="1.3" fill="#fff"/><circle class="dt" cx="15" cy="10.5" r="1.3" fill="#fff"/></svg></i>Leave a comment</div></div>
  <div class="call">We'll contact you.</div>
- <div class="site">cywebdev.com</div></div>`);const ec=host.querySelector('#ec');ec._hl=null;return ec;};
+ </div>`);const ec=host.querySelector('#ec');ec._hl=null;return ec;};
 U.endAnim=(ec,t,a,ctaAt)=>{ // a = card start, ctaAt = when the voice says "send us a DM"
   ec.style.opacity=t<a?0:E(P(t,a,a+.35));
   const lg=ec.querySelector('.lg'),k=P(t,a+.1,a+.9);lg.style.opacity=E(k);lg.style.transform=`scale(${.75+.25*EB(k)})`;
   ec.querySelector('.shine').style.backgroundPosition=`${100-E(P(t,a+.9,a+1.8))*100}% 0`;
-  const tg=E(P(t,a+.6,a+1.1));const tl=ec.querySelector('.tagl');tl.style.opacity=tg;tl.style.letterSpacing=(4+6*(1-tg))+'px';
-  ec.querySelector('.bar').style.transform=`scaleX(${E(P(t,a+.8,a+1.3))})`;
-  const h=ec.querySelector('.head');if(!ec._hl&&U.letters)ec._hl=U.letters(h);if(ec._hl)U.lettersIn(ec._hl,t,a+.85,.018,.5);
+    ec.querySelector('.bar').style.transform=`scaleX(${E(P(t,a+.8,a+1.3))})`;
+  const h=ec.querySelector('.head');if(!ec._hl&&U.letters)ec._hl=U.letters(h);if(ec._hl)U.lettersIn(ec._hl,t,a+.85,.018,.5,34);
   ['ea1','ea2'].forEach((id,i)=>{const e=ec.querySelector('#'+id);const s=ctaAt+i*.45;const kk=P(t,s,s+.5);e.style.opacity=t<s?0:Math.min(1,kk*3);e.style.transform=`translateY(${(1-EB(kk))*40}px) scale(${.9+.1*EB(kk)})`;});
   const plane=ec.querySelector('#ea1 svg');plane.style.transform=`translate(${Math.sin(t*3)*2}px,${-Math.abs(Math.sin(t*3))*2}px)`;
   ec.querySelectorAll('#ea2 .dt').forEach((d,i)=>d.style.opacity=.35+.65*Math.max(0,Math.sin(t*6-i*.9)));
-  const c=E(P(t,ctaAt+1.3,ctaAt+1.8));const cl=ec.querySelector('.call');cl.style.opacity=c;cl.style.transform=`translateY(${(1-c)*20}px)`;
-  ec.querySelector('.site').style.opacity=E(P(t,ctaAt+1.6,ctaAt+2.1));};
+  const c=E(P(t,ctaAt+1.3,ctaAt+1.8));const cl=ec.querySelector('.call');cl.style.opacity=c;cl.style.transform=`translateY(${(1-c)*20}px)`;};
 
 U.ipad=(host,x,y)=>{host.insertAdjacentHTML('beforeend',`
 <div class="phone" id="ipad" style="position:absolute;left:${x}px;top:${y}px;width:380px;height:520px;border-radius:30px;background:#141416;padding:12px;box-shadow:0 30px 70px rgba(3,23,63,.28),inset 0 0 0 2px #4a4a4e">

@@ -28,3 +28,5 @@ Each page has `L` (subtitle lines with start/end seconds from the voice) and `KF
 
 ## Start here (new reel)
 Read `DESIGN-SYSTEM.md`, `UI-KIT.md`, `REELS.md`, then copy `reel-starter.html`. Tools: `render.js`, `mux.sh`, `check-reel.sh`, `sfx_starter.py`. Target quality: `../examples/*.mp4`. Daily recipe: `DAILY.md`.
+
+Checks: `check-layout.js` (overlaps + spoken text), `check-reel.sh` (file format).

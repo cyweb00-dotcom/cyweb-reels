@@ -6,7 +6,7 @@
 .gchat{position:absolute;width:560px;padding:22px 26px;opacity:0}
 .gchat .h{display:flex;justify-content:space-between;font-size:24px;color:#6b7a93;font-weight:600}
 .gchat .m{font-size:34px;font-weight:700;margin-top:8px;color:#03173F}
-#ok{position:absolute;left:1030px;top:610px;width:520px;padding:20px 26px;opacity:0;display:flex;gap:18px;align-items:center}
+#ok{position:absolute;left:1180px;top:630px;width:116px;height:116px;border-radius:58px;opacity:0;display:flex;align-items:center;justify-content:center}
 #cap2{top:760px;opacity:0}
 </style></head><body><div id="s">
  <div id="bg" style="background:linear-gradient(160deg,#ffffff 0%,#eef5ff 55%,#dcebff 100%)">
@@ -14,9 +14,9 @@
   <div class="sheen" id="sh2" style="left:-260px;top:620px;width:700px;height:700px;background:radial-gradient(circle,rgba(60,150,255,.18),rgba(60,150,255,0) 70%)"></div></div>
  <div id="cam"></div>
  <div id="ov">
-  <div id="stag"><span id="sw1">More than</span><span id="sw2">just looks.</span></div>
-  <div class="glass" id="ok"><div class="chk" style="background:#22c55e;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center"></div><div><div style="font-size:30px;font-weight:800;color:#03173F">Booking confirmed</div><div style="font-size:24px;color:#6b7a93;font-weight:600">Friday, 20:00</div></div></div>
-  <div class="glass gchat" id="wa"><div class="h"><span>WhatsApp</span><span>now</span></div><div class="m">Hi! Can I book Friday?</div></div>
+  <div id="stag"><span id="sw1">More than</span> <span id="sw2">look good.</span></div>
+  <div class="glass" id="ok"><div class="chk" style="background:#22c55e;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center"></div></div>
+  <div class="glass gchat" id="wa" style="width:430px;display:flex;align-items:center;gap:18px"><span id="waI"></span><span style="font-size:42px;font-weight:800;color:#03173F;letter-spacing:-1px">WhatsApp</span></div>
   <div id="tilesHost"></div>
   <div class="cap" id="cap2" style="top:772px">Want a website <b>like this?</b></div>
   <div id="fade" style="position:absolute;left:0;top:840px;width:1920px;height:240px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
@@ -41,10 +41,10 @@ const R=U.desktop(scr,{}); R.page.innerHTML=U.siteHTML(); R.page.style.height='1
 $('pc')&&0;
 const pcEl=$('pc');
 pcEl.insertAdjacentHTML('beforeend',`<div class="hlb" id="hS" style="left:24px;top:428px;width:872px;height:196px"></div><div class="hlb" id="hP" style="left:488px;top:76px;width:408px;height:336px"></div><div class="hlb" id="hC" style="left:512px;top:984px;width:384px;height:194px"></div><div class="hlb" id="hB" style="left:28px;top:340px;width:180px;height:68px;border-radius:34px"></div>`);
-$('ok').querySelector('.chk').innerHTML=U.I.check;
-const GL=U.glassList(ov,{x:110,y:150,w:540,title:'Every CYWEB site',items:['Clear services','Real photos','Where to find you','One-tap booking','WhatsApp chat']});
+$('ok').querySelector('.chk').innerHTML=U.I.check.replace('width="16" height="16"','width="44" height="44"');$('waI').innerHTML=U.wa('#25D366',64);
+const GL=U.glassList(ov,{x:110,y:150,w:540,title:'A great website',items:['Your services','Your real photos','Where to find you','Book in one tap','Message on WhatsApp']});
 ov.insertBefore(GL.el,$('stag'));
-const GP=U.glassPill(ov,{x:900,y:640,w:700,text:'Book a table, Friday 20:00'});
+const GP=U.glassPill(ov,{x:900,y:640,w:700,text:'Book in one tap'});
 const TL=U.tiles($('tilesHost'),{x:215,y:130,cols:8,rows:3,size:170,gap:14,rise:40});
 const ec=U.endCard(ov,'Want a website like this?');
 const IT=[T[1],4.2,5.36,T[2]+.1,T[3]+.1];            // list items turn active with the voice

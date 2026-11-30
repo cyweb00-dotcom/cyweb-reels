@@ -57,6 +57,7 @@ Chromium + Playwright and ffmpeg are already installed (`require('playwright')` 
 Read `SOUND-MAP.md` (which sound for which animation, from the glass reference) and build events with `sfx_macros.py` (`typing`, `riser`, `reveal`, `ding`, `click`, `wheel`).
 
 ## 5. Check before rendering (required)
+**Run `node check-layout.js yourpage.html` first. It must print PASS.** It fails if any text or card overlaps another, or if ANY word written on screen (big text, chips, cards, notifications, end card) is not said in the voice script (the `L` list). Fix the page text so it uses words the voice says. Text inside the laptop/phone screens (the demo app UI) and the logo are exempt.
 (Preview frames first. Starter test: `OUT=/tmp/shots node dbg.js reel-starter.html 1 4 8`)
 ```bash
 OUT=/tmp/shots node dbg.js yourpage.html 0.2 0.9 2 3.5 5 7 9 11 13 15 17 19   # 12+ moments across the reel
@@ -87,3 +88,5 @@ Do not schedule unless it prints PASS.
   5. `#CywebDev` plus 2 or 3 other hashtags that vary
   6. CYWEB team
 - NO pixel-block dissolve (owners dislike it). Scene cuts: clean white fade only.
+
+- Every written word on screen must also be SAID by the voice (check-layout.js enforces it). The end card shows only what is said: headline, Send us a DM, Leave a comment, We'll contact you. No tagline, no URL on the card (the URL goes in the caption).

@@ -20,7 +20,7 @@
   <img id="hlogo" src="assets/logo.png">
   <div class="mask" style="top:320px;overflow:visible"><div id="t1">This is how we build</div></div>
   <div class="mask" style="top:438px;overflow:visible"><div id="t2" style="font-weight:300">a website for <span class="hasmk" style="font-weight:800;color:#0058F3;padding:0 6px"><span class="mk"></span>your business.</span></div></div>
-  <div id="chip4" style="position:absolute;left:0;right:0;top:600px;text-align:center;opacity:0"><span style="display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:#03173F;color:#fff;font-size:30px;font-weight:700"><span id="n4" style="display:inline-block;width:26px;text-align:center;color:#3D9BFF">1</span> simple steps</span></div>
+  <div id="chip4" style="position:absolute;left:0;right:0;top:600px;text-align:center;opacity:0"><span style="display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:#03173F;color:#fff;font-size:30px;font-weight:700"><span id="n4" style="display:inline-block;width:26px;text-align:center;color:#3D9BFF">1</span> steps</span></div>
   <div id="topband" style="position:absolute;left:0;top:0;width:1920px;height:190px;background:linear-gradient(180deg,#fff 62%,rgba(255,255,255,0));opacity:0"></div>
   <div id="steps"><div class="ln"></div><div class="lf" id="lf"></div></div>
   <div id="fade" style="position:absolute;left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
@@ -42,7 +42,7 @@ const O=0.3, L=[
 const T=L.map(l=>l.s);
 const $=id=>document.getElementById(id);
 // stepper
-const SN=['Discover','Design','Every device','One-tap contact'];
+const SN=['Learn','Design','Every phone','One tap'];
 SN.forEach((n,i)=>$('steps').insertAdjacentHTML('beforeend',`<div class="st" id="stp${i}" style="left:${30+i*413}px"><div class="n">${i+1}</div><div class="tt">${n}</div></div>`));
 const STEP=[T[1],T[2],T[4],T[5],T[7]];
 const cam=$('cam');

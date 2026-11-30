@@ -46,7 +46,7 @@ const O=0.3, L=[
  {s:12.80+O,e:14.82+O,text:'Want a website like this for your business?',hide:true},{s:15.23+O,e:18.20+O,text:"Send us a DM or leave a comment, and we'll contact you.",hide:true}], END=18.20+O;
 const T=L.map(l=>l.s);
 const $=id=>document.getElementById(id);
-$('chk').innerHTML='<div class="tag" style="display:flex;justify-content:space-between"><span>EVERY SITE WE BUILD HAS</span><span><span id="kc">0</span>/4</span></div>'+['A clear headline','Big buttons on phones','Real photos of your work','An easy way to reach you'].map((x,i)=>`<div class="row" id="k${i}"><span class="chk"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${x}</div>`).join('');
+$('chk').innerHTML='<div class="tag" style="display:flex;justify-content:space-between"><span>EVERY SITE WE BUILD HAS</span><span><span id="kc">0</span>/4</span></div>'+['A clear headline','Big buttons on a phone','Real photos of your work','An easy way to reach you'].map((x,i)=>`<div class="row" id="k${i}"><span class="chk"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>${x}</div>`).join('');
 const cam=$('cam');
 const DS=U.depth($('bg'),11), FL=U.flashEl($('ov'));
 const LH={};['hk1','hk2','hk3','hk4','hk5','hk6','hk7'].forEach(id=>LH[id]=U.letters($(id)));

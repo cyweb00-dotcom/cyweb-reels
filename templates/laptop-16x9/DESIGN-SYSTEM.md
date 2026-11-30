@@ -51,3 +51,8 @@ Inside `#ov`: headline masks, `#fade` (white gradient at the bottom, top 820 px,
 - Background for glass reels: soft white to light blue gradient with two faint blue glows. Still about 70% white.
 - Blue is only the active state (highlight, check, send button, tiles). Navy for text.
 - One glass checklist or prompt bar per reel is enough; do not stack many panels.
+
+## Text rules (30 Nov)
+- Everything written on screen (outside the device screens) must be said by the voice. Same words, so what people read is what they hear.
+- Nothing overlaps: no text on text, no card on text. Floating cards sit in free space.
+- `check-layout.js` checks both automatically.
