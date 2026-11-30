@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="lib3.js"></script><script src="wa_path.js"></script><script src="ui5.js"></script><link rel="stylesheet" href="base5.css"><style>
+/* STARTER: copy this file, rename it, then change the TODO parts. Keep the structure. */
+.grid{position:absolute;left:-200px;top:-200px;width:2400px;height:1500px;background-image:linear-gradient(rgba(3,23,63,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(3,23,63,.045) 1px,transparent 1px);background-size:64px 64px}
+.mask{position:absolute;left:0;right:0;text-align:center}
+.mask>div{font-family:"Inter Display";font-size:100px;font-weight:800;letter-spacing:-4px;line-height:1.08;color:#03173F}
+#hlogo{position:absolute;left:900px;top:120px;width:120px;opacity:0}
+</style></head><body><div id="s">
+ <div id="bg"><div class="grid" id="grid"></div></div>
+ <div id="cam"></div>
+ <div id="ov">
+  <img id="hlogo" src="assets/logo.png">
+  <div class="mask" style="top:320px"><div id="t1">Would your customers</div></div>             <!-- TODO hook line 1 -->
+  <div class="mask" style="top:438px"><div id="t2" style="font-weight:300">find you <span class="hasmk" style="font-weight:800;color:#0058F3;padding:0 6px"><span class="mk"></span>online?</span></div></div> <!-- TODO hook line 2 -->
+  <div id="fade" style="position:absolute;left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
+  <div id="subs"><div class="pill"></div></div>
+  <img id="wm" src="assets/logo.png">
+ </div>
+</div>
+<script>
+// TODO: one entry per spoken phrase. Times = pauses found with silencedetect on your voice file (+O). hide:true when big text already shows the phrase.
+const O=0.3, L=[
+ {s:0+O,e:2.4+O,text:'Would your customers find you online?',hide:true},
+ {s:2.8+O,e:6.2+O,text:'A clear website shows who you are and what you do,'},
+ {s:6.5+O,e:10.0+O,text:'and makes it easy to contact you in one tap.'},
+ {s:10.6+O,e:12.8+O,text:'Want a website like this for your business?',hide:true},
+ {s:13.1+O,e:16.0+O,text:"Send us a DM or leave a comment, and we'll contact you.",hide:true}], END=16.0+O;
+const T=L.map(l=>l.s);
+const $=id=>document.getElementById(id);
+const cam=$('cam');
+const DS=U.depth($('bg'),3), FL=U.flashEl($('ov'));
+const LT1=U.letters($('t1')), LT2=U.letters($('t2'));
+const {lap,scr}=U.laptop(cam);
+const R=U.desktop(scr,{});
+R.page.innerHTML=U.siteHTML(); R.page.style.height='1250px';        // TODO: swap for another screen (WhatsApp Web, phone...)
+const ec=U.endCard($('ov'),'Want a website like this?');              // TODO headline for the topic
+const VC={x:960,y:560,s:.95,cx:960,cy:560};
+const KF=[{t:0,...VC},{t:3.0,...VC},{t:3.8,x:1185,y:470,s:1.55,cx:960,cy:575},{t:7.0,x:1185,y:470,s:1.55,cx:960,cy:575},{t:7.8,...VC},{t:END,...VC}];
+function frame(t){
+  $('grid').style.transform=`translate(${-(t*18)%64}px,${-(t*10)%64}px)`;
+  // hook: logo + two lines, motion from frame 1
+  const h=E(P(t,.1,.6)); $('hlogo').style.opacity=h*(1-E(P(t,2.2,2.6))); $('hlogo').style.transform=`translateY(${(1-h)*20}px)`;
+  U.punch($('s'),t);
+  U.lettersIn(LT1,t,.12,.022,.5); U.lettersIn(LT2,t,.45,.022,.5); U.mark($('t2').querySelector('.hasmk'),t,1.35,.45,'#fff');
+  U.lettersOut(LT1,t,2.3); U.lettersOut(LT2,t,2.35); $('t2').querySelector('.mk').style.opacity=1-E(P(t,2.3,2.6));
+  // laptop arrives, then idles with a slow 3D orbit
+  const lk=EIO(P(t,2.5,3.4)); lap.style.opacity=t<2.5?0:1-E(P(t,10.4,10.8));
+  lap.style.transform=t<3.4?`perspective(2200px) translateY(${(1-lk)*620}px) rotateX(${(1-lk)*22}deg)`:(t>=10.4?`translateY(${E(P(t,10.4,10.8))*320}px)`:U.orbit(t));
+  // TODO: scenes for each phrase (use T[i]); every element gets an in and an out
+  U.addr(R,t,{text:'examplestudio.com',typeAt:3.2,cps:22,loadAt:4.4,loadDur:.6});
+  R.page.style.opacity=t<4.0?0:E(P(t,4.0,4.8));
+  const C=U.camLive(U.camAt(t,KF),t,[T[1],T[2]]); U.applyCam(cam,C); U.depthAnim(DS,t,C);
+  U.flash(FL,t,[2.6,10.5]);
+  U.endAnim(ec,t,10.6,T[4]);                                          // end card: starts at the closing question, buttons at the DM line
+  $('wm').style.opacity=(t>3.2&&t<10.4)?1:0;
+  U.subs($('subs'),t,L,END);
+}
+window.frame=frame;
+</script></body></html>

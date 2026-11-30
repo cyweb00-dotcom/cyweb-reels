@@ -1,3 +1,16 @@
+/* fonts bundled in the repo (SIL OFL), so every machine renders the same */
+@font-face{font-family:'Inter';font-weight:300;font-style:normal;src:url(fonts/Inter-Light.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-style:normal;src:url(fonts/Inter-Regular.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-style:normal;src:url(fonts/Inter-Medium.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-style:normal;src:url(fonts/Inter-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-style:normal;src:url(fonts/Inter-Bold.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:800;font-style:normal;src:url(fonts/Inter-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:300;font-style:normal;src:url(fonts/InterDisplay-Light.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:400;font-style:normal;src:url(fonts/InterDisplay-Regular.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:500;font-style:normal;src:url(fonts/InterDisplay-Medium.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:600;font-style:normal;src:url(fonts/InterDisplay-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:700;font-style:normal;src:url(fonts/InterDisplay-Bold.woff2) format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:800;font-style:normal;src:url(fonts/InterDisplay-ExtraBold.woff2) format('woff2')}
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff}
 #s{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:"Inter",sans-serif;color:#03173F}

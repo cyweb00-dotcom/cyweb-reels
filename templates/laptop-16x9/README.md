@@ -25,3 +25,6 @@ ffmpeg -framerate 30 -i frames/%05d.jpg -i audio/voice-whatsapp.wav -i sfx_b.wav
   -map 0:v -map "[a]" -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac out.mp4
 ```
 Each page has `L` (subtitle lines with start/end seconds from the voice) and `KF` (camera keyframes). Times come from the voice file's pauses: `ffmpeg -i voice.mp3 -af silencedetect=noise=-38dB:d=0.16 -f null -`.
+
+## Start here (new reel)
+Read `DESIGN-SYSTEM.md`, `UI-KIT.md`, `REELS.md`, then copy `reel-starter.html`. Tools: `render.js`, `mux.sh`, `check-reel.sh`, `sfx_starter.py`. Target quality: `../examples/*.mp4`. Daily recipe: `DAILY.md`.

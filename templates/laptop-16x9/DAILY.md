@@ -1,7 +1,12 @@
 # Daily reel recipe (for Max)
 
 Make ONE reel a day from these templates. Same look and quality as the approved reels in `2026-11-29/` and the newest example `reel-whatsapp-mix.html`.
-Read `README.md` (files, commands) and `../reference/reference-breakdown.md` (animation techniques) first.
+Read these first, in this order:
+1. `DESIGN-SYSTEM.md` (frame, size, colours, coordinates, motion rules)
+2. `UI-KIT.md` (every helper: devices, text, camera, iris, pixels, scan, hand, end card)
+3. `REELS.md` (approved scripts, subtitle timings, camera keyframes) and watch `../examples/*.mp4` (the target quality)
+4. `../reference/reference-breakdown.md` (animation techniques) and `README.md` (files, commands)
+Start every new reel from `reel-starter.html` (clean skeleton) or copy the closest approved page.
 
 ## 0. Setup (about 2 minutes)
 ```bash
@@ -46,9 +51,10 @@ Chromium + Playwright and ffmpeg are already installed (`require('playwright')` 
 - Effects are real recordings in `sfx/` (credits in `sfx/CREDITS.md`) and real piano notes (Meta Piano). NEVER AI-generated or code-synthesised sounds.
 - NEVER use swish or whoosh sounds (owners dislike them; `sfx7.py` already drops them).
 - Match each sound to its animation: soft `pop` when an item appears, ascending piano notes (C5 E5 G5 C6) for steps and counters, soft `click` for a button tap, soft `thump` on a selection, `notif` for a WhatsApp message, `confirm` for a booking, a piano chord (C4 E4 G4 B4 D5) on the logo.
-- Write an event list like `sfx8.py` (copy it, change the times), run it: `PIANO=$PIANO python3 yourfile.py` makes `sfx_xxx.wav`. At most about 1.5 sounds per second, quiet.
+- Copy `sfx_starter.py` (or `sfx8.py`), change the times, run: `PIANO=$PIANO python3 sfx_new.py SECONDS sfx_new.wav`. At most about 1.5 sounds per second, quiet.
 
 ## 5. Check before rendering (required)
+(Preview frames first. Starter test: `OUT=/tmp/shots node dbg.js reel-starter.html 1 4 8`)
 ```bash
 OUT=/tmp/shots node dbg.js yourpage.html 0.2 0.9 2 3.5 5 7 9 11 13 15 17 19   # 12+ moments across the reel
 ```
@@ -59,14 +65,13 @@ Look at the images (`/tmp/shots/shot_<t>.jpg`). Fix and re-check until:
 - every element appears at the time the voice says it
 If it still fails after one fix round: do not schedule. Report it.
 
-## 6. Render and mix
+## 6. Render, mix and check
 ```bash
 node render.js yourpage.html /tmp/frames SECONDS            # SECONDS = voice length + about 2.5 s
-ffmpeg -y -framerate 30 -i /tmp/frames/%05d.jpg -i voice.mp3 -i sfx_xxx.wav -filter_complex \
- "[1:a]aresample=44100,aformat=channel_layouts=stereo,adelay=300|300,volume=1.3[v];[2:a]volume=0.9[s];[v][s]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]" \
- -map 0:v -map "[a]" -c:v libx264 -pix_fmt yuv420p -crf 17 -preset slow -c:a aac -b:a 192k -t SECONDS -movflags +faststart reel-1.mp4
+./mux.sh /tmp/frames voice.mp3 sfx_new.wav SECONDS reel-1.mp4   # use "none" instead of voice.mp3 if there is no voice
+./check-reel.sh reel-1.mp4 SECONDS                          # must print PASS (1920x1080, 30 fps, h264+aac, under 15 MB)
 ```
-File size should be under about 15 MB (use `-crf 20` if bigger). Check with `ffprobe` that it is 1920x1080 and the right length.
+Do not schedule unless it prints PASS.
 
 ## 7. Save and schedule
 - Save `YYYY-MM-DD/reel-1.mp4` and `YYYY-MM-DD/caption.txt` (caption + the script) to the `main` branch of cyweb00-dotcom/cyweb-reels (Composio, alias cyweb00-dotcom). Fallback: Google Drive folder "CYWEB Reels".
