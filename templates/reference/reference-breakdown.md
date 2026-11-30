@@ -1,5 +1,7 @@
 # Reference video breakdown (kinetic-type + UI-demo reel)
 
+> OWNER DECISIONS (override everything below): NO pixel-block dissolve (use a clean white fade cut), NO blur on text or UI (all motion is sharp: fade, slide, scale, mask). Sections 2, 4.8 and 4.9 mention them only as observations of the reference video.
+
 Study notes only. We learn the techniques and rebuild them with CYWEB content. We never copy the creator's words, handle, logos (Google, Instagram) or the panda sticker.
 
 ## 0. What it is
