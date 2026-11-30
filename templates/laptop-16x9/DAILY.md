@@ -23,6 +23,7 @@ Chromium + Playwright and ffmpeg are already installed (`require('playwright')` 
   - `reel-whatsapp-mix.html`: WhatsApp assistant (newest, most techniques)
   - `reel-how-we-build.html`: "How we build your website" in 4 steps
   - `reel-before-after.html`: before and after + what every site has
+  - `reel-glass.html`: glass checklist, prompt bar and tile wave (what every site has)
   - New ideas: a checklist ("what every business website needs"), "behind the scenes", a feature of a CYWEB site (WhatsApp button, map, photos, opening hours, phone friendly).
 - Never: Google review cards, myths, AI wording, prices, real client names or numbers. The demo business is a placeholder (for example "Example Studio", "Example Cafe").
 - Show a picture or UI instead of saying everything on screen (a search bar, a clock, a chat, a map). Big text only for key words.
@@ -78,6 +79,8 @@ node render.js yourpage.html /tmp/frames SECONDS            # SECONDS = voice le
 Do not schedule unless it prints PASS.
 
 ## 7. Save and schedule
+- Keep the mp4 under about 10 MB (use `-crf 20` if bigger): saving through Composio sends the file as text and large files can fail.
+- Progress log: keep `/tmp/run.log` (one line per step with the time). Save it as `YYYY-MM-DD/run-log.txt` in the repo after Step 0, after the voice, after the render and at the very end (or at the first failure), so the owners can see where a run stopped.
 - Save `YYYY-MM-DD/reel-1.mp4` and `YYYY-MM-DD/caption.txt` (caption + the script) to the `main` branch of cyweb00-dotcom/cyweb-reels (Composio, alias cyweb00-dotcom). Fallback: Google Drive folder "CYWEB Reels".
 - Schedule in Metricool (brand 7496937, Asia/Nicosia) with the public raw link `https://raw.githubusercontent.com/cyweb00-dotcom/cyweb-reels/main/YYYY-MM-DD/reel-1.mp4`: providers instagram (type REEL), facebook (type REEL), tiktok. autoPublish true (it posts by itself).
 - Caption (English, no emojis, no prices, never AI):
