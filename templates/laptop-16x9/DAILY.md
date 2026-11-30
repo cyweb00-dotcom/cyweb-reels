@@ -3,7 +3,7 @@
 Make ONE reel a day from these templates. Same look and quality as the approved reels in `2026-11-29/` and the newest example `reel-whatsapp-mix.html`.
 Read these first, in this order:
 1. `DESIGN-SYSTEM.md` (frame, size, colours, coordinates, motion rules)
-2. `UI-KIT.md` (every helper: devices, text, camera, iris, pixels, scan, hand, end card)
+2. `UI-KIT.md` (every helper: devices, text, camera, iris, scan, hand, end card)
 3. `REELS.md` (approved scripts, subtitle timings, camera keyframes) and watch `../examples/*.mp4` (the target quality)
 4. `../reference/reference-breakdown.md` (animation techniques) and `README.md` (files, commands)
 Start every new reel from `reel-starter.html` (clean skeleton) or copy the closest approved page.
@@ -41,7 +41,7 @@ Chromium + Playwright and ffmpeg are already installed (`require('playwright')` 
 
 ## 3. Build the page
 - Edit the copied page: text, `L`, the scene times (they follow the voice), the screen content (Safari / WhatsApp Web / iPhone / Android / iPad in `ui5.js`).
-- Use at least 3 techniques from the reference notes (`U.stagger2`, `U.iris`, `U.glassIcon`, `U.arcDraw`, `U.scan`, `U.hand` + drag chip, `U.pixels`, `U.zoomSentence`, `U.letters`, `U.mark`, `U.count`).
+- Use at least 3 techniques from the reference notes (`U.stagger2`, `U.iris`, `U.glassIcon`, `U.arcDraw`, `U.scan`, `U.hand` + drag chip, `U.zoomSentence`, `U.letters`, `U.mark`, `U.count`).
 - NO blur anywhere on text or UI: every animation is sharp (fade, slide, scale, mask).
 - Always: motion from frame 1 (`U.punch`), a hook in the first 2 seconds, camera moves (`U.camAt` + `U.camLive`), slow 3D orbit (`U.orbit`), karaoke subtitles, CYWEB logo bottom-left, the branded end card (`U.endCard` + `U.endAnim`, headline matches the topic).
 - Look: about 70% white, 20% navy, 10% blue. Brand blue #0058F3, navy #03173F. Each reel a different background style (grid, rings, stripes).
@@ -84,3 +84,4 @@ Do not schedule unless it prints PASS.
   4. cywebdev.com
   5. `#CywebDev` plus 2 or 3 other hashtags that vary
   6. CYWEB team
+- NO pixel-block dissolve (owners dislike it). Scene cuts: clean white fade only.

@@ -294,11 +294,9 @@ U.arcDraw=(path,dot,t,a,d)=>{const L=path.getTotalLength(),k=E(P(t,a,a+d));path.
   const p=path.getPointAtLength(L*k);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.style.opacity=(k>0&&k<1)?1:0;};
 // scan reveal: a soft blue band sweeps down and uncovers the content
 U.scan=(page,band,t,a,d,H)=>{const k=E(P(t,a,a+d));page.style.clipPath=`inset(0 0 ${(1-k)*100}% 0)`;band.style.top=(k*H-150)+'px';band.style.opacity=(k>0&&k<1)?1:0;};
-// pixel dissolve: a grid of blue blocks fades in, then out, covering the cut
-U.pixels=(host,cell=60)=>{const cols=Math.ceil(1920/cell),rows=Math.ceil(1080/cell),col=['#dbe2f8','#b9cdfb','#c7d9fc','#97abe2','#e5ecfc'],bl=[];
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const r=Math.abs((Math.sin(x*12.9898+y*78.233)*43758.5453)%1);const d=document.createElement('div');
-   d.style.cssText=`position:absolute;left:${x*cell}px;top:${y*cell}px;width:${cell+1}px;height:${cell+1}px;background:${col[(x*7+y*3)%5]};opacity:0`;host.appendChild(d);bl.push({d,r});}return bl;};
-U.pixelsAnim=(bl,t,a,m,b)=>{const pin=P(t,a,m),pout=P(t,m,b);bl.forEach(o=>{const i=clamp((pin-o.r*.62)/.38),u=clamp((pout-o.r*.62)/.38);o.d.style.opacity=t<a?0:(t<m?i*.95:(1-u)*.95);});};
+// clean white cut (replaces the old pixel-block dissolve, which the owners do not want): a plain white cover fades in, then out
+U.pixels=(host,cell)=>{const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;background:#fff;opacity:0';host.appendChild(d);return [{d}];};
+U.pixelsAnim=(bl,t,a,m,b)=>{const pin=E(P(t,a,m)),pout=E(P(t,m,b));bl[0].d.style.opacity=t<a?0:(t<m?pin:1-pout);};
 // sentence that builds word by word (pale -> dark by age) then zooms out to nothing
 U.zoomSentence=(host,words)=>{host.innerHTML=words.map(w=>`<span class="zw" style="display:inline-block;white-space:nowrap">${w}</span>`).join('');return [...host.querySelectorAll('.zw')];};
 U.zoomAnim=(host,ws,t,a,step,shrinkAt,shrinkD,endAt)=>{const sk=E(P(t,shrinkAt,shrinkAt+shrinkD)),fo=E(P(t,endAt,endAt+.25));

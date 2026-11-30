@@ -23,7 +23,7 @@ Load order in every page: `lib3.js`, `wa_path.js`, `ui5.js`, then `<link rel=sty
 - `U.depth(bg,seed)` creates parallax shapes, `U.depthAnim(shapes,t,C)` moves them with the camera.
 - `U.punch(stage,t,d)` first-frame punch-in. `U.flashEl(host)` + `U.flash(el,t,times)`.
 - `U.iris(el,t,a,d,cx,cy,out)` circle reveal (becomes the background).
-- `U.pixels(host,cell)` + `U.pixelsAnim(blocks,t,a,mid,b)` pixel dissolve.
+- `U.pixels(host)` + `U.pixelsAnim(c,t,a,mid,b)` clean white cut (a plain white cover fades in and out). NO pixel blocks, the owners do not want them.
 - `U.scan(page,band,t,a,d,H)` scan-reveal of a page or list.
 - `U.arcDraw(path,dot,t,a,d)` thin line that draws with a dot at its head.
 

@@ -97,6 +97,6 @@ Circle (iris) reveal that becomes the background; background colour cross-fade; 
 - A silent gap of about 0.3 s before the end.
 
 ## 6. What to add to our CYWEB kit
-New helpers: stagger2(word pair), colourByAge sentence with marquee, caret-follow typing pan, scan-reveal list, hand cursor (open, fist) + click, chip detach/drag with spring tilt, iris reveal, pixel dissolve, dashed-line wipe, zoom-out sentence, cropped-edge text slides, glassy icon pop, cyan arc draw.
+New helpers: stagger2(word pair), colourByAge sentence with marquee, caret-follow typing pan, scan-reveal list, hand cursor (open, fist) + click, chip detach/drag with spring tilt, iris reveal, white cut, dashed-line wipe, zoom-out sentence, cropped-edge text slides, glassy icon pop, cyan arc draw.
 New storytelling rule: replace words with UI pictures (a search bar for "searching", a clock for "time", a WhatsApp chat for "message").
 Sound rule: voice-first, no music unless the owners ask; short thumps on UI selects, a riser into the call to action.

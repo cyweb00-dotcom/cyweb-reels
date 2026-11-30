@@ -71,5 +71,5 @@ const KF=[{t:0,...V0},{t:5.0,...V0},{t:5.8,...V1},{t:5.9,...V1},{t:6.6,x:756,y:5
 
 ## What each approved reel teaches
 - How we build: stepper bar (4 steps + progress line), Notes window typing a brief, Safari typing an address, wireframe turning into the real design, highlight boxes, iPad and Android joining the laptop, tap to call/WhatsApp/book with toast, end card.
-- WhatsApp mix: stagger2 hook, arc draw, iris reveal with glass icon and notification, phone to laptop, scan reveal of WhatsApp Web, hand tap on a slot, booking confirmation, pixel dissolve, zoom-out sentence, end card.
+- WhatsApp mix: stagger2 hook, arc draw, iris reveal with glass icon and notification, phone to laptop, scan reveal of WhatsApp Web, hand tap on a slot, booking confirmation, zoom-out sentence, end card.
 - Before and after: old site vs new site wipe, "same business, different first impression", feature list with highlights, end card.
