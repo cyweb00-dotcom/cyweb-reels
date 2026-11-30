@@ -1,0 +1,11 @@
+{
+ "background": ["dot-grid + diagonal bands", "line grid (blueprint)", "concentric rings", "diagonal stripes", "floating glass squares", "soft light waves", "night navy + stars (problem scenes only)"],
+ "hook": ["flash-blue word flow", "letters rise in (U.letters)", "two-word stagger (U.stagger2)", "chat bubbles pile up", "counter / ticking clock", "search bar typing", "glass notification pops"],
+ "layout": ["one big device centre", "device right + glass panel left", "device left + glass panel right", "two devices side by side", "diagram of glass cards left to right", "split screen: customer phone / owner laptop"],
+ "devices": ["MacBook only", "iPhone only", "Android only", "MacBook + iPhone", "iPhone + Android", "MacBook + Android + iPad"],
+ "glass": ["glass checklist", "glass prompt bar", "tile wave", "glass chips", "glass step cards with flow lines", "glass cards stack"],
+ "transition": ["iris (circle) reveal", "slide + camera push", "clean white cut", "scan reveal", "wipe", "card flip"],
+ "camera": ["slow push-in", "orbit around the laptop", "pan left to right", "zoom to a close-up then pull back", "static wide with floating UI"],
+ "accent_mood": ["white + brand blue", "navy-dominant (night)", "light blue wash", "white + black text, tiny blue"],
+ "sound_scale": ["C major pentatonic (C D E G A)", "C major triad climb", "A minor pentatonic (A C D E G)", "G major (G B D)"]
+}

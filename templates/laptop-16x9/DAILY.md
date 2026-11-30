@@ -22,10 +22,14 @@ Chromium + Playwright and ffmpeg are already installed (`require('playwright')` 
 Structure, always, in this order (about 25 to 30 s):
 1. HOOK (first 2 s): the customer's problem as a concrete moment, said in the voice and shown big. Example: "A customer wants to book at eleven p.m. Nobody answers."
 2. EXPLAIN THE PROBLEM (4 to 8 s): what happens and what it costs the business, in plain words. Example: "So they book the next business instead. You never even knew." No invented numbers or statistics, no fear tricks, just the real situation.
-3. THE FIX, step by step (10 to 14 s): "Here's how we fix it." Then 2 to 4 concrete things we build or set up, shown on real UI as the voice says each one (glass checklist item turns blue with the voice, the screen shows it working).
+3. THE FIX, shown working (12 to 16 s): "Here's how we fix it." Do NOT just name features ("a clear Book button" is not a solution). Explain and SHOW the real mechanism end to end, on real UI, as the voice says each step: (a) what we set up for the business (for example: we put your hours, services and address into your WhatsApp assistant), (b) what the customer does and sees (taps WhatsApp on the site, gets an answer in seconds, is offered free times, books), (c) what the owner gets (the booking appears in their calendar). The viewer must be able to repeat the story to a friend: this problem, this exact fix, this exact change in the business.
 4. THE RESULT (2 to 3 s): what the owner gets. Example: "You wake up to booked customers."
 5. CTA + end card as in section 2.
 Never make a reel that only shows features. The viewer must understand the problem, feel it, then see exactly how CYWEB fixes it. Working example: `reel-problem-fix.html` (night problem scene, then the day fix). Script length up to about 80 words is fine for this structure (stay under 32 s).
+
+## 0c. VARIETY RULE (owners' rule): no two reels may look the same
+Run `node pick-style.js` before building. It prints a fresh combination (background, hook style, layout, devices, glass element, transition, camera, mood, sound scale) that differs from the last 3 reels (history in `styles-used.json`, options in `styles.json`). Use it, then run `node pick-style.js --save "<topic>"` and commit `styles-used.json` with the reel. Also change the colours' balance, scene order, and the problem moment every time. Never copy the last reel's page with only the words changed.
+If ElevenLabs reports no credits left, say so in the report and make the reel without voice (subtitles + calm sounds) rather than failing.
 
 ## 1. Pick the topic and the base page
 - Rotate. Do not use the same base page twice in 3 days. Do not repeat a script from the last 7 days.
