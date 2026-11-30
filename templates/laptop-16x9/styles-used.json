@@ -1,6 +1,67 @@
 [
- {"date":"2026-11-29","topic":"how we build","background":"line grid (blueprint)","hook":"letters rise in (U.letters)","layout":"one big device centre","devices":"MacBook + Android + iPad","glass":"glass chips","transition":"scan reveal","camera":"zoom to a close-up then pull back","accent_mood":"white + brand blue","sound_scale":"C major triad climb"},
- {"date":"2026-11-30","topic":"what every site has (glass)","background":"soft light waves","hook":"flash-blue word flow","layout":"device right + glass panel left","devices":"MacBook only","glass":"glass checklist","transition":"clean white cut","camera":"orbit around the laptop","accent_mood":"light blue wash","sound_scale":"C major triad climb"},
- {"date":"2026-11-30","topic":"what does your customer see first","background":"dot-grid + diagonal bands","hook":"flash-blue word flow","layout":"device right + glass panel left","devices":"MacBook + iPhone","glass":"glass chips","transition":"clean white cut","camera":"zoom to a close-up then pull back","accent_mood":"white + brand blue","sound_scale":"C major triad climb"},
- {"date":"2026-11-30","topic":"night booking problem then fix","background":"night navy + stars (problem scenes only)","hook":"flash-blue word flow","layout":"device right + glass panel left","devices":"iPhone only","glass":"glass checklist","transition":"iris (circle) reveal","camera":"zoom to a close-up then pull back","accent_mood":"navy-dominant (night)","sound_scale":"C major triad climb"}
+ {
+  "date": "2026-11-29",
+  "topic": "how we build",
+  "background": "line grid (blueprint)",
+  "hook": "letters rise in (U.letters)",
+  "layout": "one big device centre",
+  "devices": "MacBook + Android + iPad",
+  "glass": "glass chips",
+  "transition": "scan reveal",
+  "camera": "zoom to a close-up then pull back",
+  "accent_mood": "white + brand blue",
+  "sound_scale": "C major triad climb"
+ },
+ {
+  "date": "2026-11-30",
+  "topic": "what every site has (glass)",
+  "background": "soft light waves",
+  "hook": "flash-blue word flow",
+  "layout": "device right + glass panel left",
+  "devices": "MacBook only",
+  "glass": "glass checklist",
+  "transition": "clean white cut",
+  "camera": "orbit around the laptop",
+  "accent_mood": "light blue wash",
+  "sound_scale": "C major triad climb"
+ },
+ {
+  "date": "2026-11-30",
+  "topic": "what does your customer see first",
+  "background": "dot-grid + diagonal bands",
+  "hook": "flash-blue word flow",
+  "layout": "device right + glass panel left",
+  "devices": "MacBook + iPhone",
+  "glass": "glass chips",
+  "transition": "clean white cut",
+  "camera": "zoom to a close-up then pull back",
+  "accent_mood": "white + brand blue",
+  "sound_scale": "C major triad climb"
+ },
+ {
+  "date": "2026-11-30",
+  "topic": "night booking problem then fix",
+  "background": "night navy + stars (problem scenes only)",
+  "hook": "flash-blue word flow",
+  "layout": "device right + glass panel left",
+  "devices": "iPhone only",
+  "glass": "glass checklist",
+  "transition": "iris (circle) reveal",
+  "camera": "zoom to a close-up then pull back",
+  "accent_mood": "navy-dominant (night)",
+  "sound_scale": "C major triad climb"
+ },
+ {
+  "date": "2026-11-30",
+  "topic": "same questions all day (no voice)",
+  "background": "floating glass squares",
+  "hook": "chat bubbles pile up",
+  "layout": "diagram of glass cards left to right",
+  "devices": "Android + MacBook (calendar)",
+  "glass": "glass step cards with flow lines",
+  "transition": "slide + camera push",
+  "camera": "pan left to right",
+  "accent_mood": "white + black text, tiny blue",
+  "sound_scale": "A minor pentatonic (A C D E G)"
+ }
 ]

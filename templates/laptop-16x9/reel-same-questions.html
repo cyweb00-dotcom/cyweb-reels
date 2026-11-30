@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="lib3.js"></script><script src="wa_path.js"></script><script src="ui5.js"></script><link rel="stylesheet" href="base5.css"><style>
+/* style: floating glass squares, chat-bubble wall hook, flow diagram, android + laptop calendar, pan from phone to laptop */
+.sq{position:absolute;border-radius:70px;background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(214,229,255,.35));border:2px solid rgba(255,255,255,.95);box-shadow:0 30px 70px rgba(3,23,63,.08)}
+.big{position:absolute;left:0;right:0;text-align:center;font-family:"Inter Display";font-size:84px;font-weight:800;letter-spacing:-3.5px;white-space:nowrap;color:#03173F}
+.qb{position:absolute;padding:22px 36px;border-radius:34px 34px 34px 8px;background:#fff;box-shadow:0 16px 40px rgba(3,23,63,.12),0 0 0 1px rgba(3,23,63,.05);font-size:38px;font-weight:700;color:#03173F;white-space:nowrap;opacity:0}
+.gcard{position:absolute;display:flex;align-items:center;gap:22px;padding:22px 34px 22px 24px;border-radius:40px;opacity:0;white-space:nowrap}
+.gcard .ic{width:72px;height:72px;border-radius:22px;background:linear-gradient(145deg,#4b8cff,#0058F3);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 18px rgba(0,88,243,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.gcard .t2{font-size:40px;font-weight:800;color:#03173F;letter-spacing:-1px}
+.row3{display:flex;align-items:center;gap:20px;font-size:38px;font-weight:700;color:#03173F;opacity:0;margin-top:22px}
+.row3 i{width:58px;height:58px;border-radius:18px;background:#eaf2ff;display:flex;align-items:center;justify-content:center}
+#you{position:absolute;left:760px;top:760px;display:flex;align-items:center;gap:20px;padding:18px 34px 18px 24px;border-radius:44px;font-size:40px;font-weight:800;color:#03173F;opacity:0}
+#you .dt{width:14px;height:14px;border-radius:50%;background:#0058F3;display:inline-block;margin-left:6px}
+.hlb{position:absolute;border:3px solid #0058F3;border-radius:16px;box-shadow:0 0 0 6px rgba(0,88,243,.15);opacity:0;pointer-events:none;z-index:8}
+#zs{position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center;font-family:"Inter Display";font-size:128px;font-weight:700;letter-spacing:-4px;color:#03173F;opacity:0}
+#pix{position:absolute;inset:0;pointer-events:none}
+#scanc{position:absolute;left:0;top:-150px;width:920px;height:120px;background:linear-gradient(180deg,rgba(145,186,254,0),rgba(145,186,254,.55) 60%,rgba(120,170,255,.9));z-index:5;opacity:0}
+#cap{top:100px;left:560px;width:800px;justify-content:center}
+</style></head><body><div id="s">
+ <div id="bg" style="background:linear-gradient(170deg,#ffffff 0%,#f3f8ff 55%,#e6f0ff 100%)">
+  <div class="sq" id="q1" style="left:1300px;top:80px;width:420px;height:420px"></div>
+  <div class="sq" id="q2" style="left:-120px;top:620px;width:480px;height:480px"></div>
+  <div class="sq" id="q3" style="left:820px;top:-160px;width:300px;height:300px"></div>
+  <div class="sq" id="q4" style="left:1520px;top:700px;width:340px;height:340px"></div></div>
+ <div id="cam"></div>
+ <div id="ov">
+  <div class="big" id="t1" style="top:120px"></div>
+  <div class="big" id="t2" style="top:120px"></div>
+  <div class="big" id="t3" style="top:400px"></div>
+  <div id="wall"></div>
+  <div class="glass" id="you"><span>You</span><span><i class="dt"></i><i class="dt"></i><i class="dt"></i></span></div>
+  <div class="glass gcard" id="c1" style="left:150px;top:260px;width:640px;display:block;padding:30px 40px"><div style="font-size:30px;font-weight:700;color:#6b7a93">Your</div>
+    <div class="row3" id="r1"><i></i>Hours</div><div class="row3" id="r2"><i></i>Services</div><div class="row3" id="r3"><i></i>Address</div></div>
+  <svg id="flow" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0"><path id="flp" d="M820 470 C 900 470 980 470 1090 470" fill="none" stroke="#4b8cff" stroke-width="8" stroke-linecap="round"/><circle id="fld" r="12" fill="#4b8cff" cx="820" cy="470"/></svg>
+  <div class="glass gcard" id="c2" style="left:1110px;top:380px"><div class="ic" id="c2i" style="background:linear-gradient(145deg,#7af0aa,#25D366 58%,#10a64a)"></div><div class="t2">WhatsApp assistant</div></div>
+  <div class="glass gcard" id="cap1"><div class="ic"></div><div class="t2">Your calendar</div></div>
+  <div class="glass gcard" id="cap2"><div class="ic"></div><div class="t2">The free times 15:00 16:30 17:30</div></div>
+  <div class="glass gcard" id="cap3"><div class="ic"></div><div class="t2">The booking 16:30</div></div>
+  <div id="pix"></div><div id="zs"></div>
+  <div id="fade" style="position:absolute;left:0;top:840px;width:1920px;height:240px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
+  <div id="subs"><div class="pill"></div></div>
+  <img id="wm" src="assets/logo.png">
+ </div>
+</div>
+<script>
+const L=[
+ {s:.2,e:2.3,text:'Are you open? Where are you? Can I book?',hide:true},
+ {s:2.4,e:4.4,text:'Customers ask the same questions all day.',hide:true},
+ {s:4.8,e:6.8,text:'You answer them again and again.',hide:true},
+ {s:7.2,e:8.6,text:"Here's how we fix it.",hide:true},
+ {s:8.9,e:13.4,text:'We put your hours, services and address into your WhatsApp assistant.'},
+ {s:13.6,e:16.0,text:'A customer taps WhatsApp on your website.'},
+ {s:16.1,e:18.2,text:'The assistant answers in seconds,'},
+ {s:18.4,e:20.0,text:'checks your calendar,'},
+ {s:20.1,e:21.8,text:'offers the free times,'},
+ {s:21.9,e:23.8,text:'and books them in.'},
+ {s:24.0,e:26.2,text:'The booking appears in your calendar.'},
+ {s:26.8,e:28.3,text:'Want this for your business?',hide:true},
+ {s:28.9,e:31.6,text:"Send us a DM or leave a comment, and we'll contact you.",hide:true}], END=31.6;
+const $=id=>document.getElementById(id);
+const cam=$('cam'), ov=$('ov');
+const DS=U.depth($('bg'),17), FL=U.flashEl(ov);
+const T1=U.wordFlow($('t1'),'Customers ask the same questions all day.'), T2=U.wordFlow($('t2'),'You answer them again and again.'), T3=U.wordFlow($('t3'),"Here's how we fix it.");
+// wall of questions: 3 x 3 grid, no overlaps
+const TX=['Are you open?','Where are you?','Can I book?'], COLX=[140,690,1270], ROWY=[330,460,590];
+const BUB=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){const id='qb'+(r*3+c);$('wall').insertAdjacentHTML('beforeend',`<div class="qb" id="${id}" style="left:${COLX[c]}px;top:${ROWY[r]}px">${TX[(c+r)%3]}</div>`);BUB.push($(id));}
+const BT=[.2,.8,1.4,2.6,2.85,3.1,3.35,3.6,3.85];
+const ICO={clock:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0058F3" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',svc:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0058F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M14.5 14.5L20 20M8.5 8.5l3 3"/></svg>',pin:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0058F3" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="#0058F3"/></svg>'};
+$('r1').firstChild.innerHTML=ICO.clock;$('r2').firstChild.innerHTML=ICO.svc;$('r3').firstChild.innerHTML=ICO.pin;
+$('c2i').innerHTML=U.wa('#fff',44);
+const CHK=U.I.check.replace('width="16" height="16"','width="42" height="42"');['cap1','cap2','cap3'].forEach(id=>{$(id).querySelector('.ic').innerHTML=CHK;$(id).style.left='260px';$(id).style.top='70px';});
+['cap1','cap2','cap3'].forEach(id=>{const e=$(id);e.style.left='50%';e.style.marginLeft='0';});
+// devices
+const droid=U.android(cam,1490,330);
+const awrap=droid.querySelector('#aBook').parentElement;
+const wab=droid.querySelector('#aCall');wab.style.cssText+=';background:#25D366;border:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;line-height:48px;box-shadow:0 8px 18px rgba(37,211,102,.35)';wab.innerHTML=U.wa('#fff',22)+'WhatsApp';
+droid.querySelector('#aBook').style.display='none';
+const screenEl=droid.firstElementChild;
+screenEl.insertAdjacentHTML('beforeend',`<div id="wachat" style="position:absolute;left:0;top:28px;width:254px;height:516px;background:#efeae2;opacity:0"><div style="position:absolute;left:0;top:0;width:254px;height:48px;background:#fff;border-bottom:1px solid #e2e2e2"><div style="position:absolute;left:12px;top:9px;width:30px;height:30px;border-radius:50%;background:#03173F;color:#fff;font-size:10px;font-weight:800;line-height:30px;text-align:center">ES</div><div style="position:absolute;left:52px;top:7px;font-size:13px;font-weight:700;color:#111b21">Example Studio</div><div style="position:absolute;left:52px;top:25px;font-size:10px;color:#25a244">online</div></div><div id="pmsgs" style="position:absolute;left:8px;right:8px;top:58px;bottom:8px;display:flex;flex-direction:column;gap:6px"></div></div>`);
+$('pmsgs').insertAdjacentHTML('beforeend',U.bubble('p1','in','Hi! Are you open on Friday?','16:04',false)+U.bubble('p2','out','Hi! Yes, we are open 9 to 6 on Friday. Want to book?','16:04',true)+U.bubble('p3','out','Free times: 15:00, 16:30 or 17:30.','16:04',true)+U.bubble('p4','in','16:30, please.','16:05',false)+U.bubble('p5','out','Booked! Friday, 16:30. See you then.','16:05',true));
+const {lap,scr}=U.laptop(cam);
+const R=U.desktop(scr,{}); R.page.innerHTML=U.calendarHTML(); R.page.style.height='444px';
+R.pg.insertAdjacentHTML('beforeend','<div id="scanc"></div>');
+const PX=U.pixels($('pix'));
+const ZW=U.zoomSentence($('zs'),['Want','this','for','your','business?']);
+const HAND=U.hand(cam);
+const ec=U.endCard(ov,'Want this for your business?');
+const CU={x:1625,y:640,s:1.4,cx:1330,cy:560}, W={x:1320,y:560,s:.8,cx:960,cy:540};
+const KF=[{t:0,x:960,y:540,s:1,cx:960,cy:540},{t:13.2,x:960,y:540,s:1,cx:960,cy:540},{t:13.9,...CU},{t:17.0,...CU},{t:18.0,...W},{t:26.0,x:1250,y:560,s:.86,cx:960,cy:540},{t:26.8,x:960,y:540,s:1,cx:960,cy:540},{t:END,x:960,y:540,s:1,cx:960,cy:540}];
+function pop(el,t,a,b){const k=EB(P(t,a,a+.5)),o=1-E(P(t,b,b+.35));el.style.opacity=t<a?0:Math.min(1,k*3)*o;el.style.transform=`translateY(${(1-k)*30}px) scale(${.92+.08*Math.min(1,k)})`;}
+function row(id,t,a){const r=$(id);if(t<a){r.style.display='none';return;}r.style.display='flex';const k=E(P(t,a,a+.4));r.style.opacity=k;r.style.transform=`translateY(${(1-k)*14}px)`;r.style.transformOrigin=r.classList.contains('in')?'0 100%':'100% 100%';}
+function show(id,t,a,b,dx=0){const e=$(id),k=E(P(t,a,a+.45)),o=1-E(P(t,b,b+.35));e.style.opacity=k*o;e.style.transform=`translateY(${(1-k)*22}px)`;}
+function frame(t){
+  [['q1',1],['q2',-1],['q3',1],['q4',-1]].forEach(([id,s],i)=>$(id).style.transform=`translateY(${Math.sin(t*.5+i)*26}px) rotate(${s*(8+t*1.6)}deg)`);
+  U.punch($('s'),t);
+  // ---- 1 problem: wall of repeated questions ----
+  BUB.forEach((b,i)=>pop(b,t,BT[i],7.1));
+  U.wordFlowAnim(T1,t,2.4,.24,4.6,.05);
+  U.wordFlowAnim(T2,t,4.8,.24,7.0,.05);
+  pop($('you'),t,4.9,7.1); document.querySelectorAll('#you .dt').forEach((d,i)=>d.style.opacity=.3+.7*Math.max(0,Math.sin(t*7-i*1.1)));
+  // ---- 2 the fix ----
+  U.wordFlowAnim(T3,t,7.3,.26,8.5,.05);
+  show('c1',t,8.9,13.3); [['r1',9.4],['r2',9.8],['r3',10.2]].forEach(([id,a])=>{const k=E(P(t,a,a+.4)),o=1-E(P(t,13.3,13.65));$(id).style.opacity=k*o;$(id).style.transform=`translateX(${(1-k)*-30}px)`;});
+  U.arcDraw($('flp'),$('fld'),t,10.8,.7); $('flow').style.opacity=t<13.3?1:1-E(P(t,13.3,13.65));
+  show('c2',t,11.3,13.3);
+  // ---- 3 customer taps WhatsApp on the site (Android close-up) ----
+  const di=E(P(t,13.4,14.0)), dO=0; droid.style.transform=`translateX(${(1-di)*760}px)`; droid.style.opacity=di>0?1:0;
+  const tapT=15.0;
+  const hk=E(P(t,14.3,tapT-.08)),hx=1625+260*(1-hk),hy=798+170*(1-hk);
+  HAND.c.style.left=(hx+4)+'px';HAND.c.style.top=(hy+6)+'px';HAND.c.style.opacity=(t>14.3&&t<15.9)?Math.min(1,P(t,14.3,14.55))*(1-E(P(t,15.6,15.9))):0;
+  U.handState(HAND,false,t>tapT-.03&&t<tapT+.12); ring(HAND.r,t,tapT,1625,798,.5);
+  const pk=P(t,tapT,tapT+.6); wab.style.transform=(t>=tapT&&t<tapT+.6)?`scale(${1+.07*Math.sin(pk*Math.PI)})`:'scale(1)';
+  $('wachat').style.opacity=E(P(t,15.3,15.7));
+  row('p1',t,16.2); row('p2',t,16.8); row('p3',t,20.45); row('p4',t,21.95); row('p5',t,22.85);
+  // ---- 4 owner's side: the assistant checks the calendar, offers times, books ----
+  const lk=EIO(P(t,17.4,18.2)); lap.style.opacity=t<17.4?0:1;
+  lap.style.transform=t<18.2?`perspective(2200px) translateY(${(1-lk)*520}px) rotateX(${(1-lk)*20}deg)`:`translateY(0px)`;
+  U.addr(R,t,{text:'calendar.examplestudio.com',typeAt:null,loadAt:17.6,loadDur:.4});
+  show('cap1',t,18.5,20.1);
+  {const k=E(P(t,18.6,19.8)),b=$('scanc');b.style.top=(k*444-120)+'px';b.style.opacity=(k>0&&k<1)?1:0;}
+  show('cap2',t,20.2,22.0);
+  [0,1,2].forEach(i=>{const e=$('calFree'+i),k=E(P(t,20.2+i*.18,20.6+i*.18)),o=1-E(P(t,22.3,22.6));e.style.opacity=t<20.2?0:k*o;});
+  {const e=$('calNew'),k=EB(P(t,22.5,23.1));e.style.opacity=t<22.5?0:Math.min(1,k*3);e.style.transform=`scale(${.9+.1*Math.min(1,k)})`;}
+  show('cap3',t,24.4,26.2);
+  // ---- 5 CTA ----
+  U.pixelsAnim(PX,t,26.3,26.7,27.2);
+  const vis=1-E(P(t,26.3,26.65)); lap.style.opacity=t<17.4?0:vis; droid.style.opacity=di>0?vis:0;
+  U.zoomAnim($('zs'),ZW,t,26.85,.22,28.0,.5,28.5);
+  const C=U.camLive(U.camAt(t,KF),t,[13.9,18.0,22.5]); U.applyCam(cam,C); U.depthAnim(DS,t,C);
+  U.flash(FL,t,[13.4,17.4]);
+  U.endAnim(ec,t,28.5,28.9);
+  $('wm').style.opacity=(t>1&&t<28.4)?1:0;
+  U.subs($('subs'),t,L,END);
+}
+window.frame=frame;
+</script></body></html>

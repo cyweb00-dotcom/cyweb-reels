@@ -353,3 +353,14 @@ U.wordFlowAnim=(ws,t,a,step,outAt,outStep=.09,final=[3,23,63],flash=[0,88,243],p
  const mix=(A,B,k)=>`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`;
  ws.forEach((w,i)=>{const s=a+i*step,k=E(P(t,s,s+.3)),o=E(P(t,outAt+(ws.length-1-i)*outStep,outAt+(ws.length-1-i)*outStep+.25));
   w.style.opacity=Math.min(1,k*2.5)*(1-o);w.style.color=o>0?mix(final,pale,o):mix(flash,final,k);w.style.transform=`translateX(${-o*8}px)`;});};
+
+// ===== web calendar (owner's view): week grid with events, free slots and a booking that appears =====
+// rows: 9:00 to 18:00, 44 px per hour, header 40 px. Returns html; ids: calEv<n>, calFree<n>, calNew
+U.calendarHTML=()=>{const days=['Mon','Tue','Wed','Thu','Fri'],ev=[[0,10,11.5,'Cut'],[0,14,15,'Colour'],[1,9,10,'Consultation'],[1,12,13.5,'Cut'],[2,11,12,'Colour'],[3,9.5,10.5,'Cut'],[3,15,16.5,'Styling'],[4,9,10.5,'Colour'],[4,12,13,'Cut']];
+ const top=h=>40+(h-9)*44;let g='';
+ for(let h=9;h<=18;h++)g+=`<div style="position:absolute;left:0;right:0;top:${top(h)}px;height:1px;background:#e8edf5"></div><div style="position:absolute;left:8px;top:${top(h)-8}px;font-size:11px;color:#8a97ad;font-weight:600">${h}:00</div>`;
+ days.forEach((d,i)=>{g+=`<div style="position:absolute;left:${64+i*171}px;top:0;width:171px;height:40px;text-align:center;line-height:40px;font-size:13px;font-weight:700;color:${i==4?'#0058F3':'#4a5b76'}">${d}${i==4?'<span style="margin-left:6px;background:#0058F3;color:#fff;border-radius:50%;padding:2px 6px;font-size:12px">5</span>':''}</div><div style="position:absolute;left:${64+i*171}px;top:0;width:1px;height:444px;background:#eef2f8"></div>`;});
+ ev.forEach((e,i)=>{g+=`<div id="calEv${i}" style="position:absolute;left:${68+e[0]*171}px;width:163px;top:${top(e[1])+2}px;height:${(e[2]-e[1])*44-4}px;border-radius:8px;background:#e8eef9;border-left:4px solid #9fb4d9;padding:4px 8px;font-size:12px;font-weight:600;color:#4a5b76">${e[3]}</div>`;});
+ [[15,'a'],[16.5,'b'],[17.5,'c']].forEach(([h,k],i)=>{g+=`<div id="calFree${i}" style="position:absolute;left:${68+4*171}px;width:163px;top:${top(h)+2}px;height:40px;border-radius:8px;border:2px dashed #0058F3;background:rgba(0,88,243,.06);opacity:0"></div>`;});
+ g+=`<div id="calNew" style="position:absolute;left:${68+4*171}px;width:163px;top:${top(16.5)+2}px;height:62px;border-radius:8px;background:#0058F3;border-left:4px solid #003fb3;padding:6px 8px;font-size:12px;font-weight:700;color:#fff;opacity:0;box-shadow:0 8px 18px rgba(0,88,243,.4)">Cut<div style="font-weight:500;opacity:.85;margin-top:3px">16:30</div></div>`;
+ return `<div style="position:absolute;inset:0;background:#fff;color:#03173F;font-family:'Inter',sans-serif">${g}</div>`;};

@@ -3,7 +3,7 @@
 set -e
 F=$1; V=$2; S=$3; SEC=$4; O=$5
 if [ "$V" = none ]; then
- ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "$F/%05d.jpg" -i "$S" -filter_complex "[1:a]volume=0.9,alimiter=limit=0.95[a]" -map 0:v -map "[a]" \
+ ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "$F/%05d.jpg" -i "$S" -filter_complex "[1:a]volume=2.2,alimiter=limit=0.95[a]" -map 0:v -map "[a]" \
   -c:v libx264 -pix_fmt yuv420p -crf 17 -preset slow -c:a aac -b:a 192k -t "$SEC" -movflags +faststart "$O"
 else
  ffmpeg -hide_banner -loglevel error -y -framerate 30 -i "$F/%05d.jpg" -i "$V" -i "$S" -filter_complex \
