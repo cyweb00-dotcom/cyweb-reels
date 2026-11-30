@@ -54,6 +54,8 @@ Chromium + Playwright and ffmpeg are already installed (`require('playwright')` 
 - Match each sound to its animation: soft `pop` when an item appears, ascending piano notes (C5 E5 G5 C6) for steps and counters, soft `click` for a button tap, soft `thump` on a selection, `notif` for a WhatsApp message, `confirm` for a booking, a piano chord (C4 E4 G4 B4 D5) on the logo.
 - Copy `sfx_starter.py` (or `sfx8.py`), change the times, run: `PIANO=$PIANO python3 sfx_new.py SECONDS sfx_new.wav`. At most about 1.5 sounds per second, quiet.
 
+Read `SOUND-MAP.md` (which sound for which animation, from the glass reference) and build events with `sfx_macros.py` (`typing`, `riser`, `reveal`, `ding`, `click`, `wheel`).
+
 ## 5. Check before rendering (required)
 (Preview frames first. Starter test: `OUT=/tmp/shots node dbg.js reel-starter.html 1 4 8`)
 ```bash
