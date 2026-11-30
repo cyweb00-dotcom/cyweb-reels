@@ -344,3 +344,14 @@ U.tiles=(host,o)=>{const {x,y,cols,rows,size,gap=10,rise=34}=o,ts=[];
  return ts;};
 // each tile pops in on a diagonal; all fade at outAt
 U.tilesAnim=(ts,t,a,step,outAt)=>{const ko=E(P(t,outAt,outAt+.4));ts.forEach(o=>{const s=a+o.d*step,p=P(t,s,s+.45),k=t<s?0:EB(p);o.el.style.opacity=t<s?0:Math.min(1,p*4)*(1-ko);o.el.style.transform=`scale(${Math.max(0,k)})`;});};
+
+// ===== text animation from the glass reference: "flash-blue word flow" =====
+// Words arrive one by one left to right (about 0.25 s apart). Each new word is saturated blue and settles to the final colour
+// (navy on white, white on dark) over 0.3 s while it fades in. The line stays centred, so earlier words shift slightly left.
+// After the hold the words leave RIGHT TO LEFT, each fading to a pale tone, then the next sentence starts.
+// Sharp the whole time: no blur.
+U.wordFlow=(host,text)=>{host.innerHTML=text.split(' ').map(w=>`<span class="wf" style="display:inline-block;white-space:pre;opacity:0">${w}</span>`).join('<span style="display:inline-block;width:.28em"></span>');return [...host.querySelectorAll('.wf')];};
+U.wordFlowAnim=(ws,t,a,step,outAt,outStep=.09,final=[3,23,63],flash=[0,88,243],pale=[190,205,230])=>{
+ const mix=(A,B,k)=>`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`;
+ ws.forEach((w,i)=>{const s=a+i*step,k=E(P(t,s,s+.3)),o=E(P(t,outAt+(ws.length-1-i)*outStep,outAt+(ws.length-1-i)*outStep+.25));
+  w.style.opacity=Math.min(1,k*2.5)*(1-o);w.style.color=o>0?mix(final,pale,o):mix(flash,final,k);w.style.transform=`translateX(${-o*8}px)`;});};

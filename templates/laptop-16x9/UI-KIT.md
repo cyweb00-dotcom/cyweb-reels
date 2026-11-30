@@ -16,6 +16,7 @@ Load order in every page: `lib3.js`, `wa_path.js`, `ui5.js`, then `<link rel=sty
 - `U.count(el,t,a,d,from,to,fmt)` number counter.
 - `U.stagger2(w1,w2,t,a,exitAt)` two-word reveal: word 1 fades in, word 2 slides in from lower-right.
 - `U.zoomSentence(host,words)` + `U.zoomAnim(host,ws,t,a,step,shrinkAt,shrinkD,endAt)` words arrive one by one, sentence zooms out to tiny.
+- `U.wordFlow(host,'text')` + `U.wordFlowAnim(words,t,startAt,step,outAt,outStep)`: flash-blue word flow. Each word arrives blue and settles to navy while fading in; at outAt the words leave right to left. Sharp. Use for hooks and key sentences (max 6 words).
 - `U.subs(host,t,L,END)` karaoke subtitles from list `L=[{s,e,text,hide}]`.
 
 ## Camera, depth, scene changes

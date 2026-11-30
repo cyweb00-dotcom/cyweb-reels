@@ -33,3 +33,17 @@ Source: 9:16, 720x1280, 30 fps, 10.8 s. Dark navy gradient, frosted-glass cards,
 - Use the prompt pill for "book in one tap" / WhatsApp message typing.
 - Use the tile wave for the closing "everything in one place" moment (replaces the banned pixel dissolve).
 - Sound: soft pop per tile, soft click on the send button, rising piano notes per list item (human-made only).
+
+## 5. Text animations (detailed, frame by frame at 12 fps)
+Reference text lives inside the glass card on a white-to-blue gradient. White bold neo-grotesk (about 6 % of the frame width), tight tracking, sentence case.
+1. **Flash-blue word flow (the main text animation).** Words arrive one at a time, left to right, about 0.25 s apart (the pace of the voice). A new word enters in SATURATED BLUE and fades in over about 0.3 s while its colour settles to the final colour (white here; navy on our white look). So the newest word is always the blue one. No slide, no scale, no blur, only opacity + colour.
+2. **Hold** about 0.9 s with all words in the final colour.
+3. **Exit right to left.** The last word leaves first: each word fades toward a pale tone, one every about 0.09 s, so the sentence "unwinds" from the right. The next sentence starts right away ("You may ask" then "How to use AI?") at the same position.
+4. Cadence: sentence 1 starts 0.1 s, full 0.5 s, exit 1.3 to 1.6 s; sentence 2 starts 1.7 s, last word 2.3 s, hold to 3.3 s. Scene change after.
+5. The line is centred, so earlier words drift a few pixels left as words are added (we keep words in place; either is fine).
+6. **List highlight.** The active list word turns periwinkle blue; the others stay white. It advances in step with the scene (text typing, riser, light reveal, ding, click, wheel). No movement, just colour.
+7. **Caption** "Comment SFX": the keyword is blue, the rest white, static, bottom of the frame. Card title "The SFX" and card label "The edit" are blue.
+8. **Prompt pill text** (small, inside the glass pill): placeholder "Create an image" is shown first, then replaced by typing; a round send button with a blue up arrow is pressed by the cursor (scale 0.85, ripple).
+9. **Tiles** each pop in with a staircase offset; icons are simple white glyphs.
+
+Our helper: `U.wordFlow(host,"text")` + `U.wordFlowAnim(words,t,startAt,step,outAt,outStep,finalRGB,flashRGB,paleRGB)`. Use it for the hook line and for any key sentence (one sentence at a time, max 6 words). Sharp, never blurred.
