@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="lib3.js"></script><script src="wa_path.js"></script><script src="ui5.js"></script><link rel="stylesheet" href="base5.css"><style>
+.dots{position:absolute;left:-100px;top:-100px;width:2120px;height:1280px;background-image:radial-gradient(rgba(3,23,63,.14) 2.2px,transparent 2.8px);background-size:54px 54px}
+#night{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#0b2d6b 0%,#03173F 70%);clip-path:circle(2300px at 960px 540px);z-index:3}
+.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff}
+.big{position:absolute;left:0;right:0;text-align:center;font-family:"Inter Display";font-size:88px;font-weight:800;letter-spacing:-3.5px;white-space:nowrap}
+#clk{position:absolute;left:0;right:0;top:60px;text-align:center;font-family:"Inter Display";font-size:130px;font-weight:300;letter-spacing:-5px;color:#8fb4ff}
+.gcard{position:absolute;display:flex;align-items:center;gap:22px;padding:22px 34px 22px 24px;border-radius:40px;opacity:0;white-space:nowrap}
+.gcard .ic{width:76px;height:76px;border-radius:22px;background:linear-gradient(145deg,#4b8cff,#0058F3);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 18px rgba(0,88,243,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.gcard .t1{font-size:26px;font-weight:600;color:#6b7a93}.gcard .t2{font-size:40px;font-weight:800;color:#03173F;letter-spacing:-1px}
+.hlb{position:absolute;border:3px solid #0058F3;border-radius:16px;box-shadow:0 0 0 6px rgba(0,88,243,.15);opacity:0;pointer-events:none;z-index:8}
+#zs{position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center;font-family:"Inter Display";font-size:128px;font-weight:700;letter-spacing:-4px;color:#03173F;opacity:0}
+#pix{position:absolute;inset:0;pointer-events:none}
+.bk{left:690px;width:540px}
+</style></head><body><div id="s">
+ <div id="bg" style="background:linear-gradient(165deg,#ffffff 0%,#f1f7ff 60%,#e3efff 100%)"><div class="dots" id="dots"></div>
+  <div style="position:absolute;left:1300px;top:-260px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(0,88,243,.14),rgba(0,88,243,0) 70%)"></div></div>
+ <div id="cam"></div>
+ <div id="ov">
+  <div class="big" id="hf" style="top:420px;color:#03173F"></div>
+  <div class="big" id="wk" style="top:150px"></div>
+  <div class="glass gcard bk" id="b1" style="top:400px"><div class="ic"></div><div class="t2">Booked 09:00</div></div>
+  <div class="glass gcard bk" id="b2" style="top:550px"><div class="ic"></div><div class="t2">Booked 10:30</div></div>
+  <div class="glass gcard bk" id="b3" style="top:700px"><div class="ic"></div><div class="t2">Booked 12:00</div></div>
+  <div id="pix"></div><div id="zs"></div>
+  <div id="night">
+   <div id="clk">11:00</div>
+   <div class="big" id="hk" style="top:330px"></div>
+   <div class="big" id="hn" style="top:330px"></div>
+   <div class="big" id="nk" style="top:420px"></div>
+   <div class="glass gcard" id="noti" style="left:560px;top:540px;width:800px"><div class="ic" style="background:linear-gradient(145deg,#7af0aa,#25D366 58%,#10a64a)"></div><div><div class="t1" style="font-size:30px">WhatsApp</div><div class="t2" style="font-size:44px">A customer wants to book.</div></div></div>
+   <div class="glass gcard" id="nxt" style="left:1040px;top:540px"><div class="ic"></div><div class="t2">The next business</div></div>
+   <div class="glass gcard" id="tbk" style="left:880px;top:430px;padding:12px 26px 12px 26px;border-radius:32px"><div class="t2" style="font-size:32px">They book</div></div>
+   <svg id="arr" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0"><path id="arrp" d="M945 620 C 975 620 1000 620 1030 620" fill="none" stroke="#4b8cff" stroke-width="7" stroke-linecap="round"/><circle id="arrd" r="10" fill="#4b8cff" cx="945" cy="620"/></svg>
+  </div>
+  <div id="fade" style="position:absolute;left:0;top:840px;width:1920px;height:240px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%);z-index:2"></div>
+  <div id="subs" style="z-index:6"><div class="pill"></div></div>
+  <img id="wm" src="assets/logo.png" style="z-index:6">
+ </div>
+</div>
+<script>
+const O=0.3, L=[
+ {s:0+O,e:2.26+O,text:'A customer wants to book at eleven p.m.',hide:true},
+ {s:2.67+O,e:3.65+O,text:'Nobody answers.',hide:true},
+ {s:3.97+O,e:5.90+O,text:'So they book the next business instead.'},
+ {s:6.26+O,e:7.37+O,text:'You never even knew.',hide:true},
+ {s:7.87+O,e:8.71+O,text:"Here's how we fix it.",hide:true},
+ {s:9.12+O,e:11.16+O,text:'A clear Book button on your website.',hide:true},
+ {s:11.56+O,e:13.85+O,text:'A WhatsApp assistant that replies in seconds,'},
+ {s:14.05+O,e:15.35+O,text:'offers the free times,'},
+ {s:15.35+O,e:16.71+O,text:'and confirms the booking.'},
+ {s:17.13+O,e:19.14+O,text:'You wake up to booked customers.',hide:true},
+ {s:19.61+O,e:20.75+O,text:'Want this for your business?',hide:true},
+ {s:21.03+O,e:24.0+O,text:"Send us a DM or leave a comment, and we'll contact you.",hide:true}], END=24.0+O;
+const T=L.map(l=>l.s);
+const $=id=>document.getElementById(id);
+const cam=$('cam'), ov=$('ov');
+// stars
+for(let i=0;i<60;i++){const st=document.createElement('div');st.className='star';st.style.left=(Math.sin(i*12.9898)*.5+.5)*1920+'px';st.style.top=(Math.sin(i*78.233)*.5+.5)*1080+'px';st.style.opacity=.3+.7*((i*37)%10)/10;$('night').insertBefore(st,$('night').firstChild);}
+const DS=U.depth($('bg'),13), FL=U.flashEl(ov);
+const WN={final:[255,255,255],flash:[75,140,255],pale:[120,140,185]};
+const HK=U.wordFlow($('hk'),'A customer wants to book at eleven p.m.'), HN=U.wordFlow($('hn'),'Nobody answers.'), NK=U.wordFlow($('nk'),'You never even knew.');
+const HF=U.wordFlow($('hf'),"Here's how we fix it."), WK=U.wordFlow($('wk'),'You wake up to booked customers.');
+$('noti').querySelector('.ic').innerHTML=U.wa('#fff',48);
+const CHK=U.I.check.replace('width="16" height="16"','width="44" height="44"');
+['nxt','b1','b2','b3'].forEach(id=>$(id).querySelector('.ic').innerHTML=CHK);
+const {lap,scr}=U.laptop(cam);
+const R=U.desktop(scr,{}); R.page.innerHTML=U.waHTML(); R.page.style.height='444px';
+$('msgs').insertAdjacentHTML('beforeend',
+ U.bubble('m1','in','Hi, can I book Friday?','11:48 pm',false)+U.bubble('m2','out','Hi! Yes, Friday is free.','11:48 pm',true)+
+ U.bubble('m2b','out','Free times: 17:00, 18:00 or 19:00.','11:48 pm',true)+U.bubble('m3','in','18:00, please.','11:49 pm',false)+
+ U.bubble('m4','out','Booked! See you Friday at 18:00.','11:49 pm',true));
+const phone=U.iphone(cam,1490,330);
+const wrap=phone.querySelector('#iBook').parentElement;
+wrap.insertAdjacentHTML('beforeend','<div class="hlb" id="pB" style="left:8px;right:8px;top:294px;height:60px;border-radius:30px"></div>');
+const GL=U.glassList(ov,{x:110,y:150,w:540,title:'How we fix it',items:['A clear Book button','A WhatsApp assistant','Replies in seconds','Offers the free times','Confirms the booking']});
+ov.insertBefore(GL.el,$('pix'));
+const PX=U.pixels($('pix'));
+const ZW=U.zoomSentence($('zs'),['Want','this','for','your','business?']);
+const HAND=U.hand(cam);
+const ec=U.endCard(ov,'Want this for your business?');
+const HOOK={x:960,y:540,s:1,cx:960,cy:540}, CU={x:1625,y:610,s:1.5,cx:1330,cy:540}, LAP={x:1180,y:520,s:1.0,cx:1370,cy:500};
+const KF=[{t:0,...HOOK},{t:8.9,...HOOK},{t:9.4,...CU},{t:11.4,...CU},{t:12.2,...LAP},{t:17.2,...LAP},{t:17.9,...HOOK},{t:END,...HOOK}];
+const IT=[9.42,11.86,12.75,14.35,15.65];
+function pop(el,t,a,b){const k=EB(P(t,a,a+.5)),o=1-E(P(t,b,b+.35));el.style.opacity=t<a?0:Math.min(1,k*3)*o;el.style.transform=`translateY(${(1-k)*30}px) scale(${.92+.08*Math.min(1,k)})`;}
+function row(id,t,a){const r=$(id);if(t<a){r.style.display='none';return;}r.style.display='flex';const k=E(P(t,a,a+.4));r.style.opacity=k;r.style.transform=`translateY(${(1-k)*18}px) scale(${.96+.04*k})`;r.style.transformOrigin=r.classList.contains('in')?'0 100%':'100% 100%';}
+const CLK=[[0,'11:00'],[3.0,'11:20'],[3.35,'11:50'],[3.7,'12:30'],[4.05,'1:10'],[4.4,'2:40'],[4.8,'4:00']];
+function frame(t){
+  $('dots').style.transform=`translate(${-(t*14)%54}px,${-(t*8)%54}px)`;
+  document.querySelectorAll('.star').forEach((st,i)=>st.style.transform=`scale(${.6+.4*Math.sin(t*3+i)})`);
+  U.punch($('s'),t);
+  // ---------- 1 PROBLEM (night) ----------
+  let c='11:00';CLK.forEach(([a,x])=>{if(t>=a)c=x;});$('clk').textContent=c;
+  const ck=E(P(t,.15,.6)); $('clk').style.opacity=ck*(1-E(P(t,6.3,6.7))); $('clk').style.transform=`translateY(${(1-ck)*-40}px)`;
+  U.wordFlowAnim(HK,t,.1,.27,2.45,.05,WN.final,WN.flash,WN.pale);
+  pop($('noti'),t,1.0,6.4);
+  // notification slides left a little when "they book the next business" arrives
+  const mv=E(P(t,4.2,4.8)); $('noti').style.left=(560-mv*450)+'px';
+  U.wordFlowAnim(HN,t,T[1],.3,4.15,.06,WN.final,WN.flash,WN.pale);
+  pop($('tbk'),t,T[2]+.3,6.4); U.arcDraw($('arrp'),$('arrd'),t,T[2]+.1,.5); $('arr').style.opacity=t>6.4?0:1;
+  pop($('nxt'),t,T[2]+.55,6.4);
+  U.wordFlowAnim(NK,t,T[3],.3,7.8,.06,WN.final,WN.flash,WN.pale);
+  // night leaves with a circle that closes (iris out)
+  U.iris($('night'),t,8.1,.7,960,540,true);
+  // ---------- 2 how we fix it (day) ----------
+  U.wordFlowAnim(HF,t,T[4],.27,9.15,.06);
+  U.glassListAnim(GL,t,9.3,IT,17.2);
+  const pi=E(P(t,9.2,9.9)), po=E(P(t,11.45,11.95)); phone.style.transform=`translateX(${(1-pi)*760+po*760}px)`; phone.style.opacity=(pi>0&&po<1)?1:0;
+  const tapT=10.6, bookEl=phone.querySelector('#iBook');
+  const hk=E(P(t,10.05,tapT-.08)),hx=1625+260*(1-hk),hy=707+170*(1-hk);
+  HAND.c.style.left=(hx+4)+'px';HAND.c.style.top=(hy+6)+'px';HAND.c.style.opacity=(t>10.05&&t<11.3)?Math.min(1,P(t,10.05,10.3))*(1-E(P(t,11.0,11.3))):0;
+  U.handState(HAND,false,t>tapT-.03&&t<tapT+.12); ring(HAND.r,t,tapT,1625,707,.5);
+  const pk=P(t,tapT,tapT+.6); bookEl.style.transform=(t>=tapT&&t<tapT+.6)?`scale(${1+.07*Math.sin(pk*Math.PI)})`:'scale(1)';
+  {const e=$('pB'),k=E(P(t,9.7,10.05)),o=1-E(P(t,11.1,11.4));e.style.opacity=t<9.7?0:k*o;}
+  // laptop: WhatsApp chat, the assistant works by itself
+  const lk=EIO(P(t,11.5,12.2)),lo=E(P(t,17.2,17.7)); lap.style.opacity=t<11.5?0:1-lo;
+  lap.style.transform=t<12.2?`perspective(2200px) translateY(${(1-lk)*520}px) rotateX(${(1-lk)*20}deg)`:(t>=17.2?`translateY(${lo*300}px)`:U.orbit(t));
+  U.addr(R,t,{text:'web.whatsapp.com',typeAt:null,loadAt:11.5,loadDur:.4});
+  row('m1',t,12.25); row('m2',t,12.95); row('m2b',t,14.4); row('m3',t,15.15); row('m4',t,15.8);
+  // ---------- 3 RESULT: wake up to booked customers ----------
+  U.wordFlowAnim(WK,t,T[9]+.05,.27,19.75,.06);
+  pop($('b1'),t,18.2,19.75); pop($('b2'),t,18.6,19.75); pop($('b3'),t,19.0,19.75);
+  // ---------- 4 CTA ----------
+  U.pixelsAnim(PX,t,19.6,19.95,20.35);
+  U.zoomAnim($('zs'),ZW,t,20.0,.2,20.85,.45,21.15);
+  const C=U.camLive(U.camAt(t,KF),t,[9.4,11.5,17.4]); U.applyCam(cam,C); U.depthAnim(DS,t,C);
+  U.flash(FL,t,[8.1,9.3]);
+  U.endAnim(ec,t,21.0,T[11]);
+  $('wm').style.opacity=(t>8.9&&t<20.9)?1:0;
+  U.subs($('subs'),t,L,END);
+}
+window.frame=frame;
+</script></body></html>

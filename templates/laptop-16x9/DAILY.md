@@ -18,11 +18,21 @@ python3 -c "import numpy" || pip install numpy
 ```
 Chromium + Playwright and ffmpeg are already installed (`require('playwright')` works). Do not reinstall them.
 
+## 0b. STORY RULE (owners' rule, most important): every reel sells a solution to a real problem
+Structure, always, in this order (about 25 to 30 s):
+1. HOOK (first 2 s): the customer's problem as a concrete moment, said in the voice and shown big. Example: "A customer wants to book at eleven p.m. Nobody answers."
+2. EXPLAIN THE PROBLEM (4 to 8 s): what happens and what it costs the business, in plain words. Example: "So they book the next business instead. You never even knew." No invented numbers or statistics, no fear tricks, just the real situation.
+3. THE FIX, step by step (10 to 14 s): "Here's how we fix it." Then 2 to 4 concrete things we build or set up, shown on real UI as the voice says each one (glass checklist item turns blue with the voice, the screen shows it working).
+4. THE RESULT (2 to 3 s): what the owner gets. Example: "You wake up to booked customers."
+5. CTA + end card as in section 2.
+Never make a reel that only shows features. The viewer must understand the problem, feel it, then see exactly how CYWEB fixes it. Working example: `reel-problem-fix.html` (night problem scene, then the day fix). Script length up to about 80 words is fine for this structure (stay under 32 s).
+
 ## 1. Pick the topic and the base page
 - Rotate. Do not use the same base page twice in 3 days. Do not repeat a script from the last 7 days.
   - `reel-whatsapp-mix.html`: WhatsApp assistant (newest, most techniques)
   - `reel-how-we-build.html`: "How we build your website" in 4 steps
   - `reel-before-after.html`: before and after + what every site has
+  - `reel-problem-fix.html`: PROBLEM then FIX story (best template for any new reel)
   - `reel-glass.html`: glass checklist, prompt bar and tile wave (what every site has)
   - New ideas: a checklist ("what every business website needs"), "behind the scenes", a feature of a CYWEB site (WhatsApp button, map, photos, opening hours, phone friendly).
 - Never: Google review cards, myths, AI wording, prices, real client names or numbers. The demo business is a placeholder (for example "Example Studio", "Example Cafe").
