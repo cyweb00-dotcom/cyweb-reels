@@ -1,32 +1,23 @@
-# CYWEB laptop reels (16:9) — templates
+# CYWEB laptop reels (16:9) - kit
 
-The three reels from 29 Nov 2026 are built from these files. Copy one page, change the text, timings and screen content, then render.
+Start with `DAILY.md` (the recipe). Then `DESIGN-SYSTEM.md`, `UI-KIT.md`, `REELS.md`, `SOUND-MAP.md`. Target quality: `../examples/*.mp4`.
 
 ## Files
-- `reel-how-we-build.html` – 4-step explainer (Discover, Design, Every device, One-tap contact)
-- `reel-whatsapp.html` – lock-screen hook, WhatsApp Web chat, booking card
-- `reel-before-after.html` – old site vs new site, slider, checklist
-- `ui5.js` – UI kit: MacBook, macOS + Safari, WhatsApp Web, iPhone (Safari), Android (Chrome), iPad, demo site, camera, karaoke subtitles, branded end card
-- `base5.css` – styles and brand colours
-- `lib3.js` – easing and animation helpers
-- `assets/` – CYWEB logo (from cywebdev.com) and demo photos
-- `audio/` – the voiceovers used
-- `render.js` – renders a page to JPG frames
-- `dbg.js` – screenshots chosen times for checking (`node dbg.js page.html 1.0 5.0`)
-- `audio5.py` – placeholder sound effects and music bed
+- `reel-starter.html` - clean skeleton to copy for a new reel
+- `reel-whatsapp-mix.html`, `reel-glass.html`, `reel-how-we-build.html`, `reel-before-after.html`, `reel-whatsapp.html` - approved reels (copy the closest)
+- `ui5.js` - UI kit (devices, apps, text effects, camera, glass UI, end card); `lib3.js` easing helpers; `base5.css` styles
+- `assets/` logo and photos, `fonts/` bundled Inter, `audio/` the voices used, `sfx/` human-made sounds (CREDITS.md)
+- `sfx7.py` (calm sound engine), `sfx_macros.py` (typing, riser, reveal, ding, click, wheel), `sfx_starter.py` (event list to copy), `sfx8.py`, `sfx_glass.py` (event list examples), `sfx6.py` (older example lists)
+- `render.js` (page to frames), `dbg.js` (screenshots of chosen times), `mux.sh` (frames + voice + sound to mp4)
+- `check-layout.js` (overlaps + every written word is spoken), `check-reel.sh` (file format and size)
 
-## Make a reel
+## Make a reel (short)
 ```bash
-node dbg.js reel-whatsapp.html 2 8 12        # check frames first (no overlaps)
-node render.js reel-whatsapp.html frames 19.6  # page, output folder, seconds
-python3 audio5.py                              # builds sfx_a/b/c.wav
-ffmpeg -framerate 30 -i frames/%05d.jpg -i audio/voice-whatsapp.wav -i sfx_b.wav \
-  -filter_complex "[1:a]adelay=300|300,volume=1.3[v];[v][2:a]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]" \
-  -map 0:v -map "[a]" -c:v libx264 -pix_fmt yuv420p -crf 16 -c:a aac out.mp4
+node check-layout.js page.html                               # must PASS
+OUT=/tmp/shots node dbg.js page.html 1 5 9 13                # look at the frames
+PIANO=<meta-piano ogg folder> python3 sfx_new.py SECONDS sfx_new.wav
+node render.js page.html /tmp/frames SECONDS
+./mux.sh /tmp/frames voice.mp3 sfx_new.wav SECONDS reel.mp4  # "none" instead of a voice file works too
+./check-reel.sh reel.mp4 SECONDS                              # must PASS
 ```
-Each page has `L` (subtitle lines with start/end seconds from the voice) and `KF` (camera keyframes). Times come from the voice file's pauses: `ffmpeg -i voice.mp3 -af silencedetect=noise=-38dB:d=0.16 -f null -`.
-
-## Start here (new reel)
-Read `DESIGN-SYSTEM.md`, `UI-KIT.md`, `REELS.md`, then copy `reel-starter.html`. Tools: `render.js`, `mux.sh`, `check-reel.sh`, `sfx_starter.py`. Target quality: `../examples/*.mp4`. Daily recipe: `DAILY.md`.
-
-Checks: `check-layout.js` (overlaps + spoken text), `check-reel.sh` (file format).
+Each page has `L` (the spoken script with start/end seconds, from the voice pauses: `ffmpeg -i voice.mp3 -af silencedetect=noise=-38dB:d=0.16 -f null -`) and `KF` (camera keyframes).

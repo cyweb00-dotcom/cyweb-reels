@@ -40,7 +40,7 @@ Inside `#ov`: headline masks, `#fade` (white gradient at the bottom, top 820 px,
 2. Problem or context, shown as UI (clock, search bar, chat).
 3. The solution in 3 to 4 beats, each with its own picture or screen.
 4. Closing question ("Want ... for your business?") with the zoom sentence or big text.
-5. End card (`U.endCard`): CYWEB logo, headline for the topic, "Send us a DM or leave a comment, and we'll contact you." buttons DM and Comment, cywebdev.com.
+5. End card (`U.endCard`): CYWEB logo, headline for the topic, "Send us a DM or leave a comment, and we'll contact you." buttons DM and Comment, "We'll contact you." (only spoken words on the card, no tagline, no URL).
 
 ## Always / never
 - Always: CYWEB logo, karaoke subtitles, calm human-made sounds, same colours and fonts, placeholder business ("Example Studio").
