@@ -7,7 +7,6 @@ window.scene=(el,t,a,b,fi=.7,fo=.5)=>{
   if(t<a||t>=b){el.style.opacity=0;return;}
   const k=Math.min(E(P(t,a,a+fi)),1-E(P(t,b-fo,b)));
   el.style.opacity=k;
-  el.style.filter=k<.999?`blur(${(1-k)*14}px)`:'none';
 };
 // rise in from a
 window.pop=(el,t,a,d=.45,dist=40)=>{
@@ -39,7 +38,7 @@ window.drift=(t,T=24)=>{document.querySelectorAll('.blob').forEach((b,i)=>{
   const x=Math.sin(t*w+i*2.1)*140,y=Math.cos(t*w*2+i*1.3)*160;
   b.style.transform=`translate(${x}px,${y}px)`;});};
 window.splitWords=(el)=>{const w=el.textContent.trim().split(/\s+/);el.innerHTML=w.map(x=>`<span class="w" style="display:inline-block;opacity:0;white-space:pre">${x} </span>`).join('');return [...el.querySelectorAll('.w')];};
-window.wordIn=(w,t,a,d=.5)=>{const k=t<a?0:E(P(t,a,a+d));w.style.opacity=k;w.style.filter=k<.999?`blur(${(1-k)*14}px)`:'none';w.style.transform=`translateY(${(1-k)*44}px)`;};
+window.wordIn=(w,t,a,d=.5)=>{const k=t<a?0:E(P(t,a,a+d));w.style.opacity=k;w.style.transform=`translateY(${(1-k)*44}px)`;};
 window.laptop=(el,t,a=2.3)=>{const k=E(P(t,a,a+2.1));
   const sway=t>4.4?Math.sin((t-4.4)*.7)*4:0;
   el.style.opacity=E(P(t,a-.1,a+.6));
@@ -47,10 +46,10 @@ window.laptop=(el,t,a=2.3)=>{const k=E(P(t,a,a+2.1));
 window.EB=x=>{const c=1.70158*1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 window.slide=(el,t,a,d=.6,dir='l',dist=180)=>{const k=E(P(t,a,a+d)),s=1-k;let x=0,y=0;
   if(dir==='l')x=-dist*s; if(dir==='r')x=dist*s; if(dir==='u')y=-dist*s; if(dir==='d')y=dist*s;
-  el.style.opacity=k; el.style.transform=`translate(${x}px,${y}px)`; el.style.filter=s>.01?`blur(${s*10}px)`:'none';};
+  el.style.opacity=k; el.style.transform=`translate(${x}px,${y}px)`;};
 window.slideOut=(el,t,b,d=.5,dir='l',dist=180)=>{const k=E(P(t,b,b+d));let x=0,y=0;
   if(dir==='l')x=-dist*k; if(dir==='r')x=dist*k; if(dir==='u')y=-dist*k; if(dir==='d')y=dist*k;
-  el.style.opacity=1-k; el.style.transform=`translate(${x}px,${y}px)`; el.style.filter=k>.01?`blur(${k*8}px)`:'none';};
+  el.style.opacity=1-k; el.style.transform=`translate(${x}px,${y}px)`;};
 window.life=(el,t,a,b,dir='l',dist=180,d=.6,od=.5)=>{
   if(t<a){el.style.opacity=0;el.style.visibility='hidden';return;}
   el.style.visibility='visible';

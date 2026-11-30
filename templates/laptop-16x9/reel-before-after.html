@@ -108,7 +108,7 @@ function frame(t){
   // ---- iPhone with Safari for "big buttons on a phone" ----
   const pi=E(P(t,T[5]-.25,T[5]+.45)), po=E(P(t,9.9,10.5)); phone.style.transform=`translateY(${(1-pi)*900+po*900}px) rotate(${(1-pi)*-6}deg)`; phone.style.opacity=(pi>0&&po<1)?1:0;
   hl('hP',t,T[5]+.6,9.9);
-  const dof=E(P(t,8.3,8.8))*(1-E(P(t,9.8,10.3))); lap.style.filter=dof>.01?`blur(${dof*6}px)`:'none'; if(dof>.01) lap.style.opacity=1-dof*.6;
+  const dof=E(P(t,8.3,8.8))*(1-E(P(t,9.8,10.3))); if(dof>.01) lap.style.opacity=1-dof*.6;
   const C=U.camLive(U.camAt(t,KF),t,[T[1],T[2],T[3],T[4],T[5],T[6],T[7]]); U.applyCam(cam,C); U.depthAnim(DS,t,C);
   U.flash(FL,t,[T[1]-.05,12.95]);
   U.punch($('s'),t);

@@ -222,7 +222,7 @@ U.endCard=(host,head)=>{host.insertAdjacentHTML('beforeend',`<div class="endcard
  <div class="site">cywebdev.com</div></div>`);const ec=host.querySelector('#ec');ec._hl=null;return ec;};
 U.endAnim=(ec,t,a,ctaAt)=>{ // a = card start, ctaAt = when the voice says "send us a DM"
   ec.style.opacity=t<a?0:E(P(t,a,a+.35));
-  const lg=ec.querySelector('.lg'),k=P(t,a+.1,a+.9);lg.style.opacity=E(k);lg.style.transform=`scale(${.75+.25*EB(k)})`;lg.style.filter=k<1?`blur(${(1-E(k))*12}px)`:'none';
+  const lg=ec.querySelector('.lg'),k=P(t,a+.1,a+.9);lg.style.opacity=E(k);lg.style.transform=`scale(${.75+.25*EB(k)})`;
   ec.querySelector('.shine').style.backgroundPosition=`${100-E(P(t,a+.9,a+1.8))*100}% 0`;
   const tg=E(P(t,a+.6,a+1.1));const tl=ec.querySelector('.tagl');tl.style.opacity=tg;tl.style.letterSpacing=(4+6*(1-tg))+'px';
   ec.querySelector('.bar').style.transform=`scaleX(${E(P(t,a+.8,a+1.3))})`;
@@ -252,15 +252,15 @@ U.letters=(el)=>{const walk=(node)=>{[...node.childNodes].forEach(n=>{if(n.nodeT
   n.replaceWith(frag);}else if(n.nodeType===1&&!n.classList.contains('mk'))walk(n);});};
   walk(el);el.style.perspective='700px';return [...el.querySelectorAll('.lt')];};
 U.lettersIn=(ls,t,a,st=.022,d=.5,dy=70)=>{ls.forEach((s,i)=>{const k=P(t,a+i*st,a+i*st+d),e=E(k);
-  s.style.opacity=Math.min(1,k*2.5);s.style.transform=`translateY(${(1-e)*dy}%) rotateX(${(1-e)*-80}deg) scale(${.88+.12*e})`;s.style.filter=e<.98?`blur(${(1-e)*7}px)`:'none';});};
+  s.style.opacity=Math.min(1,k*2.5);s.style.transform=`translateY(${(1-e)*dy}%) rotateX(${(1-e)*-80}deg) scale(${.88+.12*e})`;});};
 U.lettersOut=(ls,t,a,st=.01,d=.3)=>{if(t<a)return;ls.forEach((s,i)=>{const k=E(P(t,a+i*st,a+i*st+d));if(k<=0)return;
-  s.style.opacity=Math.min(parseFloat(s.style.opacity||1),1-k);s.style.transform=`translateY(${-k*60}%) rotateX(${k*60}deg)`;s.style.filter=`blur(${k*7}px)`;});};
+  s.style.opacity=Math.min(parseFloat(s.style.opacity||1),1-k);s.style.transform=`translateY(${-k*60}%) rotateX(${k*60}deg)`;});};
 // marker sweep behind a word: el must contain <span class="mk"></span>
 U.mark=(el,t,a,d=.45,color='#fff')=>{const m=el.querySelector('.mk');m.style.transform=`scaleX(${E(P(t,a,a+d))})`;el.style.color=t>a+d*.5?color:'';};
 // number counter
 U.count=(el,t,a,d,from,to,fmt=(n)=>String(n))=>{const v=Math.round(from+(to-from)*E(P(t,a,a+d)));el.textContent=fmt(v);};
 // first-frame punch-in on the whole stage
-U.punch=(stage,t,d=.55)=>{const k=E(P(t,0,d));stage.style.transform=k<1?`scale(${1.16-.16*k})`:'none';stage.style.filter=k<1?`blur(${(1-k)*6}px)`:'none';};
+U.punch=(stage,t,d=.55)=>{const k=E(P(t,0,d));stage.style.transform=k<1?`scale(${1.16-.16*k})`:'none';};
 // white flash cut between scenes
 U.flashEl=(host)=>{host.insertAdjacentHTML('beforeend','<div class="flash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div>');return host.lastElementChild;};
 U.flash=(el,t,times)=>{let o=0;times.forEach(a=>{if(t>=a&&t<a+.22){const k=P(t,a,a+.22);o=Math.max(o,(k<.3?k/.3:1-(k-.3)/.7)*.85);}});el.style.opacity=o;};
@@ -279,11 +279,11 @@ U.depth=(host,seed=1)=>{const sh=[];const R=i=>(Math.sin((i+seed)*12.9898)*43758
 U.depthAnim=(sh,t,c)=>{sh.forEach(o=>{const dx=-(c.x-960)*o.z*.35-(c.s-1)*(o.el.offsetLeft-960)*o.z*.5,dy=-(c.y-540)*o.z*.35+Math.sin(t*o.sp+o.ph)*14;
   o.el.style.transform=`translate(${dx}px,${dy}px) rotate(${t*o.sp*12*(o.z>.4?1:-1)}deg)`;});};
 // ================= techniques learned from the reference reel (mixed into our style) =================
-// two-word reveal: word 1 sharpens pale->navy, word 2 starts low-right and settles into the line; exit blurs up-left
+// two-word reveal: word 1 sharpens pale->navy, word 2 starts low-right and settles into the line; exit slides up-left (no blur)
 U.stagger2=(w1,w2,t,a,exitAt,exitD=.4)=>{const k1=E(P(t,a,a+.28)),k2=E(P(t,a+.12,a+.5)),ex=E(P(t,exitAt,exitAt+exitD));
   const col=k=>{const A=[155,176,230],B=[3,23,63];return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`;};
   [[w1,k1,0,0],[w2,k2,70,30]].forEach(([el,k,dx,dy])=>{el.style.opacity=Math.min(1,k*2.2)*(1-ex);el.style.color=col(k);
-   el.style.filter=(k<.99||ex>0)?`blur(${(1-k)*9+ex*8}px)`:'none';el.style.transform=`translate(${(1-k)*dx-ex*50}px,${(1-k)*dy-ex*28}px)`;});};
+   el.style.transform=`translate(${(1-k)*dx-ex*50}px,${(1-k)*dy-ex*28}px)`;});};
 // circle (iris) reveal that becomes the whole background
 U.iris=(el,t,a,d,cx,cy,out=false)=>{const k=E(P(t,a,a+d));const r=(out?1-k:k)*2300;el.style.clipPath=`circle(${r}px at ${cx}px ${cy}px)`;};
 // glassy app icon (white sheen, soft shadow) with a tiny overshoot pop
@@ -292,7 +292,7 @@ U.iconPop=(el,t,a)=>{const p=P(t,a,a+.55),k=t<a?0:EB(p);el.style.opacity=t<a?0:M
 // thin line that draws itself, with a dot at the head
 U.arcDraw=(path,dot,t,a,d)=>{const L=path.getTotalLength(),k=E(P(t,a,a+d));path.style.strokeDasharray=L;path.style.strokeDashoffset=L*(1-k);
   const p=path.getPointAtLength(L*k);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.style.opacity=(k>0&&k<1)?1:0;};
-// scan reveal: a blurred blue band sweeps down and uncovers the content
+// scan reveal: a soft blue band sweeps down and uncovers the content
 U.scan=(page,band,t,a,d,H)=>{const k=E(P(t,a,a+d));page.style.clipPath=`inset(0 0 ${(1-k)*100}% 0)`;band.style.top=(k*H-150)+'px';band.style.opacity=(k>0&&k<1)?1:0;};
 // pixel dissolve: a grid of blue blocks fades in, then out, covering the cut
 U.pixels=(host,cell=60)=>{const cols=Math.ceil(1920/cell),rows=Math.ceil(1080/cell),col=['#dbe2f8','#b9cdfb','#c7d9fc','#97abe2','#e5ecfc'],bl=[];
@@ -303,7 +303,7 @@ U.pixelsAnim=(bl,t,a,m,b)=>{const pin=P(t,a,m),pout=P(t,m,b);bl.forEach(o=>{cons
 U.zoomSentence=(host,words)=>{host.innerHTML=words.map(w=>`<span class="zw" style="display:inline-block;white-space:nowrap">${w}</span>`).join('');return [...host.querySelectorAll('.zw')];};
 U.zoomAnim=(host,ws,t,a,step,shrinkAt,shrinkD,endAt)=>{const sk=E(P(t,shrinkAt,shrinkAt+shrinkD)),fo=E(P(t,endAt,endAt+.25));
   const col=k=>{const A=[155,176,230],B=[3,23,63];return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`;};
-  ws.forEach((w,i)=>{const s=a+i*step,k=E(P(t,s,s+.32)),age=E(P(t,s+.2,s+.9));w.style.opacity=Math.min(1,k*2.4);w.style.filter=k<.99?`blur(${(1-k)*9}px)`:'none';
+  ws.forEach((w,i)=>{const s=a+i*step,k=E(P(t,s,s+.32)),age=E(P(t,s+.2,s+.9));w.style.opacity=Math.min(1,k*2.4);
    w.style.transform=`translateY(${(1-k)*22}px)`;w.style.color=col(age);});
   host.style.gap=(60-46*sk)+'px';host.style.transform=`scale(${1.12-1.0*sk})`;host.style.opacity=1-fo;};
 // hand pointer cursor (open / fist) like the reference

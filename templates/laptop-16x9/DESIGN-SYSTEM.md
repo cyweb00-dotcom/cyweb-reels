@@ -30,7 +30,7 @@ Inside `#ov`: headline masks, `#fade` (white gradient at the bottom, top 820 px,
 ## Motion rules
 - Easing helpers in `lib3.js`: `E` (ease out), `EIO` (in-out), `EB` (back/overshoot), `P(t,a,b)` progress 0..1, `clamp`.
 - Durations: UI element in 0.35 to 0.5 s, camera moves 0.6 to 0.9 s, scene change 0.4 to 0.6 s. A visual change about every 0.4 s, a new scene every 1.5 to 3 s.
-- Nothing just appears: fade + 6 to 20 px slide + slight blur or scale. Exits also animate.
+- Nothing just appears: fade + 6 to 20 px slide or small scale. NO blur on text or UI (owners want crisp, sharp animation). Exits also animate.
 - Frame 1 already moves: `U.punch($('s'),t)` (first-frame punch-in) and letters in from t=0.1.
 - Camera: `U.camAt(t,KF)` interpolates keyframes `{t,x,y,s,cx,cy}`; `U.camLive` adds small kicks at scene starts; `U.applyCam(cam,C)`. `U.orbit(t)` is the slow 3D laptop rotation while it is idle.
 - `U.flash(FL,t,[times])` is a very soft white flash at scene cuts (max 0.12 opacity).

@@ -42,6 +42,7 @@ Chromium + Playwright and ffmpeg are already installed (`require('playwright')` 
 ## 3. Build the page
 - Edit the copied page: text, `L`, the scene times (they follow the voice), the screen content (Safari / WhatsApp Web / iPhone / Android / iPad in `ui5.js`).
 - Use at least 3 techniques from the reference notes (`U.stagger2`, `U.iris`, `U.glassIcon`, `U.arcDraw`, `U.scan`, `U.hand` + drag chip, `U.pixels`, `U.zoomSentence`, `U.letters`, `U.mark`, `U.count`).
+- NO blur anywhere on text or UI: every animation is sharp (fade, slide, scale, mask).
 - Always: motion from frame 1 (`U.punch`), a hook in the first 2 seconds, camera moves (`U.camAt` + `U.camLive`), slow 3D orbit (`U.orbit`), karaoke subtitles, CYWEB logo bottom-left, the branded end card (`U.endCard` + `U.endAnim`, headline matches the topic).
 - Look: about 70% white, 20% navy, 10% blue. Brand blue #0058F3, navy #03173F. Each reel a different background style (grid, rings, stripes).
 - 16:9, 1920x1080, 30 fps. (Vertical versions only if the owners ask.)
