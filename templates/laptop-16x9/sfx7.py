@@ -20,7 +20,9 @@ def lowpass(a,fc):  # gentle one-pole low-pass, applied twice
         y=out
     return y
 SOFT={'thump':['hit_3'],'swish':['swish_2','swish_4','swish_1'],'pop':['pop_4','pop_2'],'click':['click_2'],'type':['type_9','type_10','type_3','type_5'],'confirm':['confirm_1'],'notif':['notif_1']}
+CHILL=True   # softer, warmer, roomier: owners asked for chill sounds that match the vibe
 NO_SWISH=True  # zoom/camera swishes removed until the owners send a sound they like
+CHILL_GAIN={'thump':.6,'type':.65,'pop':.7,'click':.6,'confirm':.75,'notif':.8,'swish':.5}
 def build(dur,events,out):
     if NO_SWISH: events=[e for e in events if e[0]!='swish']
     rng=random.Random(5); N=int(dur*SR)+SR*3; mix=np.zeros((N,2),np.float32); cache={}
@@ -28,19 +30,25 @@ def build(dur,events,out):
         kind,t,g=e[0],e[1],(e[2] if len(e)>2 else 1.0)
         if kind=='piano':  # e = ('piano', t, gain, [notes], spread)
             for j,n in enumerate(e[3]):
-                a=piano(n,1)*g; i=int((t+j*(e[4] if len(e)>4 else 0))*SR); mix[i:i+len(a)]+=a[:N-i]
+                a=piano(n,1)*g*(.8 if CHILL else 1); i=int((t+j*(e[4] if len(e)>4 else 0))*SR); mix[i:i+len(a)]+=a[:N-i]
             continue
         name=rng.choice(SOFT[kind]); key=(name,kind)
         if key not in cache:
-            fc={'thump':420,'swish':2600,'type':3200,'pop':3500,'click':3000,'confirm':5000,'notif':5000}[kind]
+            fc=({'thump':300,'swish':2000,'type':2200,'pop':2300,'click':1900,'confirm':3200,'notif':3300} if CHILL else {'thump':420,'swish':2600,'type':3200,'pop':3500,'click':3000,'confirm':5000,'notif':5000})[kind]
             cache[key]=lowpass(load(name),fc)
-        a=cache[key]*g; i=int(t*SR); mix[i:i+len(a)]+=a[:N-i]
+        a=cache[key]*g*(CHILL_GAIN.get(kind,.7) if CHILL else 1); i=int(t*SR); mix[i:i+len(a)]+=a[:N-i]
     # small room so everything blends with the music
     wet=mix.copy()
-    for d,gg in [(.07,.22),(.15,.14),(.26,.08)]:
-        k=int(d*SR); wet[k:]+=mix[:-k]*gg
+    taps=[(.09,.30),(.19,.22),(.33,.16),(.5,.11),(.72,.07)] if CHILL else [(.07,.22),(.15,.14),(.26,.08)]
+    if CHILL:  # warm, soft reverb tail: feed a dark copy of the sound back at several delays
+        dark=lowpass(mix,2400)
+        for d,gg in taps:
+            k=int(d*SR); wet[k:]+=dark[:-k]*gg
+    else:
+        for d,gg in taps:
+            k=int(d*SR); wet[k:]+=mix[:-k]*gg
     wet=wet[:int(dur*SR)]
-    s=(np.clip(wet*.75,-1,1)*32767).astype('<i2')
+    s=(np.clip(wet*(1.5 if CHILL else .75),-1,1)*32767).astype('<i2')
     with wave.open(out,'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(s.tobytes())
     print(out,len(events),'events')
 def typing(t0,n,cps,rng,g=.22):
