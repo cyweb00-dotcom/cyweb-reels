@@ -45,3 +45,9 @@ Inside `#ov`: headline masks, `#fade` (white gradient at the bottom, top 820 px,
 ## Always / never
 - Always: CYWEB logo, karaoke subtitles, calm human-made sounds, same colours and fonts, placeholder business ("Example Studio").
 - Never: Google review cards, emojis, prices, myths, the word AI (say "WhatsApp assistant"), real client names or invented numbers, swish/whoosh sounds, music bed, text overlapping text.
+
+## Glass look (added 30 Nov, from the second reference video)
+- Cards in glass: translucent white gradient, 2 px white border, soft long shadow, radius 38. Nested inner areas radius 28.
+- Background for glass reels: soft white to light blue gradient with two faint blue glows. Still about 70% white.
+- Blue is only the active state (highlight, check, send button, tiles). Navy for text.
+- One glass checklist or prompt bar per reel is enough; do not stack many panels.

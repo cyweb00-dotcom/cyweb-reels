@@ -85,3 +85,18 @@ html,body{margin:0;background:#fff}
 .mk{position:absolute;left:-10px;right:-10px;top:8%;bottom:4%;background:#0058F3;border-radius:14px;transform-origin:0 50%;transform:scaleX(0);z-index:-1}
 .hasmk{position:relative;display:inline-block;z-index:0}
 #toast .chk path,#bk .chk path{stroke-dashoffset:0}
+
+/* ---------- glass UI (sharp, no animated blur) ---------- */
+.glass{position:absolute;border-radius:38px;background:linear-gradient(150deg,rgba(255,255,255,.92),rgba(238,245,255,.62));border:2px solid rgba(255,255,255,.98);box-shadow:0 34px 80px rgba(3,23,63,.16),0 0 0 1px rgba(0,88,243,.12),inset 0 2px 0 #fff,inset 0 -3px 8px rgba(0,88,243,.07)}
+.glass .inner{position:absolute;border-radius:28px;overflow:hidden}
+.gl-title{position:absolute;left:0;right:0;top:26px;text-align:center;font-family:"Inter Display";font-size:36px;font-weight:800;letter-spacing:-1px;color:#0058F3}
+.gl-hl{position:absolute;left:22px;right:22px;height:70px;border-radius:22px;background:rgba(0,88,243,.10);border:1.5px solid rgba(0,88,243,.28);box-shadow:0 10px 24px rgba(0,88,243,.12)}
+.gl-row{position:absolute;left:22px;right:22px;height:70px;display:flex;align-items:center;gap:18px;padding-left:20px;font-size:32px;font-weight:600;color:#6b7a93;white-space:nowrap}
+.gl-row .dot{width:38px;height:38px;border-radius:50%;border:3px solid #cdd6e4;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.gl-pill{position:absolute;height:92px;border-radius:46px;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(238,245,255,.7));border:2px solid #fff;box-shadow:0 24px 60px rgba(3,23,63,.18),0 0 0 1px rgba(0,88,243,.12),inset 0 2px 0 #fff}
+.gl-pill .plus{position:absolute;left:30px;top:24px;font-size:40px;line-height:40px;color:#0058F3;font-weight:300}
+.gl-pill .tx{position:absolute;left:84px;top:0;line-height:92px;font-size:32px;font-weight:600;color:#03173F;white-space:nowrap}
+.gl-pill .send{position:absolute;right:14px;top:14px;width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,#4b8cff,#0058F3);box-shadow:0 8px 18px rgba(0,88,243,.35),inset 0 2px 0 rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center}
+.tile{position:absolute;background:linear-gradient(145deg,#3f86ff,#0058F3);box-shadow:0 14px 30px rgba(0,88,243,.28),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;opacity:0}
+.cap{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:700;color:#03173F}
+.cap b{color:#0058F3}

@@ -27,6 +27,13 @@ Load order in every page: `lib3.js`, `wa_path.js`, `ui5.js`, then `<link rel=sty
 - `U.scan(page,band,t,a,d,H)` scan-reveal of a page or list.
 - `U.arcDraw(path,dot,t,a,d)` thin line that draws with a dot at its head.
 
+## Glass UI (from the glass reference reel, see ../reference/glass-ui-breakdown.md)
+- `.glass` CSS class: frosted white card (gradient fill, white border, soft shadow). Sharp, never animated blur.
+- `U.glassList(host,{x,y,w,title,items})` + `U.glassListAnim(g,t,slideInAt,[activeTimes],outAt)`: checklist panel; the blue highlight slides to the next item at each active time (use the voice pauses), finished items get a blue check.
+- `U.glassPill(host,{x,y,w,text})` + `U.glassPillAnim(p,t,inAt,typeAt,cps,pressAt,outAt)`: prompt bar with plus, typed text and round blue send button that is pressed.
+- `U.tiles(host,{x,y,cols,rows,size,gap,rise})` + `U.tilesAnim(tiles,t,startAt,step,outAt)`: blue icon tiles pop in on a diagonal wave (good for "everything in one place" or the closing beat).
+- `.cap` + `<b>` caption with a blue keyword. Working example: `reel-glass.html`.
+
 ## Icons, cursor, end card
 - `U.glassIcon(host,id,inner,c1,c2,c3,size)` glassy app icon, `U.iconPop(el,t,a)` pop with overshoot.
 - `U.cursor(host)` arrow cursor, `U.moveCursor(cu,t,[[t,x,y]...],a,b,clickAt)`. `U.hand(host)` hand pointer, `U.handState(cu,fist,press)` open/fist/press.

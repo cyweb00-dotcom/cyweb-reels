@@ -310,3 +310,37 @@ U.hand=(host)=>{host.insertAdjacentHTML('beforeend',`<div class="hand" style="po
  <svg class="hf" viewBox="0 0 24 28" width="34" height="40" style="position:absolute;left:0;top:0;opacity:0"><path d="M5.5 13c0-1.4 1.1-2.4 2.5-2.4h9.4c1.5 0 2.7 1.2 2.7 2.7v3.7c0 3.2-2.5 5.7-5.7 5.7h-3.2c-2.5 0-4.3-1.8-4.3-4.3z" fill="#fff" stroke="#111" stroke-width="1.3"/><path d="M9.6 10.6V9.6c0-.8.6-1.4 1.4-1.4s1.4.6 1.4 1.4v1M14.2 10.6V9.9M9.8 14v3.4M13 14v3.4M16.2 14v3.4" stroke="#111" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg></div><div class="ring"></div>`);
  const r=host.lastElementChild;return {c:r.previousElementSibling,r:r,hp:r.previousElementSibling.querySelector('.hp'),hf:r.previousElementSibling.querySelector('.hf')};};
 U.handState=(cu,fist,press)=>{cu.hp.style.opacity=fist?0:1;cu.hf.style.opacity=fist?1:0;cu.c.style.transform=`scale(${press?.84:1})`;};
+
+// ================= GLASS UI kit (from the glass reference reel) =================
+// glass panel with a checklist; the active row gets a blue highlight that slides down as the voice moves on
+U.glassList=(host,o)=>{const {x,y,w,title,items}=o,h=110+items.length*84;
+ host.insertAdjacentHTML('beforeend',`<div class="glass" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:0"><div class="gl-title">${title}</div><div class="gl-hl" style="top:100px;opacity:0"></div>
+  ${items.map((t,i)=>`<div class="gl-row" style="top:${100+i*84}px;opacity:0"><span class="dot"></span><span>${t}</span></div>`).join('')}</div>`);
+ const el=host.lastElementChild;return {el,hl:el.querySelector('.gl-hl'),rows:[...el.querySelectorAll('.gl-row')],n:items.length,x,y};};
+// a = time the panel slides in; times[i] = time item i becomes active; outAt = panel leaves
+U.glassListAnim=(g,t,a,times,outAt)=>{const k=E(P(t,a,a+.55)),ko=E(P(t,outAt,outAt+.45));
+ g.el.style.opacity=k*(1-ko);g.el.style.transform=`translateX(${(1-k)*-160-ko*-160}px)`;
+ let idx=-1;times.forEach((tt,i)=>{if(t>=tt)idx=i;});
+ g.rows.forEach((r,i)=>{const kr=E(P(t,a+.2+i*.08,a+.6+i*.08));r.style.opacity=kr;r.style.transform=`translateX(${(1-kr)*-30}px)`;
+  const act=i==idx,done=i<idx;r.style.color=act?'#0058F3':(done?'#03173F':'#6b7a93');
+  const d=r.querySelector('.dot');d.style.background=(act||done)?'#0058F3':'#fff';d.style.borderColor=(act||done)?'#0058F3':'#cdd6e4';d.innerHTML=(act||done)?I.check:'';
+  d.style.transform=act?`scale(${1+.18*Math.sin(Math.min(1,P(t,times[i],times[i]+.5))*Math.PI)})`:'scale(1)';});
+ if(idx>=0){const prev=Math.max(0,idx-1),m=E(P(t,times[idx],times[idx]+.4));g.hl.style.top=(100+(prev+(idx-prev)*m)*84)+'px';g.hl.style.opacity=Math.min(1,P(t,times[0],times[0]+.3));}
+ else g.hl.style.opacity=0;};
+// glass prompt bar: plus, typed text, round blue send button
+U.glassPill=(host,o)=>{host.insertAdjacentHTML('beforeend',`<div class="gl-pill" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;opacity:0"><span class="plus">+</span><span class="tx"></span><div class="send"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`);
+ const el=host.lastElementChild;return {el,tx:el.querySelector('.tx'),send:el.querySelector('.send'),text:o.text};};
+// in at a, typing from typeAt (cps chars/s), send button pressed at pressAt, out at outAt
+U.glassPillAnim=(p,t,a,typeAt,cps,pressAt,outAt)=>{const k=E(P(t,a,a+.45)),ko=E(P(t,outAt,outAt+.35));
+ p.el.style.opacity=k*(1-ko);p.el.style.transform=`translateY(${(1-k)*30+ko*-20}px) scale(${.96+.04*k})`;
+ p.tx.textContent=p.text.slice(0,Math.floor(clamp((t-typeAt)*cps,0,p.text.length)));
+ const pr=t>=pressAt&&t<pressAt+.4?Math.sin(P(t,pressAt,pressAt+.4)*Math.PI):0;p.send.style.transform=`scale(${1-.16*pr})`;p.send.style.boxShadow=pr>0?`0 0 0 ${14*pr}px rgba(0,88,243,.18)`:'';};
+// blue tile staircase wave with white icons
+U.TILE_ICONS=['<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>','<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>','<path d="M7 18a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 9z"/>','<path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3" fill="#0058F3"/>','<path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 3v4M16 3v4M4 10h16" stroke="#fff" stroke-width="1.8" fill="none"/>','<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>','<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2" fill="#0058F3"/>'];
+U.tiles=(host,o)=>{const {x,y,cols,rows,size,gap=10,rise=34}=o,ts=[];
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c,ic=U.TILE_ICONS[(i*3+r)%U.TILE_ICONS.length];
+  host.insertAdjacentHTML('beforeend',`<div class="tile" style="left:${x+c*(size+gap)}px;top:${y+r*(size+gap)+(c%2?rise:0)}px;width:${size}px;height:${size}px;border-radius:${size*.2}px"><svg width="${size*.5}" height="${size*.5}" viewBox="0 0 24 24" fill="#fff">${ic}</svg></div>`);
+  ts.push({el:host.lastElementChild,d:c+r*.6});}
+ return ts;};
+// each tile pops in on a diagonal; all fade at outAt
+U.tilesAnim=(ts,t,a,step,outAt)=>{const ko=E(P(t,outAt,outAt+.4));ts.forEach(o=>{const s=a+o.d*step,p=P(t,s,s+.45),k=t<s?0:EB(p);o.el.style.opacity=t<s?0:Math.min(1,p*4)*(1-ko);o.el.style.transform=`scale(${Math.max(0,k)})`;});};
