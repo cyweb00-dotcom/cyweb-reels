@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="lib3.js"></script><script src="wa_path.js"></script><script src="ui5.js"></script><link rel="stylesheet" href="base5.css"><style>
+.dots{position:absolute;left:-100px;top:-100px;width:2120px;height:1280px;background-image:radial-gradient(rgba(3,23,63,.14) 2.2px,transparent 2.8px);background-size:54px 54px}
+.band{position:absolute;left:-300px;top:-200px;width:2600px;height:1500px;background:repeating-linear-gradient(115deg,rgba(0,88,243,.05) 0 90px,rgba(255,255,255,0) 90px 260px)}
+#hook{position:absolute;left:0;right:0;top:420px;text-align:center;font-family:"Inter Display";font-size:92px;font-weight:800;letter-spacing:-3.5px;white-space:nowrap}
+.gchip{position:absolute;left:130px;display:flex;align-items:center;gap:20px;padding:20px 40px 20px 22px;border-radius:44px;font-size:42px;font-weight:700;color:#03173F;white-space:nowrap;opacity:0}
+.gchip i{width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#4b8cff,#0058F3);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(0,88,243,.3),inset 0 2px 0 rgba(255,255,255,.5)}
+.gchip i.grey{background:linear-gradient(145deg,#c8d2e3,#9aa8bd);box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.hlb{position:absolute;border:3px solid #0058F3;border-radius:16px;box-shadow:0 0 0 6px rgba(0,88,243,.15);opacity:0;pointer-events:none;z-index:8}
+#scanb{position:absolute;left:0;top:-150px;width:920px;height:150px;background:linear-gradient(180deg,rgba(145,186,254,0),rgba(145,186,254,.5) 55%,rgba(150,190,255,.9));z-index:5;opacity:0}
+#zs{position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center;font-family:"Inter Display";font-size:128px;font-weight:700;letter-spacing:-4px;color:#03173F;opacity:0}
+#pix{position:absolute;inset:0;pointer-events:none}
+</style></head><body><div id="s">
+ <div id="bg" style="background:linear-gradient(165deg,#ffffff 0%,#f1f7ff 60%,#e3efff 100%)"><div class="band"></div><div class="dots" id="dots"></div>
+  <div style="position:absolute;left:-200px;top:-260px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(0,88,243,.14),rgba(0,88,243,0) 70%)"></div></div>
+ <div id="cam"></div>
+ <div id="ov">
+  <div id="hook"></div>
+  <div class="glass gchip" id="c1" style="top:290px"><i></i>Your headline</div>
+  <div class="glass gchip" id="c2" style="top:430px"><i></i>Your photos</div>
+  <div class="glass gchip" id="c3" style="top:570px"><i></i>Your call button</div>
+  <div class="glass gchip" id="stay" style="top:340px"><i></i>They stay</div>
+  <div class="glass gchip" id="leave" style="top:490px"><i class="grey"></i>They leave</div>
+  <div class="glass gchip" id="any" style="left:760px;top:64px"><i></i>Any phone</div>
+  <div id="pix"></div><div id="zs"></div>
+  <div id="fade" style="position:absolute;left:0;top:840px;width:1920px;height:240px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 60%)"></div>
+  <div id="subs"><div class="pill"></div></div>
+  <img id="wm" src="assets/logo.png">
+ </div>
+</div>
+<script>
+const O=0.3, L=[
+ {s:0+O,e:1.90+O,text:'What does your customer see first?',hide:true},
+ {s:2.32+O,e:2.90+O,text:'Your headline.',hide:true},
+ {s:3.22+O,e:3.95+O,text:'Your photos.',hide:true},
+ {s:4.23+O,e:4.97+O,text:'Your call button.',hide:true},
+ {s:5.39+O,e:6.62+O,text:'If they find them in a moment,'},
+ {s:6.87+O,e:7.43+O,text:'they stay.',hide:true},
+ {s:7.83+O,e:8.31+O,text:'If not,',hide:true},
+ {s:8.61+O,e:9.14+O,text:'they leave.',hide:true},
+ {s:9.56+O,e:11.57+O,text:'We build websites that show all three,'},
+ {s:11.79+O,e:13.49+O,text:'right away, on any phone.'},
+ {s:13.98+O,e:15.79+O,text:'Want a website like this for your business?',hide:true},
+ {s:16.12+O,e:19.12+O,text:"Send us a DM or leave a comment, and we'll contact you.",hide:true}], END=19.12+O;
+const T=L.map(l=>l.s);
+const $=id=>document.getElementById(id);
+const cam=$('cam'), ov=$('ov');
+const DS=U.depth($('bg'),11), FL=U.flashEl(ov);
+const HW=U.wordFlow($('hook'),'What does your customer see first?');
+const {lap,scr}=U.laptop(cam);
+const R=U.desktop(scr,{}); R.page.innerHTML=U.siteHTML(); R.page.style.height='1250px';
+R.pg.insertAdjacentHTML('beforeend','<div id="scanb"></div>');
+$('pc').insertAdjacentHTML('beforeend',`<div class="hlb" id="lH" style="left:30px;top:120px;width:470px;height:120px"></div><div class="hlb" id="lP" style="left:488px;top:76px;width:408px;height:336px"></div><div class="hlb" id="lB" style="left:200px;top:342px;width:150px;height:68px;border-radius:34px"></div>`);
+const phone=U.iphone(cam,1490,330), droid=U.android(cam,1905,350);
+const wrap=phone.querySelector('#iBook').parentElement;
+wrap.insertAdjacentHTML('beforeend',`<div class="hlb" id="pH" style="left:8px;right:8px;top:186px;height:66px"></div><div class="hlb" id="pP" style="left:8px;right:8px;top:44px;height:142px"></div><div class="hlb" id="pC" style="left:8px;right:8px;top:350px;height:62px;border-radius:31px"></div>`);
+['c1','c2','c3','stay','any'].forEach(id=>$(id).querySelector('i').innerHTML=U.I.check.replace('width="16" height="16"','width="34" height="34"'));
+$('leave').querySelector('i').innerHTML='<svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PX=U.pixels($('pix'));
+const ZW=U.zoomSentence($('zs'),['Want','a','website','like','this?']);
+const HAND=U.hand(cam);
+const ec=U.endCard(ov,'Want a website like this?');
+const HOOK={x:960,y:540,s:1,cx:960,cy:540}, CU={x:1625,y:610,s:1.5,cx:1330,cy:540}, W={x:1320,y:560,s:.78,cx:960,cy:540};
+const KF=[{t:0,...HOOK},{t:2.1,...HOOK},{t:2.9,...CU},{t:9.3,...CU},{t:10.0,...W},{t:14.0,...W},{t:14.6,...HOOK},{t:END,...HOOK}];
+function pop(id,t,a,b){const e=$(id),k=EB(P(t,a,a+.5)),o=1-E(P(t,b,b+.35));e.style.opacity=t<a?0:Math.min(1,k*3)*o;e.style.transform=`translateY(${(1-k)*30}px) scale(${.92+.08*Math.min(1,k)})`;}
+function hl(id,t,a,b){const e=$(id);const k=E(P(t,a,a+.35)),o=1-E(P(t,b,b+.3));e.style.opacity=t<a?0:k*o;e.style.transform=`scale(${1.06-.06*k})`;}
+function frame(t){
+  $('dots').style.transform=`translate(${-(t*14)%54}px,${-(t*8)%54}px)`;
+  U.punch($('s'),t);
+  // 1 hook: flash-blue word flow, leaves right to left
+  U.wordFlowAnim(HW,t,.1,.3,2.15,.06);
+  // 2 iPhone slides in, three glass chips + highlights in step with the voice
+  const pi=E(P(t,2.2,2.9)); phone.style.transform=`translateX(${(1-pi)*760}px)`; phone.style.opacity=pi>0?1:0;
+  pop('c1',t,T[1]-.05,5.5); pop('c2',t,T[2]-.05,5.5); pop('c3',t,T[3]-.05,5.5);
+  hl('pH',t,T[1]-.05,T[2]-.05); hl('pP',t,T[2]-.05,T[3]-.05); hl('pC',t,T[3]-.05,5.9);
+  // tap the call button (hand + pulse)
+  const tapT=5.0, callEl=phone.querySelector('#iCall');
+  const k=E(P(t,4.45,tapT-.08)); const hx=1625+260*(1-k), hy=765+170*(1-k);
+  HAND.c.style.left=(hx+4)+'px';HAND.c.style.top=(hy+6)+'px';HAND.c.style.opacity=(t>4.45&&t<5.9)?Math.min(1,P(t,4.45,4.7))*(1-E(P(t,5.6,5.9))):0;
+  U.handState(HAND,false,t>tapT-.03&&t<tapT+.12); ring(HAND.r,t,tapT,1625,765,.5);
+  const pk=P(t,tapT,tapT+.6); callEl.style.transform=(t>=tapT&&t<tapT+.6)?`scale(${1+.08*Math.sin(pk*Math.PI)})`:'scale(1)';
+  // 3 stay / leave
+  pop('stay',t,T[5]-.02,9.7); pop('leave',t,T[7]-.02,9.7);
+  phone.style.filter='none';
+  // 4 pull back: laptop arrives, scan reveal, three highlights, Android joins
+  const lk=EIO(P(t,9.85,10.5)); lap.style.opacity=t<9.85?0:1-E(P(t,14.0,14.4));
+  lap.style.transform=t<10.5?`perspective(2200px) translateY(${(1-lk)*520}px) rotateX(${(1-lk)*20}deg)`:(t>=14.0?'none':U.orbit(t));
+  U.addr(R,t,{text:'examplestudio.com',typeAt:null,loadAt:9.9,loadDur:.5});
+  U.scan(R.page,$('scanb'),t,10.0,.9,444);
+  hl('lH',t,10.55,11.0); hl('lP',t,11.0,11.5); hl('lB',t,11.5,12.0);
+  const di=E(P(t,12.3,13.0)); droid.style.transform=`translateX(${(1-di)*760}px)`; droid.style.opacity=di>0?1:0;
+  pop('any',t,T[9]+.35,14.0);
+  // 5 clean white cut, zoom sentence, end card
+  const vis=1-E(P(t,13.9,14.3)); phone.style.opacity=pi>0?vis:0; droid.style.opacity=di>0?vis:0;
+  U.pixelsAnim(PX,t,13.95,14.35,14.8);
+  U.zoomAnim($('zs'),ZW,t,14.45,.22,15.7,.65,16.3);
+  const C=U.camLive(U.camAt(t,KF),t,[2.3,9.9,12.3,14.4]); U.applyCam(cam,C); U.depthAnim(DS,t,C);
+  U.flash(FL,t,[2.2,9.85]);
+  U.endAnim(ec,t,16.1,T[11]);
+  $('wm').style.opacity=(t>2.9&&t<16.0)?1:0;
+  U.subs($('subs'),t,L,END);
+}
+window.frame=frame;
+</script></body></html>

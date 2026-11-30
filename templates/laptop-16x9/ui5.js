@@ -348,7 +348,7 @@ U.tilesAnim=(ts,t,a,step,outAt)=>{const ko=E(P(t,outAt,outAt+.4));ts.forEach(o=>
 // (navy on white, white on dark) over 0.3 s while it fades in. The line stays centred, so earlier words shift slightly left.
 // After the hold the words leave RIGHT TO LEFT, each fading to a pale tone, then the next sentence starts.
 // Sharp the whole time: no blur.
-U.wordFlow=(host,text)=>{host.innerHTML=text.split(' ').map(w=>`<span class="wf" style="display:inline-block;white-space:pre;opacity:0">${w}</span>`).join('<span style="display:inline-block;width:.28em"></span>');return [...host.querySelectorAll('.wf')];};
+U.wordFlow=(host,text)=>{host.innerHTML=text.split(' ').map(w=>`<span class="wf" style="display:inline-block;white-space:pre;opacity:0">${w}</span>`).join(' ');return [...host.querySelectorAll('.wf')];};
 U.wordFlowAnim=(ws,t,a,step,outAt,outStep=.09,final=[3,23,63],flash=[0,88,243],pale=[190,205,230])=>{
  const mix=(A,B,k)=>`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`;
  ws.forEach((w,i)=>{const s=a+i*step,k=E(P(t,s,s+.3)),o=E(P(t,outAt+(ws.length-1-i)*outStep,outAt+(ws.length-1-i)*outStep+.25));
