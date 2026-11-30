@@ -5,7 +5,7 @@ Read `README.md` (files, commands) and `../reference/reference-breakdown.md` (an
 
 ## 0. Setup (about 2 minutes)
 ```bash
-git clone --depth 1 --branch claude/adoring-cannon-q6f7t8 https://github.com/cyweb00-dotcom/cyweb-reels.git /tmp/cyweb-reels
+git clone --depth 1 https://github.com/cyweb00-dotcom/cyweb-reels.git /tmp/cyweb-reels
 mkdir -p /tmp/sfxsrc && git clone --depth 1 https://github.com/facebookincubator/Meta-open-sound.git /tmp/sfxsrc/Meta-open-sound   # real recorded piano, CC0
 export PIANO=/tmp/sfxsrc/Meta-open-sound/systems/instruments/meta-piano/ogg
 cp -r /tmp/cyweb-reels/templates/laptop-16x9 /tmp/work && cd /tmp/work
