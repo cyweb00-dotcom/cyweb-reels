@@ -1,5 +1,9 @@
 2026-12-01T07:35:12Z start run 2026-12-01
 07:35:34 step0: Metricool 1-2 Dec scheduled = none; recent folders 11-24..11-30 checked
 07:36 step1: analytics pulled. 11-30 reel IG 64 views/4 likes/0 com/0 sh, skip 77.8% (avg5 84.2%), avg watch 3.9s (avg5 2.8s); FB 0 views; TikTok not synced yet. Followers IG 478, FB 2, TT 0 (no change)
-07:36 step1: lesson saved to AI Office (Social Media tasks)
-07:37 voice: ElevenLabs failed - quota (89 credits left, 389 needed). Making reel WITHOUT voice (subtitles + sounds)
+07:36:37 step1: lesson saved to AI Office (Social Media tasks)
+07:38:12 voice: ElevenLabs failed - quota (89 credits left, 389 needed). Making reel WITHOUT voice (subtitles + sounds)
+07:40:03 build: page reel-busy-reply.html check-layout PASS, 24 frames reviewed, 1 fix (phone/laptop overlap); sound built
+07:42:52 render: 840 frames, mux (no voice) crf 25, 5.2 MB, check-reel PASS
+07:43:18 save: GitHub push refused (repo not authorised for this scheduled run; Composio cannot carry a 5 MB file) -> Google Drive fallback
+07:43:34 save: Google Drive upload refused (5.2 MB is over the 3.1 MB connector file limit). Reel NOT saved online, NOT scheduled. Stopped as the rules say. Finished reel sent to the team in the chat.
