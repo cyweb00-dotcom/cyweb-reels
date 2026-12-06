@@ -1,0 +1,5 @@
+07:34 UTC start run 2026-12-06
+07:35:20 step0: Metricool 6-7 Dec scheduled = none
+07:35:51 step0: git push refused again (repo not authorised for scheduled runs); Composio workbench 403; Composio cannot take files by reference
+07:37:05 step1: lesson saved to AI Office (no reel posted 5 Dec; 4 Dec IG 48 views skip 78.6% watch 5.8s; TT 297; IG followers 472)
+07:37:42 voice: ElevenLabs Douglas eleven_v4 1 take, 20.56 s, downloaded
