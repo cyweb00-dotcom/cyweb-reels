@@ -1,0 +1,18 @@
+A customer finds you online, but can't see what you offer.
+
+We build a clear page with your services and real photos of your work. One tap on WhatsApp, and they message you.
+
+Want a website like this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+cywebdev.com
+
+#CywebDev #SmallBusinessCyprus #WebDesignCyprus #Paphos
+
+CYWEB team
+
+---
+Script (voice, Douglas, 20.6 s):
+A customer finds you online, but can't see what you offer. So they keep scrolling. Here's how we fix it. We build a clear page with your services and real photos of your work. One tap on WhatsApp, and they message you. Not the shop next door. Want a website like this for your business? Send us a DM or leave a comment, and we'll contact you.
+Reel 23.4 s, 2.3 MB. Page: reel-show-offer.html (new, built from reel-see-first.html structure; not in the repo, the run could not push it).
+Style: soft light waves, finished phone site on frame 1 with flash-blue word flow hook (lesson change), page goes empty + two-word reveal + hand scroll, white cut, laptop scan + scroll to Services and Our work, glass chips, stock photos turn into real photos, tap on WhatsApp, Android notification, zoom sentence, end card. C major pentatonic piano.
+The mp4 is in Google Drive, folder CYWEB Reels: 2026-12-06 reel-1.mp4
