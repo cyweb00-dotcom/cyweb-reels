@@ -3,3 +3,10 @@
 07:35:51 step0: git push refused again (repo not authorised for scheduled runs); Composio workbench 403; Composio cannot take files by reference
 07:37:05 step1: lesson saved to AI Office (no reel posted 5 Dec; 4 Dec IG 48 views skip 78.6% watch 5.8s; TT 297; IG followers 472)
 07:37:42 voice: ElevenLabs Douglas eleven_v4 1 take, 20.56 s, downloaded
+07:40:28 build: page reel-show-offer.html check-layout PASS, 19 frames reviewed; sound built (C major pentatonic)
+07:41:41 render: 702 frames, mux with voice crf 27 (under 3 MB for Drive), 2.3 MB, 23.4 s, check-reel PASS
+07:42:59 render: fix round 1 (stock photo boxes now turn into real photos when the voice says it); re-render, 2.3 MB, 23.4 s, check-reel PASS
+07:43:35 save: GitHub push refused (repo not authorised for scheduled runs; Composio cannot carry the mp4) -> Google Drive CYWEB Reels: 2026-12-06 reel-1.mp4 uploaded OK (file id 1C4b3ZR8S0ULzRuP7Pd23voTyiMG92cZ6)
+07:43:35 share: setting the Drive file to anyone with the link was blocked by the run's permission check
+07:43:35 schedule: Metricool refused (cannot read the Drive file unless shared anyone with the link). NOT scheduled. Stopped as the rules say.
+07:44 save: caption.txt and run-log.txt saved to GitHub through Composio
