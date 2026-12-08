@@ -1,0 +1,26 @@
+CAPTION
+
+Are you open on Christmas Eve?
+
+We put your holiday hours into your WhatsApp assistant. Your customers get an answer in seconds, and the booking lands in your calendar.
+
+Want this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+cywebdev.com
+
+#CywebDev #WhatsAppBusiness #CyprusBusiness #Paphos
+
+CYWEB team
+
+SCRIPT
+
+Are you open on Christmas Eve? You're busy, and nobody answers. So they may book somewhere else. Here's how we fix it. We put your holiday hours into your WhatsApp assistant. Your customer asks, gets an answer in seconds, and picks a time. And right then, it lands in your calendar. Want this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+STYLE
+
+Base page: reel-holiday-hours.html (new). Techniques: word flow, navy circle reveal, glass prompt bar, split screen, hand tap, line draw, white cut, zoom sentence, end card. Sound key: G major.
+
+TESTING TODAY
+
+1. Opening line of 7 words or fewer.
+2. Customer phone and owner calendar side by side.
