@@ -1,0 +1,5 @@
+07:35Z start run 2026-12-08
+07:35 step0: Metricool 8-9 Dec scheduled = none; 12-07 reel PUBLISHED on IG, FB, TikTok
+07:36 step1: IG/TikTok data for 12-07 not synced yet; FB 1 view; lesson saved to AI Office
+07:36 step1b: research done (harryfronttoback, daramint); playbook created
+07:37 note: git push refused (repo not authorised for scheduled runs); text files go through Composio
