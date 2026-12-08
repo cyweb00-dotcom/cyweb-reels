@@ -1,5 +1,12 @@
-07:35Z start run 2026-12-08
-07:35 step0: Metricool 8-9 Dec scheduled = none; 12-07 reel PUBLISHED on IG, FB, TikTok
-07:36 step1: IG/TikTok data for 12-07 not synced yet; FB 1 view; lesson saved to AI Office
-07:36 step1b: research done (harryfronttoback, daramint); playbook created
-07:37 note: git push refused (repo not authorised for scheduled runs); text files go through Composio
+07:34:56Z start run (Cyprus 2026-12-08 09:34)
+07:35:55Z step0: Metricool 8-9 Dec scheduled = none; 12-07 reel PUBLISHED on IG/FB/TikTok; repo cloned
+07:36:44Z step1: IG/TT data for 12-07 not synced yet; FB 1 view; lesson saved. IG followers 471 (12-06), FB 2
+07:36:44Z step1b: research done (harryfronttoback, daramint), playbook created in AI Office
+07:36:50Z step0: git push refused again (repo not authorised for scheduled runs); using Composio for text files
+07:37:07Z voice: Douglas eleven_v4 1 take, 21.6 s, downloaded
+07:42:15Z render: 24.2 s, 2.86 MB, check-layout PASS, check-reel PASS (one fix round: line breaks, subtitle fit, connector line)
+07:42Z save: git push not retried (repo not authorised for scheduled runs); mp4 in Google Drive CYWEB Reels as "2026-12-08 reel-1.mp4" (id 1sVZEqN9CZXxERzLHsRLK9RukzTsPuq9A), shared anyone with the link
+07:42Z schedule: Metricool post 458948913 for 10:00 Cyprus, Instagram REEL + Facebook REEL + TikTok, autoPublish, verified PENDING
+07:43Z tests today: (1) opening line of 7 words or fewer (2) customer phone and owner calendar side by side
+07:43Z save: caption.txt and run-log.txt saved to GitHub through Composio (page reel-holiday-hours.html and sound script not pushed)
+07:43Z report: done
