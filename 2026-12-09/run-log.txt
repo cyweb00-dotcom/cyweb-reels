@@ -1,0 +1,11 @@
+07:34Z start run (Cyprus 2026-12-09 09:3x)
+07:34Z step0: Metricool 8-10 Dec: only the 12-08 reel (PUBLISHED); nothing scheduled for 12-09; repo cloned; last base pages: 12-05 map/directions, 12-06 services+WhatsApp, 12-07 call button, 12-08 WhatsApp holiday hours
+07:34Z step1: 12-08 reel IG 21 views 2 likes 0 comments 4.9s avg watch 81.8 pct skip (last5 avg 47 views, 4.6s, 76.9 pct skip); TikTok 12-08 not synced yet
+07:35Z step1b: research done (pixeldesignlab, brandandbloom), Firecrawl about 110 credits; AI Office tasks updated (lesson, hottest reels, playbook)
+07:35Z voice: Douglas eleven_v4 1 take 21.76s downloaded
+07:38Z build: page reel-salon-first.html, check-layout PASS, 30+ frames checked
+07:41Z render: 24.4s, 7.3 MB (crf 22; crf 17 was 15.9 MB), check-reel PASS
+07:42Z save: git push refused (repo not authorised for scheduled runs); mp4 in Google Drive CYWEB Reels as '2026-12-09 reel-1.mp4' (id 1L_5EzIqFYpaThFMTZd_ojLsQszUXupDx), shared anyone with the link; mp4 too large to push through Composio
+07:42Z schedule: Metricool post 460432935 for 10:00 Cyprus, IG REEL + FB REEL + TikTok, autoPublish, verified PENDING
+07:42Z tests today: (1) open on the finished website, hook spoken to the owner (6 words) (2) Comment WEBSITE ending
+07:43Z report: done
