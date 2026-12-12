@@ -1,0 +1,26 @@
+CAPTION
+
+Cyprus barbers, your phone keeps buzzing.
+
+Your WhatsApp assistant tells customers when you are open and which times are free. Booked visits land straight in your calendar.
+
+Want this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+cywebdev.com
+
+#CywebDev #BarbershopCyprus #WhatsAppBusiness #CyprusBusiness
+
+CYWEB team
+
+SCRIPT
+
+Cyprus barbers, your phone keeps buzzing. Let your WhatsApp assistant answer these three. One. Are you open? Two. Any time today? Three. Can I book? Booked, straight into your calendar. Want this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+STYLE
+
+Base page: reel-three-messages.html (new, from reel-starter). Techniques: chat bubbles pile up, flash-blue word flow, glassy WhatsApp icon, counter with progress bar, glass question cards, MacBook calendar with 3D orbit and zoom, karaoke subtitles, end card. Background: soft light waves. Sound key: C major. Voice: Douglas, eleven_v4, one take. Length 20.6 s.
+
+TESTING TODAY
+
+1. Name the exact trade in the first words of the hook (barbers).
+2. A numbered countdown of three customer messages (borrowed from a numbered-fixes reel).

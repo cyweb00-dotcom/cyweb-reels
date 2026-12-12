@@ -1,0 +1,7 @@
+2026-12-12 09:32:47 Step0 start
+2026-12-12 09:33:46 Step0 nothing scheduled 12-12/13; Step1 done, lesson saved in AI Office (12-11: IG 39 views, skip 70.4)
+2026-12-12 09:34:39 Step1B research done (harryfronttoback, shaniagladwell, pixeldesignlab; ~89 credits listed, 0 charged); hottest+playbook saved
+2026-12-12 09:35:39 voice: Douglas eleven_v4 1 take 17.92s downloaded
+2026-12-12 09:38:18 render done: reel-1.mp4 20.6 s
+2026-12-12 09:39:40 Drive saved: 1U7vq9S3nI2vs8-y7OhdSmTRITXry1HPx (shared by link)
+2026-12-12 09:42:00 GitHub 1st try too large (413); saved smaller copy, same picture and sound (SSIM 0.998); full quality stays on Drive
