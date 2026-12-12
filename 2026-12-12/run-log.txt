@@ -5,3 +5,5 @@
 2026-12-12 09:38:18 render done: reel-1.mp4 20.6 s
 2026-12-12 09:39:40 Drive saved: 1U7vq9S3nI2vs8-y7OhdSmTRITXry1HPx (shared by link)
 2026-12-12 09:42:00 GitHub 1st try too large (413); saved smaller copy, same picture and sound (SSIM 0.998); full quality stays on Drive
+2026-12-12 09:42:00 Metricool scheduled id 464932500 for 10:00, IG+FB+TikTok, verified pending
+2026-12-12 09:43:00 TESTING: (1) exact trade in first words (barbers) (2) numbered countdown of 3 messages. Run complete.
