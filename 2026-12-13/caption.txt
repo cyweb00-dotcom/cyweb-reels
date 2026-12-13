@@ -1,0 +1,26 @@
+CAPTION
+
+Cyprus florists, stop sending bouquet photos.
+
+We put all your bouquets on your website. Your customers look, pick one and tap WhatsApp to order.
+
+Want a website like this for your business? Comment WEBSITE, or send us a DM, and we'll contact you.
+
+cywebdev.com
+
+#CywebDev #FloristCyprus #WebDesignCyprus #Limassol
+
+CYWEB team
+
+SCRIPT
+
+Cyprus florists, stop sending bouquet photos. Customers keep asking to see more, so you stop work and send them one by one. Here's how we fix it. We put all your bouquets on your website. They look, pick one, and tap WhatsApp to order. Want a website like this for your business? Comment WEBSITE, or send us a DM, and we'll contact you.
+
+STYLE
+
+Base page: reel-florist.html (new, from reel-starter). Techniques: flash-blue word flow, marker highlight, finished website big from frame 1, chat photos one by one, card flip, 3D laptop turn, tile wave of bouquet cards, glass checklist, hand tap, karaoke subtitles, end card. Background: concentric rings, light blue wash. Sound key: G major. Voice: Douglas, eleven_v4, one take. Length 24.0 s.
+
+TESTING TODAY
+
+1. Exact trade in the first words of the hook again (florists).
+2. A command hook that starts with Stop (new, borrowed from research).
