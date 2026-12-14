@@ -1,0 +1,24 @@
+CAPTION
+
+Garage owners, your hands are full.
+
+Customers message while you work, and by evening they may book elsewhere. Your WhatsApp assistant answers with your hours and services, and the booked time lands in your calendar.
+
+Want this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+cywebdev.com
+
+#CywebDev #CarServiceCyprus #WhatsAppBusiness #CyprusBusiness
+
+CYWEB team
+
+---
+SCRIPT (voice Douglas, eleven_v4, one take, 23.9 s)
+Garage owners, your hands are full. Ten o'clock, a customer asks about brakes. Noon, another asks when you close. By evening, they may book elsewhere. Your WhatsApp assistant answers while you work. It gives your hours and services. They pick a time, and it lands in your calendar. You keep working. Want this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+STYLE
+Base page: reel-garage.html (new). Video type: headline tour. Hook type: problem moment, trade named first. Problem: garage owner cannot answer messages while working on a car. Upgrade: two-line headline that lights up word by word with the voice, real CC0 photo, day line, glass answer chips. Background: diagonal stripes. Sound key: G major. Length 26.4 s.
+
+TESTING TODAY
+1. Open on the problem moment happening on screen (not a finished website).
+2. Time-stamped day: ten o'clock, noon, evening as the problem story (borrowed from research).

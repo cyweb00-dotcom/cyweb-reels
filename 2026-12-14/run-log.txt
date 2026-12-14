@@ -1,0 +1,8 @@
+09:33:05 step0 start, repo cloned
+09:35:17 step1/1B done: lesson saved, research (webmotion_studio, malak_labs, kinan.moufti), refs watched
+09:35:44 voice: Douglas eleven_v4 1 take 23.9s downloaded
+09:43:56 build+render: reel-garage.html check-layout PASS, 24 frames reviewed (1 fix round), 26.4 s
+09:47:20 save: git push refused (repo not authorised for this run, not retried); mp4 saved to Drive CYWEB Reels, id 1pDqSI4Z38S-2b2HmeeWp9kvBA-trPby_, shared anyone-with-link
+09:48:00 schedule: Metricool id 467225975, 2026-12-14 10:00 Asia/Nicosia, IG+FB+TikTok PENDING (first try failed: Drive link not public yet)
+09:48:30 report: AI Office notes updated (lesson, playbook, quality ladder, hottest reels); saving caption and log
+tests: (1) open on the problem moment on screen (2) time-stamped day. problem: garage owner cannot answer messages while working. video type: headline tour. hook: problem moment, trade named first. upgrade: word-by-word headline, real CC0 photo, day line, answer chips
