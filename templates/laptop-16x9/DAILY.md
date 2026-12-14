@@ -18,6 +18,19 @@ python3 -c "import numpy" || pip install numpy
 ```
 Chromium + Playwright and ffmpeg are already installed (`require('playwright')` works). Do not reinstall them.
 
+## 0a. FAST MOTION STYLE (team request, 14 Dec; read before building)
+1. WORDS: call people what they call themselves: "Mechanics", "Barbers", "Florists". Never "Garage owners".
+2. FIRST FRAME: a person of that trade in the problem moment fills the screen, the hook is already fully visible and something is moving. Hook 5 words or fewer, trade first.
+3. PACE: something new every 1 to 2 seconds (word group, picture, card, camera). No picture or layout stays still for more than 1.5 seconds.
+4. TEXT: 1 to 3 words at a time in the hook and problem, very big. No pale grey words waiting to light up. A text is readable for about 0.3 s per word, at least 1 s.
+5. TRANSITIONS: wipe, slide or a shape growing into the next scene. Never an empty white frame.
+6. PICTURES: at least 3 different real CC0 photos showing a person doing the trade. No photo on screen for more than 4 seconds in a row.
+7. CONTRAST: alternate light and navy scenes. One accent per scene.
+8. END CARD: keep it moving while the voice speaks; at most 1 second still after the voice ends.
+9. SOUND: one quiet recorded sound on each new word group or card, within the sound limits below.
+10. PLAN FIRST: before writing the page, write a beat list, one line per 1 to 2 seconds: time | voice words | screen words | picture | movement | sound.
+11. CHECK: make a frame sheet (one frame every 1.3 s) and view it at phone width. If two neighbouring frames look the same, or words are hard to read, fix it.
+
 ## 0b. STORY RULE (owners' rule, most important): every reel sells a solution to a real problem
 Structure, always, in this order (about 25 to 30 s):
 1. HOOK (first 2 s): the customer's problem as a concrete moment, said in the voice and shown big. Example: "A customer wants to book at eleven p.m. Nobody answers."
