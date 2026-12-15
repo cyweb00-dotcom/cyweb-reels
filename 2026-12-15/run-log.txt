@@ -1,0 +1,7 @@
+Run 2026-12-15 (checklist reel, vertical)
+- reference videos viewed (3 contact sheets): kinetic text, glass widget grid, laptop UI (study only)
+- scene HTML built (6 scenes, 26 s, loop matches first frame), test frames checked: PASS after one fix round (glow reduced, chat bubbles spaced)
+- 780 frames rendered at 1080x1920, 30 fps
+- sound: 22 recorded UI sounds mixed on exact frames, AAC 192k
+- file: reel.mp4 1080x1920, 30 fps, 26.0 s, 3.1 MB, h264 + aac
+- not done: Metricool scheduling (waiting for owners' OK), Kenyset SFX pack not checked

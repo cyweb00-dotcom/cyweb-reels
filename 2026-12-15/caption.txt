@@ -1,0 +1,25 @@
+Customers decide in seconds.
+
+A clear headline, your real photos, one tap to call, and your hours on the map. Then a WhatsApp assistant that answers and books the time for you.
+
+Want a website like this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+cywebdev.com
+
+#CywebDev #WebsiteDesignCyprus #CyprusBusiness #LocalBusiness
+
+CYWEB team
+
+---
+SCRIPT (on-screen text only, no voice, 26.0 s)
+0-3 s: Customers decide in seconds.
+3-8 s: Does your website pass? A clear headline. Your real photos. One tap to call. Opening hours and map.
+8-12.5 s: Call, message or book in one tap. (phone mock-up, Call now tap)
+12.5-17 s: Your WhatsApp assistant. Customer asks about Saturday, assistant offers times, 14:00 chosen, booking confirmed.
+17-21 s: Everything in one place. Hours, services, photos, map, WhatsApp, booking.
+21-26 s: Want a website like this for your business? Send us a DM or leave a comment, and we'll contact you. CYWEB team.
+
+STYLE
+Template: new checklist reel (vertical 1080x1920, 30 fps). Look: pure black, one soft CYWEB blue glow that drifts, glass pills and tiles, big white type with blue accent. Reference study only: kinetic-text hook, glass widget grid, UI phone mock-up. No copied frames or text.
+Business name on screen is a placeholder ("Example Studio"). The CYWEB logo is on the end card.
+Sound: short recorded UI sounds (CC0, from the sfx folder) on each pop-up, tap and booking. No music bed yet.
