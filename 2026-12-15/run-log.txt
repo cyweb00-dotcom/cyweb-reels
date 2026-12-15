@@ -5,3 +5,10 @@ Run 2026-12-15 (checklist reel, vertical)
 - sound: 22 recorded UI sounds mixed on exact frames, AAC 192k
 - file: reel.mp4 1080x1920, 30 fps, 26.0 s, 3.1 MB, h264 + aac
 - not done: Metricool scheduling (waiting for owners' OK), Kenyset SFX pack not checked
+
+Run 2026-12-15, reel-2 (from the new reference video, CYWEB version)
+- reference viewed (contact sheet): kinetic hook, problem lines, letter reveal, phone and monitor demos, end card
+- built from the reference structure with original copy, CYWEB look; 780 frames at 1080x1920, 30 fps
+- fixes: phone buttons moved inside the screen, WhatsApp tap ripple re-aimed
+- file: reel-2.mp4, 26.0 s, 2.6 MB, h264 + aac, 22 UI sounds
+- not done: merge to main, Metricool scheduling (waiting for owners' OK)

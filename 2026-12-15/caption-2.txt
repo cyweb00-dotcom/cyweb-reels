@@ -1,0 +1,24 @@
+It's 11 pm. They are searching.
+
+If your business is not online, they find the next one. A website that shows your hours, services and photos, with one tap to call or message.
+
+Want a website like this for your business? Send us a DM or leave a comment, and we'll contact you.
+
+cywebdev.com
+
+#CywebDev #WebsiteDesignCyprus #CyprusBusiness #LocalBusiness
+
+CYWEB team
+
+---
+SCRIPT (on-screen text, no voice, 26.0 s)
+0-2.6 s: 11 pm. They are searching.
+2.6-6.2 s: They find you. They scroll past. They book elsewhere.
+6.2-10.4 s: Simple. We build your website. (site card)
+10.5-15 s: One tap to call or message. (phone, Call now, WhatsApp tap)
+15-19.4 s: Your hours. Your services. Your real photos. All in one place.
+19.5-25.2 s: Want a website like this for your business? Send us a DM or leave a comment, and we'll contact you. CYWEB team.
+
+STYLE
+Built from the new reference (kinetic hook, problem lines, solution demo, call to action), in the CYWEB look: pure black, one drifting blue glow, glass cards, big white type. Business name is a placeholder ("Example Studio"). Progress tabs at the bottom: Intro, Problem, Solution, Call to action.
+Sound: short recorded UI sounds (CC0) on the exact moments. No music bed.
