@@ -1,0 +1,8 @@
+07:32 UTC run start
+- 09:33 Step0: nothing scheduled 12-16/17; 12-15 tall checklist reel in repo but never scheduled (waiting owners OK). Step1 data pulled
+09:45 build+render: reel-baker.html check-layout PASS, check-reel PASS, 26.4 s, tall, no voice (ElevenLabs disconnected)
+Step1: reel 14 Dec (mechanics): IG 78 views, reach 60, 5 likes, 0 comments, 0 shares, skip 67.7%, watch 3.9s (last-5 avg 72 views, 79.3% skip, 3.9s). TikTok 617 views, 9 likes. FB 0. No reel posted 15 Dec. IG followers 469 -> 468, TikTok 1, FB 0.
+Step1B research: superlunardesign (TikTok, 365,127 views, claim card pinned all video), superlunardesign (4,370), webmotion_studio (Instagram, 2,552). Firecrawl about 65 credits.
+Today: tall trial. Before and after, question to the owner with trade first, bakers. Borrowed: pinned title card that flips from problem to answer. Tests: shorter first line with trade name; pinned flip card. No voice (ElevenLabs disconnected).
+Save: git push refused (repo not in this run's authorised repositories), so the video is not on GitHub. Video is in Google Drive "CYWEB Reels" (private) and was sent in the session.
+Schedule: making the Drive file "anyone with the link" was blocked by auto mode. Metricool could not fetch the private file. NOTHING SCHEDULED. Not retried.
