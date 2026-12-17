@@ -5,3 +5,6 @@ step1B: research done, borrowed a progress tracker
 07:40:09Z build+render: reel-groomer.html layout check PASS, frames reviewed (2 fix rounds), 20.0 s, tall trial, no voice (voice tool not connected)
 save: Drive copy and GitHub commit
 tests: shorter trade-first first line; problem tracker that ticks off
+schedule: Metricool post 472397980, 10:00 Cyprus, Instagram Reel + Facebook Reel + TikTok, pending
+notes: AI Office tasks updated
+end
