@@ -1,0 +1,7 @@
+07:33:56Z run start 17 Dec
+07:33:56Z step0: nothing scheduled 17-19 Dec; 16 Dec baker reel was never posted
+step1: 14 Dec mechanics reel 78 IG views, 67.7% skip (recent average about 79%)
+step1B: research done, borrowed a progress tracker
+07:40:09Z build+render: reel-groomer.html layout check PASS, frames reviewed (2 fix rounds), 20.0 s, tall trial, no voice (voice tool not connected)
+save: Drive copy and GitHub commit
+tests: shorter trade-first first line; problem tracker that ticks off
