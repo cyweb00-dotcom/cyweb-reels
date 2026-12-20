@@ -1,0 +1,9 @@
+07:32Z run start 20 Dec
+step0: nothing scheduled 20-21 Dec; last reel 19 Dec posted
+step1: 19 Dec restaurants: IG 34 views, 81.8% skip, 3.4s watch; TikTok 718 views
+step1B: malak_labs posts (same creator as 18 Dec); TikTok search returned unrelated accounts; 47 credits
+build: reel-hair.html (tall 1080x1920), layout check PASS, 24 s, no voice (voice tool not connected)
+render+checks: PASS
+FAIL: GitHub upload of mp4 blocked (gh token invalid; reference upload of encoded file refused; too big to send inline). Not scheduled.
+video sent to the team in the session
+end
