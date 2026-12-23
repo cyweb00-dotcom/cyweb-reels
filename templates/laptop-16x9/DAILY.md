@@ -8,6 +8,17 @@ Read these first, in this order:
 4. `../reference/reference-breakdown.md` and `../reference/glass-ui-breakdown.md` (animation techniques + glass UI; `reel-glass.html` is the working glass example) and `README.md` (files, commands)
 Start every new reel from `reel-starter.html` (clean skeleton) or copy the closest approved page.
 
+## UPLOAD ROUTE (fixed and tested 23 Dec 2026; this replaces every older note that says uploads are blocked)
+Do this FIRST in every run, before research and before building:
+1. Call the tool `add_repo` of the Claude Code Remote connector (load it with a tool search if it is not listed) with owner `cyweb00-dotcom`, repo `cyweb-reels`, access `push`. Without this step the upload is refused.
+2. Clone with git as below, then check: `git push --dry-run origin HEAD:main`. It must not print an error.
+3. Save the reel with plain git: copy `reel-1.mp4`, `caption.txt` and `run-log.txt` into `YYYY-MM-DD/`, then `git add YYYY-MM-DD && git commit -m "Reel YYYY-MM-DD" && git pull --rebase origin main && git push origin HEAD:main`. If the pull says the clone is shallow, run `git fetch --unshallow` once and repeat. Do not send the video through Composio or as text.
+4. Check that the raw link opens before scheduling in Metricool.
+Always try these steps, also when an earlier lesson or log says uploads are blocked. If step 1 or 2 fails, write the exact error in the result below.
+
+## RESULT (every run, last step, also when no reel was made)
+In the CYWEB AI Office database (slug 0c0297fa-ada0-46e6-862a-ea8d0a435802) write the document `runs/max` (db_get it first for its version, then db_write op set with ifVersion if it exists): {"at": "<now, ISO UTC>", "ok": true or false, "result": "<one short sentence: the reel that was scheduled, and when>", "problem": "<one short plain sentence, only when ok is false>"}. ok is true only when a reel is really scheduled or already posted for that day (check with getScheduledPosts).
+
 ## 0. Setup (about 2 minutes)
 ```bash
 git clone --depth 1 https://github.com/cyweb00-dotcom/cyweb-reels.git /tmp/cyweb-reels
@@ -106,9 +117,9 @@ node render.js yourpage.html /tmp/frames SECONDS            # SECONDS = voice le
 Do not schedule unless it prints PASS.
 
 ## 7. Save and schedule
-- Keep the mp4 under about 10 MB (use `-crf 20` if bigger): saving through Composio sends the file as text and large files can fail.
+- Keep the mp4 under about 10 MB (use `-crf 20` if bigger).
 - Progress log: keep `/tmp/run.log` (one line per step with the time). Save it as `YYYY-MM-DD/run-log.txt` in the repo after Step 0, after the voice, after the render and at the very end (or at the first failure), so the owners can see where a run stopped.
-- Save `YYYY-MM-DD/reel-1.mp4` and `YYYY-MM-DD/caption.txt` (caption + the script) to the `main` branch of cyweb00-dotcom/cyweb-reels (Composio, alias cyweb00-dotcom). Fallback: Google Drive folder "CYWEB Reels".
+- Save `YYYY-MM-DD/reel-1.mp4` and `YYYY-MM-DD/caption.txt` (caption + the script) to the `main` branch of cyweb00-dotcom/cyweb-reels (with git, see UPLOAD ROUTE at the top). Fallback: Google Drive folder "CYWEB Reels".
 - Schedule in Metricool (brand 7496937, Asia/Nicosia) with the public raw link `https://raw.githubusercontent.com/cyweb00-dotcom/cyweb-reels/main/YYYY-MM-DD/reel-1.mp4`: providers instagram (type REEL), facebook (type REEL), tiktok. autoPublish true (it posts by itself).
 - Caption (English, no emojis, no prices, never AI):
   1. the hook line
