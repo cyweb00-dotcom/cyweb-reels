@@ -1,4 +1,4 @@
-> OLD (wide reels). Since 25 Dec 2026 every reel uses `templates/tall-9x16/GUIDE.md`. Do not use this folder.
+> OLD (wide reels). Since 25 Dec 2026 every reel uses `templates/motion-3d/GUIDE.md`. Do not use this folder.
 
 # Daily reel recipe (for Max)
 

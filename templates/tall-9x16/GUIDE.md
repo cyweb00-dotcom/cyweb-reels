@@ -1,3 +1,5 @@
+> REPLACED on 25 Dec 2026 by `templates/motion-3d/GUIDE.md`. Do not use this look.
+
 # CYWEB tall reels: the style the owners chose (25 Dec 2026)
 The owners sent three motion-graphics videos and said: learn every frame and every animation, and make our reels like that. This folder is that style. `example-cafe.mp4` and `example-barber.mp4` are the approved quality: watch frame sheets of both (`./sheet.sh example-barber.mp4`) before you build. It replaces templates/laptop-16x9 (old wide reels: do not use).
 
