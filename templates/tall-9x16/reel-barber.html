@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf8"><link rel="stylesheet" href="tall.css"><style>
+.big{font-size:220px;line-height:228px;letter-spacing:-9px}#kin .h{left:-190px}.obj{position:absolute;width:250px;height:250px;border-radius:70px;box-shadow:0 34px 70px rgba(0,60,190,.3);opacity:0;display:flex;align-items:center;justify-content:center}
+.sec{position:absolute;left:32px;right:32px}.sec>b{display:block;font-size:64px;letter-spacing:-2px;padding:0 0 18px 10px}.sr{display:flex;justify-content:space-between;font-size:50px;padding:28px 0;border-bottom:3px solid #eceef2}
+.chip{position:absolute;height:170px;padding:0 62px;border-radius:58px;border:10px solid #fff;font-size:88px;font-weight:700;letter-spacing:-3px;display:flex;align-items:center;box-shadow:0 30px 70px rgba(12,20,60,.3);opacity:0}
+</style></head><body><div class="ab" id="s"><div class="ab" id="bg"></div>
+<div class="h" id="h1">Same<br>questions.</div><div class="h" id="h2">All day.</div><div id="p1"></div><div id="pile"></div><div class="badge" id="bd" style="width:150px;height:150px;font-size:78px"></div>
+<div id="rg"></div><div class="h" id="n47" style="top:690px;font-size:400px;line-height:380px;letter-spacing:-22px">0</div><div class="h" id="msg" style="top:1060px;font-size:118px;z-index:3">messages.</div><div class="h big" id="one" style="top:720px">One<br>of you.</div>
+<div class="a" id="pl"><div class="h" id="plt" style="top:44px;color:#fff;font-size:92px;line-height:106px;letter-spacing:-3px">Put the answers<br>on your website</div></div>
+<div class="ab" id="full"><div class="im ab" style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.05) 40%,rgba(0,0,0,.5)),url(b03.jpg)"></div></div>
+<div id="p2"></div><div id="chips"></div>
+<div class="ab" id="kin" style="opacity:0"><div class="h big" id="k1" style="top:620px">They<br>look.</div><div class="h big" id="k2" style="top:620px">They<br>book.</div><div class="h big" id="k3" style="top:620px">You<br>work.</div>
+<div class="obj" id="o1" style="background:linear-gradient(#3D8BFF,#0058F3)"><svg width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+<div class="obj" id="o2" style="background:#fff;overflow:hidden"><div class="a" style="left:0;right:0;top:0;height:76px;background:#FF3B30"></div><svg style="margin-top:62px" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path id="ck" d="M4.500 12.500l5 5L19.500 7"/></svg></div>
+<div class="obj" id="o3" style="background:url(b11.jpg) 62% 22%/210%"></div></div>
+<div id="endw" class="ab"></div><div class="tap" id="tap"></div></div>
+<script src="wa_path.js"></script><script src="tall.js"></script><script>
+// scene 1: phone at night, questions keep coming
+const p1=phone($('p1'),'ph1',780,1690);p1.querySelector('.scr').innerHTML=lock('Friday 8 January','21:47');
+const Q=['Are you open?','Where are you?','Can I book?'],Q3=['Open?','Where?','Book?'];
+const n3=Q.map((q,i)=>note($('pile'),q,{from:['Maria','Andreas','Nikos'][i]})),TT=[-.45,1,2];
+const heap=[...Array(9)].map((_,i)=>note($('pile'),Q[i%3],{from:['Elena','Marios','Sofia','Petros','Anna','Costas','Irene','George','Eva'][i]}));
+const rg=[...Array(12)].map((_,i)=>note($('rg'),Q3[i%3],{small:1,w:316}));
+const p2=phone($('p2'),'ph2',780,1690);p2.querySelector('.scr').innerHTML=`<div class="a" id="pg" style="left:0;right:0;top:0;height:3400px;background:#F2F2F7"><div class="im" style="left:0;right:0;top:0;height:690px;background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.05) 40%,rgba(0,0,0,.6)),url(b03.jpg)"></div><b class="a" style="left:40px;top:440px;color:#fff;font-size:100px;line-height:100px;letter-spacing:-4px">Your<br>Barbershop</b>
+<div class="sec" style="top:730px"><b>Hours</b>${iosList([['Mon – Fri','09:00 – 19:00'],['Saturday','09:00 – 17:00'],['Sunday','Closed','#FF3B30'],['Now','Open','#34C759']])}</div>
+<div class="sec" style="top:1270px"><b>Services</b><div style="background:#fff;border-radius:46px;padding:0 34px;font-family:Inter">${[['b04','Haircut'],['b02','Beard trim'],['b10','Hot towel']].map((r,i)=>`<div class="sv" style="position:relative;height:190px"><div class="im" style="left:0;top:25px;width:140px;height:140px;border-radius:34px;background-image:url(${r[0]}.jpg)"></div><div class="a" style="left:176px;right:0;top:0;bottom:0;border-top:${i?2:0}px solid #e3e3e8;font-size:46px;line-height:190px;font-weight:500;letter-spacing:-1.200px">${r[1]}<svg class="a" style="right:0;top:78px" width="20" height="34" viewBox="0 0 10 17"><path d="M2 2l6 6.500-6 6.500" fill="none" stroke="#c4c4c9" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>`).join('')}</div></div>
+<div class="sec" style="top:1960px"><b>Booking</b>${iosCal('cal','January 2027',4,31,9,8)}<div style="height:26px"></div>${iosWheel('whl',[[...Array(12)].map((_,i)=>String(i+8).padStart(2,'0')),['00','15','30','45']])}<div id="bk" style="margin-top:28px;height:118px;border-radius:59px;background:#007AFF;color:#fff;font-size:46px;font-weight:600;letter-spacing:-1px;display:flex;align-items:center;justify-content:center">Book</div></div></div>
+<div class="a" id="tb" style="left:0;right:0;top:0;height:110px;background:linear-gradient(rgba(242,242,247,.98) 65%,rgba(242,242,247,0))"></div><div id="stL">${bars('#fff')}</div><div id="stD">${bars('#1c1c1e')}</div>${safari('your-barber.com.cy')}<div class="ab" id="dim" style="background:#000;opacity:0"></div>
+<div class="a" id="sheet" style="left:14px;right:14px;height:720px;border-radius:76px;background:#fff;text-align:center;font-family:Inter"><div style="width:84px;height:10px;border-radius:5px;background:#d1d1d6;margin:20px auto 0"></div><svg style="margin-top:56px" width="250" height="250" viewBox="0 0 100 100" fill="none" stroke="#34C759" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle id="cc1" cx="50" cy="50" r="44" transform="rotate(-90 50 50)"/><path id="cc2" d="M31 51l13 13 26-28"/></svg><div style="font-size:60px;font-weight:600;letter-spacing:-2px;margin-top:36px;color:#1c1c1e">Booking confirmed</div><div style="font-size:42px;font-weight:400;letter-spacing:-1px;color:#8e8e93;margin-top:16px">Saturday 9 January, 14:30</div></div>`;
+const chips=[['Hours','#CFF5DC','#0b6b35'],['Services','#FFE6BF','#8a4b00'],['Booking','#D5E3FF','#0047c7']].map(c=>add($('chips'),`<div class="chip" style="background:${c[1]};color:${c[2]};top:120px">${c[0]}</div>`));chips.forEach(e=>e.style.left=(1080-e.offsetWidth)/2+'px');
+const endF=endScene($('endw'));
+const HP=[[70,560,-5],[-10,1180,6],[120,900,4],[30,1380,-7],[90,720,7],[-20,1040,-4],[110,1280,5],[20,640,-3],[60,980,2]];
+window.frame=t=>{
+ paint($('bg'),[...glow(t,VIOLET,t<3?.42*(1-P(t,2.8,3.2)):0),...glow(t,RED,span(t,3,7.95)*(.35+.5*P(t,3,5.5))),...glow(t,BLUE,span(t,7.95,14.45)*.75),...cloud(t,BLUE,span(t,14.45,18.5)*.9)]);
+ // 1 notifications lift out of the phone, wider than it
+ const dn=S(t,3,8);p1.style.top=L(180,640,dn)+'px';p1.style.opacity=1-P(t,5.05,5.25);p1.style.transform=sway(t);
+ n3.forEach((e,i)=>{const a=TT[i],k=S(t,a,10);let push=0;for(let j=i+1;j<3;j++)push+=S(t,TT[j],10);const y=770+push*262+290*dn*0;e.style.opacity=t<a?0:P(t,a,a+.09)*(1-P(t,5.05,5.25));e.style.top=L(y,y+90,dn)+'px';e.style.transform=`translateY(${(1-k)*-150}px) perspective(1600px) rotateX(${(1-k)*28}deg)`;e.style.zIndex=5-(3-i)});
+ heap.forEach((e,i)=>{const a=3.12+i*.21,k=S(t,a,11);e.style.opacity=t<a?0:P(t,a,a+.07)*(1-P(t,5.05,5.25));e.style.left=HP[i][0]+'px';e.style.top=HP[i][1]+60+'px';e.style.transform=`translateY(${(1-k)*340}px) rotate(${HP[i][2]+(1-k)*14}deg)`;e.style.zIndex=10+i});
+ letters($('h1'),t,3,4.2);letters($('h2'),t,4.28,5.1);
+ const b=$('bd'),nn=t<1?1:t<2?2:t<3.05?3:Math.round(L(3,46,P(t,3.1,5.0)));b.textContent=nn;b.style.zIndex=40;b.style.opacity=t>5.05?1-P(t,5.05,5.2):1;b.style.width=nn>9?'190px':'150px';b.style.left=nn>9?'850px':'900px';b.style.top=L(618,560,dn)+'px';const last=[0,1,2].filter(x=>x<=t).pop();b.style.transform=`scale(${t<3?L(1.32,1,C((t-(last||0))/.25)):1+.07*Math.abs(Math.sin(t*16))})`;
+ // 2 ring of messages around the number, then it collapses
+ const ro=t>5.1&&t<8.25,kk=S(t,5.12,8)*(1-Math.pow(P(t,7.85,8.15),2));rg.forEach(e=>e.style.opacity=ro?Math.min(P(t,5.12,5.25),1-P(t,8.05,8.15)):0);if(ro)ring(rg,t,540,900,500,690,.5,kk,Math.pow(P(t,7.7,8.2),2)*3);
+ const nm=$('n47');nm.style.opacity=t>5.22&&t<6.95?Math.min(P(t,5.22,5.34),1-P(t,6.8,6.95)):0;if(t>5.2)count(nm,t,5.2,.7,38,47);nm.style.color=t<5.95?'#FF2D46':'#101114';nm.style.transform=`translateY(${(1-S(t,5.22,9))*120}px)`;letters($('msg'),t,6.02,6.8);letters($('one'),t,7.0,7.85);
+ // 3 black pill with a moving colour edge, tap, collapses to a dot
+ const pl=$('pl'),on=t>8.02&&t<9.86;pl.style.opacity=on?1:0;if(on){morph(pl,t,[[8,520,890,40,40,20],[8.03,60,760,960,300,150,10],[9.46,480,850,120,120,60,14]]);const g=t*260,f=P(t,9.28,9.4);pl.style.background=f>0?`linear-gradient(${100+t*90}deg,#0058F3,#2FA8FF 45%,#7B5CFF)`:'#0A0B10';pl.style.boxShadow=`${Math.cos(g/57)*26}px ${Math.sin(g/57)*26}px 70px rgba(47,123,255,.95),${-Math.cos(g/57)*26}px ${-Math.sin(g/57)*26}px 70px rgba(150,80,255,.85)`;pl.style.transform=`scale(${press(t,9.28)})`;}
+ words($('plt'),t,[8.05,8.2,8.33,8.62,8.74,8.86],9.42,'#6FA8FF','#ffffff');$('plt').style.whiteSpace='nowrap';
+ // 4 circle opens to a full photo, then the photo becomes the website on a phone
+ const fu=$('full');if(t>9.6&&t<10.3){fu.style.opacity=1;const k=E(P(t,9.98,10.26));if(k<=0)iris(fu,t,9.6,.36,540,910,60);else fu.style.clipPath=`inset(${k*322}px ${k*162}px ${k*500}px ${k*162}px round ${k*98}px)`;fu.style.opacity=1-P(t,10.2,10.24)}else fu.style.opacity=0;
+ const q=t>9.98&&t<14.65,sc=S(t,10.98,7)*1150+E(P(t,11.98,12.5))*690;p2.style.opacity=q?Math.min(P(t,10.12,10.2),1-P(t,14.42,14.56)):0;p2.style.top=262+S(t,14.38,9)*200+'px';p2.style.transform=`perspective(2600px) rotateY(${(1-S(t,10.02,6))*-26+Math.cos(t*1.3)*2}deg) rotateX(${(1-S(t,10.02,6))*14+Math.sin(t*1.7)*1.2}deg)`;$('pg').style.transform=`translateY(${-sc}px)`;$('tb').style.opacity=$('stD').style.opacity=sc>560?1:0;$('stL').style.opacity=sc>560?0:1;
+ chips.forEach((e,i)=>{const a=[10.08,11,12][i],z=[10.92,11.92,14.35][i],k=S(t,a,10),o=E(P(t,z,z+.14));e.style.opacity=Math.min(P(t,a,a+.07),1-o);e.style.transform=`translateY(${(1-k)*150-o*70}px) rotate(${[-4,3,-3][i]+(1-k)*14}deg) scale(${.7+.3*k})`});
+ // iPhone calendar, wheel, button, confirmation sheet
+ const dk=S(t,12.64,12);document.querySelectorAll('#cal .day').forEach(e=>{const d=+e.dataset.d,on=d==9&&t>12.64;e.style.background=on?`rgba(0,122,255,${P(t,12.64,12.7)})`:'none';e.style.fontWeight=on?600:400;e.style.color=on?'#fff':d==8?'#007AFF':d<8?'#c7c7cc':'#1c1c1e';e.style.transform=on?`scale(${.6+.4*dk})`:'none'});
+ const wv=x=>1-Math.pow(1-x,3.4);wheelAt('whl',[1+5*wv(P(t,12.74,13.36)),2*wv(P(t,12.86,13.44))]);
+ $('bk').style.transform=`scale(${press(t,13.64)})`;$('bk').style.background=Math.abs(t-13.66)<.08?'#0062cc':'#007AFF';
+ const sh=S(t,13.72,9);$('sheet').style.top=1690+(1-1)*0-Math.min(1.03,sh)*780+'px';$('sheet').style.opacity=t>13.72?1:0;$('dim').style.opacity=.32*P(t,13.72,13.95);$('cc1').style.strokeDasharray=277;$('cc1').style.strokeDashoffset=277*(1-E(P(t,13.8,14.12)));$('cc2').style.strokeDasharray=62;$('cc2').style.strokeDashoffset=62*(1-E(P(t,14.02,14.25)));
+ // 5 big words with an object between them
+ {const T=t;t=t-1.5;$('kin').style.opacity=t>12.98&&t<16.6?1:0;letters($('k1'),t,13,13.93,.022);letters($('k2'),t,13.98,14.93,.022);letters($('k3'),t,14.98,17,.022);
+ [[13.12,13.93,'o1',738,-9],[14.08,14.93,'o2',738,8],[15.08,99,'o3',738,-6]].forEach(([a,b,id,x,r])=>{const o=$(id),k=S(t,a,9),z=E(P(t,b,b+.18));o.style.opacity=Math.min(P(t,a,a+.08),1-z);o.style.left=x+'px';o.style.top=590+(1-k)*320-z*160+'px';o.style.transform=`rotate(${r+(1-k)*60}deg)`});
+ $('ck').style.strokeDasharray=24;$('ck').style.strokeDashoffset=24*(1-E(P(t,14.3,14.6)));
+ // 6 dark closing scene opens from the photo
+ const ew=$('endw');ew.style.opacity=t>15.98?1:0;iris(ew,t,15.98,.36,860,715,70);endF(t,16.22,17.55,18.72,20.3);
+ t=T;}
+ tapAt($('tap'),t,[[9.28,890,985],[12.64,724,752],[13.64,540,1592],[19.82,905,565]]);
+};document.title='reel';frame(0);
+</script></body></html>

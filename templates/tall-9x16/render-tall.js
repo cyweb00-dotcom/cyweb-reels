@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');const fs=require('fs');const [,,file,mode,...r]=process.argv;(async()=>{const b=await chromium.launch({args:['--no-sandbox','--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+require('path').resolve(file));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+if(mode=='t'){fs.rmSync('st',{recursive:true,force:true});fs.mkdirSync('st');for(const t of r){await p.evaluate(t=>frame(+t),t);await p.screenshot({path:`st/${(+t).toFixed(2).padStart(5,'0')}.jpg`,type:'jpeg',quality:85})}}
+else{const[a,z,fps]=r.map(Number);fs.mkdirSync('fr',{recursive:true});for(let i=a;i<z;i++){await p.evaluate(t=>frame(t),i/fps);await p.screenshot({path:`fr/${String(i).padStart(5,'0')}.jpg`,type:'jpeg',quality:93})}}
+await b.close()})();

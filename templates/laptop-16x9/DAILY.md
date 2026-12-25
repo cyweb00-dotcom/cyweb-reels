@@ -1,3 +1,5 @@
+> OLD (wide reels). Since 25 Dec 2026 every reel uses `templates/tall-9x16/GUIDE.md`. Do not use this folder.
+
 # Daily reel recipe (for Max)
 
 Make ONE reel a day from these templates. Same look and quality as the approved reels in `2026-11-29/` and the newest example `reel-whatsapp-mix.html`.
