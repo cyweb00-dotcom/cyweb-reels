@@ -13,8 +13,8 @@ Watch the example of today's style first (`./sheet.sh <file>`). Every reel must 
 4. THE ENDING SHOWS THE NEXT STEP, bright, inside the same world: a short line that answers the first line ("You cut. We answer.", "Get your evenings back."), then a DM being typed to CYWEB and our reply, or a "Send us a DM" button that is pressed. The owners rejected a dark empty screen with only a logo and "Send us a DM".
 5. Real footage of hands at work (Mixkit) makes a story believable. No faces needed.
 
-## Repeats: 2 of the 5 reels a week come from our own winners (owners, 25 Dec 2026)
-A plan item with `kind` "repeat" is based on one of our own reels that got the most views (weekly/videowinners says why it worked).
+## Repeats: 1 of the 5 reels a week comes from our own best reel (owners, 25 Dec 2026)
+A plan item with `kind` "repeat" is based on our own reel that got the most views that week (weekly/videowinners says why it worked).
 - KEEP the idea: the kind of opening, the shape of the story, the turn, the rhythm, about the same length. That is what people watched.
 - CHANGE the topic and everything you see: another trade, situation, object, pictures, colours, words. Somebody who saw the first one must feel this is a new video. So the rule "never an earlier reel with other words" stays true.
 - Watch the original first and write in the log what exactly you keep.
