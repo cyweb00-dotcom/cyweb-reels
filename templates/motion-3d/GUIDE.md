@@ -1,6 +1,27 @@
-# CYWEB reels: the approved style (owners said yes on 25 Dec 2026)
-Two approved reels. `studio/example-honey.mp4` (25 Dec, the newest and best) is the minimum quality now; `example-burger.mp4` is the first one. Watch both (`./sheet.sh <file>`). The owners want every reel to look better than the one before, so read weekly/videostyle and the plan's `better` line each time and really use them.
-Older kits (tall-9x16, laptop-16x9) were rejected or replaced: do not use their look.
+# CYWEB reels: the two approved styles (owners, 25 Dec 2026)
+The owners want a MIX: about half the week's reels in style A, half in style B, never the same style three days in a row. The plan says which (field `style`).
+| Style | Example (minimum quality) | Use it for |
+|---|---|---|
+| **A. launch** | `launch/example-callcentre.mp4` | things that happen on screens: messages, bookings, orders, calendars, websites |
+| **B. studio 3D** | `studio/example-hands.mp4`, then `studio/example-honey.mp4` | things you can touch: a shop, a product, tools, an owner at work |
+Watch the example of today's style first (`./sheet.sh <file>`). Every reel must look better than the one before: read weekly/videostyle and the plan's `better` line. `example-burger.mp4` is the older paper-table look; its rules below still help. Older kits (tall-9x16, laptop-16x9) were rejected.
+
+## For every reel, both styles: it must bring customers
+1. In the first 5 seconds the viewer sees what a business LOSES: money, customers or work hours, in a real situation. Not a pretty picture without a problem.
+2. Then our service works on a real screen, step by step, and does something useful (checks the calendar, offers another time, books). Then the result: full calendar, full tables, free evening.
+3. Only show what our services really do. Never a made-up amount, percentage or result.
+4. THE ENDING SHOWS THE NEXT STEP, bright, inside the same world: a short line that answers the first line ("You cut. We answer.", "Get your evenings back."), then a DM being typed to CYWEB and our reply, or a "Send us a DM" button that is pressed. The owners rejected a dark empty screen with only a logo and "Send us a DM".
+5. Real footage of hands at work (Mixkit) makes a story believable. No faces needed.
+
+## Style A, launch (After Effects look). How it works
+Learned from the owners' reference videos (app launch films). Setup: `bash launch/setup.sh` after the normal setup -> work in /tmp/mo.
+- NOTHING CUTS. Every picture turns into the next: photo -> message card -> sucked into the app icon -> the icon opens into a phone -> the last message lifts off and becomes a table plan -> it shrinks -> a ring of people -> the logo -> the logo's blue fills the screen. Plan this chain first; it is the idea of the film.
+- Bright background, almost white, with soft moving light in CYWEB blue and a little peach. Calm and pale in the problem, more blue in the solution, full blue at the end.
+- Headline 128 px, navy, two lines, words arrive one by one: blurred and light blue, then sharp and dark. 2 to 4 words at a time, said by the voice. It never touches a card.
+- Movement is springs (`S`), eased moves (`io`), small floating (sin). A group never moves together: 0.05 to 0.1 s between items. Real motion blur (`film.sh`).
+- Real app icon, real chat, real phone frame. Cards white, round, soft blue shadow.
+- No zooming while people read. Music: electronic, calm in the problem, beat starts when our service starts; a soft sound on every pop.
+How to make one: write the chain and the seconds; rebuild `scene.html` (functions `box`, `at`, `say`, `S`, `io`) with OTHER objects, another trade, another chain; `snd.py` with the same times; stills with `./sheet.sh`; `./film.sh start 23.6`, `wait`, `join 23.6 reel-1.mp4` -> PASS. The call-centre film with other words is not acceptable. Ideas for other chains: a phone order that becomes a kitchen ticket; an appointment card that becomes a full week; a photo that becomes a menu, then an order; a pile of notes that becomes one clean list.
 
 ## What makes this style good
 1. ONE PICTURE CARRIES THE WHOLE STORY. In the example it is one burger: it sits in a chat, lifts out, gets new backgrounds, becomes the posts, the menu and the website. The viewer always follows one thing. Choose that one thing first.
@@ -31,7 +52,7 @@ Never: a customer going to another shop, lists of missing hours or phone numbers
 6. `./make.sh start 22.6`, `./make.sh wait 22.6` (repeat), `./make.sh join 22.6 reel-1.mp4` -> PASS. Then `./sheet.sh reel-1.mp4` and look again.
 7. BETTER THAN LAST TIME? Put the sheet of the new reel next to example-burger.mp4 and next to the competitor video of the plan. Answer honestly: is the first second stronger, is the design cleaner, does more happen, is it easier to understand? If one answer is no, fix that before posting.
 
-## Method 2, the studio: real light (example-honey.mp4). Prefer this one when the thing can be modelled: jar, bottle, cup, candle, soap, box, bag, bowl, watch, scissors, razor
+## Method 2, the studio: real light (example-honey.mp4). Use it for style B when the thing can be modelled: jar, bottle, cup, candle, soap, box, bag, bowl, watch, scissors, razor
 Why it is better than the burger: real glass, honey, lamps and shadows (Blender Cycles, runs here), and one strict idea: THE PRODUCT NEVER MOVES, not one pixel, for the whole film. Only the light, the set, the photos and the page change around it. The before / after line works because both pictures fit exactly.
 Learned from: a viral video where the same juice gets a better glass each time (idea), and motion designers whose films loop (the last flash leads back into the first picture).
 1. `bash studio/setup.sh` after the normal setup -> work in /tmp/hon.
@@ -40,3 +61,5 @@ Learned from: a viral video where the same juice gets a better glass each time (
 4. Big renders: `nohup bash all.sh > all.log 2>&1 &` (about 35 minutes, do the sound and stills meanwhile; `scene.html?low=1` shows the film with test pictures in low/). Wait for PICTURES READY.
 5. `scene.html` puts the pictures together with words, camera app, prints, phone and before / after line. Its times are in `T`. `snd.py` the same as before. Then make.sh (this film renders in 3 minutes). Keep the file under 30 MB: add `-maxrate 14M -bufsize 20M` in make.sh if needed.
 For the next reel choose another product, another set (not honeycomb blocks), other words and another order. Ideas for change: water drops, steam, a turning table, coloured glass, a shadow of leaves, fabric, sand, tiles.
+
+Second studio film (example-hands.mp4): a salon wall and counter from Blender, real haircut footage that slides in front of it, a sign that turns from OPEN to CLOSED, a clock that runs. The footage and the 3D set tell one story: hands busy, phone waiting.
