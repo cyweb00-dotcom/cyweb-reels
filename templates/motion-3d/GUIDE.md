@@ -1,5 +1,5 @@
 # CYWEB reels: the approved style (owners said yes on 25 Dec 2026)
-`example-burger.mp4` is the approved reel. Watch it first (`./sheet.sh example-burger.mp4`). This is the minimum quality. The owners want every reel to look better than the one before, so read weekly/videostyle and the plan's `better` line each time and really use them.
+Two approved reels. `studio/example-honey.mp4` (25 Dec, the newest and best) is the minimum quality now; `example-burger.mp4` is the first one. Watch both (`./sheet.sh <file>`). The owners want every reel to look better than the one before, so read weekly/videostyle and the plan's `better` line each time and really use them.
 Older kits (tall-9x16, laptop-16x9) were rejected or replaced: do not use their look.
 
 ## What makes this style good
@@ -30,3 +30,13 @@ Never: a customer going to another shop, lists of missing hours or phone numbers
 5. Sound: `python3 snd.py` must show no TOO LONG. Every time in snd.py must match scene.html.
 6. `./make.sh start 22.6`, `./make.sh wait 22.6` (repeat), `./make.sh join 22.6 reel-1.mp4` -> PASS. Then `./sheet.sh reel-1.mp4` and look again.
 7. BETTER THAN LAST TIME? Put the sheet of the new reel next to example-burger.mp4 and next to the competitor video of the plan. Answer honestly: is the first second stronger, is the design cleaner, does more happen, is it easier to understand? If one answer is no, fix that before posting.
+
+## Method 2, the studio: real light (example-honey.mp4). Prefer this one when the thing can be modelled: jar, bottle, cup, candle, soap, box, bag, bowl, watch, scissors, razor
+Why it is better than the burger: real glass, honey, lamps and shadows (Blender Cycles, runs here), and one strict idea: THE PRODUCT NEVER MOVES, not one pixel, for the whole film. Only the light, the set, the photos and the page change around it. The before / after line works because both pictures fit exactly.
+Learned from: a viral video where the same juice gets a better glass each time (idea), and motion designers whose films loop (the last flash leads back into the first picture).
+1. `bash studio/setup.sh` after the normal setup -> work in /tmp/hon.
+2. `jar.py`: the product, its label (lab.html -> t/label.png), camera (never change it between sets) and helpers `mat, box, area, shot(file, samples, percent)`. `setA.py`: the bad snapshot (kitchen, phone flash, things lying around). `setB.py`: the designed set, `pose(t)` moves its blocks. `runL.py`: one lamp in the dark. `runM.py`: three close-up photos. `runK.py mask` and `anim`: product mask and moving set.
+3. TEST SMALL FIRST: `python3 runB.py 24 40` takes about 25 s. Look, fix colours and light, only then the big ones. Colours: view transform Khronos PBR Neutral; strong orange or red turns pink when a lamp is too strong, so lower the lamp. Sets in 3 colours plus one dark one.
+4. Big renders: `nohup bash all.sh > all.log 2>&1 &` (about 35 minutes, do the sound and stills meanwhile; `scene.html?low=1` shows the film with test pictures in low/). Wait for PICTURES READY.
+5. `scene.html` puts the pictures together with words, camera app, prints, phone and before / after line. Its times are in `T`. `snd.py` the same as before. Then make.sh (this film renders in 3 minutes). Keep the file under 30 MB: add `-maxrate 14M -bufsize 20M` in make.sh if needed.
+For the next reel choose another product, another set (not honeycomb blocks), other words and another order. Ideas for change: water drops, steam, a turning table, coloured glass, a shadow of leaves, fabric, sand, tiles.

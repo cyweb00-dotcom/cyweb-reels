@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--no-sandbox','--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:900,height:560}});await p.goto('file:///tmp/hon/lab.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);await p.screenshot({path:'t/label.png'});await b.close()})()
