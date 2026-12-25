@@ -13,6 +13,15 @@ Watch the example of today's style first (`./sheet.sh <file>`). Every reel must 
 4. THE ENDING SHOWS THE NEXT STEP, bright, inside the same world: a short line that answers the first line ("You cut. We answer.", "Get your evenings back."), then a DM being typed to CYWEB and our reply, or a "Send us a DM" button that is pressed. The owners rejected a dark empty screen with only a logo and "Send us a DM".
 5. Real footage of hands at work (Mixkit) makes a story believable. No faces needed.
 
+## Languages: one day English, the next day Russian (owners, 25 Dec 2026)
+Many business owners in Cyprus speak Russian. The plan says the language of the day (field `lang`: en or ru). They are always DIFFERENT reels, never the same reel twice in two languages.
+A Russian reel is Russian in everything: headlines, voice, chat, calendar, buttons, names (Николай, Елена, Мария), time and seat words, the caption. Only WhatsApp, CYWEB and cywebdev.com stay as they are. Working example of code: `ru/scene-callcentre-ru.html`, `ru/snd-callcentre-ru.py`.
+- Write it in Russian from the start, short and natural, the way an owner talks; do not translate the English line word for word. Polite "вы". No official or advertising language. "Напишите нам" = Send us a DM.
+- Avoid words whose stress changes the meaning (вечера, стоит, места in a voice line): the voice may choose the wrong one.
+- Voice: `from voice_ru import speak`, voice number 9 (deep man), speed 1.0: `speak('vo', T, 9, 1.0)`. It records each line again until a speech checker understands it. A line marked UNCLEAR must be written another way.
+- Fonts: headlines Onest 740 (112 px, letter-spacing -5, word-spacing -4), italic word Playfair Display italic, screens Roboto; copy the @font-face lines with unicode-range from the example. The older fonts have no Russian letters. Russian words are longer: check the widest line.
+- Caption in Russian, signed "Команда CYWEB". Hashtags mixed, for example #бизнесКипр #Лимассол #CywebDev.
+
 ## Style A, launch (After Effects look). How it works
 Learned from the owners' reference videos (app launch films). Setup: `bash launch/setup.sh` after the normal setup -> work in /tmp/mo.
 - NOTHING CUTS. Every picture turns into the next: photo -> message card -> sucked into the app icon -> the icon opens into a phone -> the last message lifts off and becomes a table plan -> it shrinks -> a ring of people -> the logo -> the logo's blue fills the screen. Plan this chain first; it is the idea of the film.
