@@ -28,6 +28,16 @@ A Russian reel is Russian in everything: headlines, voice, chat, calendar, butto
 - Fonts: headlines Onest 740 (112 px, letter-spacing -5, word-spacing -4), italic word Playfair Display italic, screens Roboto; copy the @font-face lines with unicode-range from the example. The older fonts have no Russian letters. Russian words are longer: check the widest line.
 - Caption in Russian, signed "Команда CYWEB". Hashtags mixed, for example #бизнесКипр #Лимассол #CywebDev.
 
+## Instagram comes first (owners, 28 Dec 2026)
+We post on Instagram, TikTok and Facebook, but Instagram matters most. When something helps one network and hurts another, Instagram decides. The reel we repeat each week is the one with the most Instagram views.
+What our numbers show so far (one strong reel, so a good guess and not proof): "Your hands are busy" got about 280 Instagram views, the four before it 34 to 81. Only 41% left in the first 3 seconds, on the others 69 to 80%, and people watched 7.8 s instead of 3.3 to 6.6 s.
+- THE FIRST 3 SECONDS decide. Goal: 40% or less leave. Frame 1 already shows a real moment from an owner's day, with the first words readable and something moving. It works without sound. No logo, no greeting, no empty background.
+- The first frame is also the picture on our profile: before rendering look at frame 0 and at 0.5 s, small, like in the Instagram grid. If you cannot tell in one second what the problem is, change it.
+- Keep all words and faces between 220 px from the top and 420 px from the bottom, and 120 px from the right side: Instagram puts its buttons and the caption there. Only pictures may go under them.
+- Give a reason to save or send it: one line or picture an owner would forward to another owner with the same problem.
+- Caption: the first line is the problem and makes sense alone, because Instagram hides the rest. 3 or 4 hashtags, one of them the trade in Cyprus.
+- In STEP 1 and in the report, look at Instagram first: views, skip rate, watch time, saves, shares.
+
 ## Style A on the beat: how every launch reel is made from 28 Dec 2026 (owners approved it on 26 Dec)
 The owners sent seven reference videos and asked for this movement. Work from `beat/`, not from the older `launch/` scene. Setup: `bash beat/setup.sh` after the normal setup -> work in /tmp/bt (BEAT READY).
 What makes it good, keep all of it:
