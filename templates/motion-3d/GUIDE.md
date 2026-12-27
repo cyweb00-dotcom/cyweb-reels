@@ -2,7 +2,7 @@
 The owners want a MIX: about half the week's reels in style A, half in style B, never the same style three days in a row. The plan says which (field `style`).
 | Style | Example (minimum quality) | Use it for |
 |---|---|---|
-| **A. launch** | `launch/example-callcentre.mp4` | things that happen on screens: messages, bookings, orders, calendars, websites |
+| **A. launch** | `beat/example-websites.mp4` (newest, 26 Dec, this is the quality now), then `launch/example-callcentre.mp4` | things that happen on screens: messages, bookings, orders, calendars, websites |
 | **B. studio 3D** | `studio/example-hands.mp4`, then `studio/example-honey.mp4` | things you can touch: a shop, a product, tools, an owner at work |
 Watch the example of today's style first (`./sheet.sh <file>`). Every reel must look better than the one before: read weekly/videostyle and the plan's `better` line. `example-burger.mp4` is the older paper-table look; its rules below still help. Older kits (tall-9x16, laptop-16x9) were rejected.
 
@@ -28,14 +28,34 @@ A Russian reel is Russian in everything: headlines, voice, chat, calendar, butto
 - Fonts: headlines Onest 740 (112 px, letter-spacing -5, word-spacing -4), italic word Playfair Display italic, screens Roboto; copy the @font-face lines with unicode-range from the example. The older fonts have no Russian letters. Russian words are longer: check the widest line.
 - Caption in Russian, signed "Команда CYWEB". Hashtags mixed, for example #бизнесКипр #Лимассол #CywebDev.
 
-## Style A, launch (After Effects look). How it works
+## Style A on the beat: how every launch reel is made from 28 Dec 2026 (owners approved it on 26 Dec)
+The owners sent seven reference videos and asked for this movement. Work from `beat/`, not from the older `launch/` scene. Setup: `bash beat/setup.sh` after the normal setup -> work in /tmp/bt (BEAT READY).
+What makes it good, keep all of it:
+1. EVERYTHING ON THE BEAT. 130 bpm, one beat = 60/130 s, in the code `b(12)` = beat 12. Write the film as a list of beats first. Something lands on every beat or half beat; the background light pulses softly with the kick.
+2. THE DROP IS THE TURN. Quiet music while the owner loses something (about 12 beats, 5.5 s), then the drop exactly when our service starts.
+3. WORDS come letter by letter in a wave (up, a little turned, blurred, then sharp), and the line moves aside to make room for the next word. One key word per line in colour with light running through it. A small live picture may sit inside the sentence (a running clock, a photo, a card). Add lines to the list `H`; `*word` = key word, `@name` = picture from `OB`. No zooming words, big and still while people read, 2 to 4 words at a time, all said by the voice.
+4. THINGS TURN INTO THINGS: receipt -> photo in the chat -> all messages pulled into one dot -> dot becomes the address bar and types -> bar docks into the phone -> blocks land and become the real page. Plan this chain first. No cuts, no fades to empty screens.
+5. DEPTH: cards circle around the phone, in front and behind; a page flies out of a wall of pages and turns over. New pictures arrive in CYWEB blue and then get their real colours.
+6. REAL CLICKS: a cursor presses a real button of a real page and the page really changes.
+7. MUSIC is a real track, never notes made by code: `python3 music.py 893 12 23.1`. The owners chose the ELECTRONIC sound with deep bass (893, Walking Dead). Take 893, 1153, 1280 or 429 in turn, so two reels in a row do not sound the same. It must print DROP OK. Never a famous song: business accounts may not use them and the video can be muted. The voice stays (bm_george in English, voice 9 in Russian); the music goes down while it speaks.
+How to make one: list of beats -> rebuild `scene.html` and `film.js` with another story, trade, objects, colours and chain -> `snd.py` with the same beats (`s(name,beat,volume)`) -> `./sheet.sh` with 40 or more moments -> `./film.sh start 23.1`, `wait`, `join 23.1 reel-1.mp4` -> PASS (about 15 minutes). Russian: headline font Onest and the voice lines from `ru/`; check that no letter falls back to another font.
+The websites film with other words is NOT acceptable: opening, chain and final picture must be new.
+
+## Showing the websites we built (owners, 26 Dec 2026)
+The owners want people to see our real work. About one reel a week has real CYWEB websites as the star; a story about websites shows a real one when it fits.
+- Only Arax Bakery (araxbakery.com) and MS Reinigung (reinigungms.com): both are public on cywebdev.com. No other client or preview site without the owners' yes. Never say something about the client or his results that is not on his own page.
+- Real pages only, sharp and complete: ready pictures in `beat/p` (am, mm, me = phone pages; ad, md, mde = desktop pages; c- = dishes; s- = services). New ones: firecrawl_scrape with formats ["screenshot"]. Never redraw or change a page.
+- It still starts with what the owner loses. True promise from our website that works: we build first, you see it before you pay.
+- A plan item with the field `ready` (a link) is a finished reel the owners have already seen: do not make it again, use that file.
+
+## Style A, the older launch film. How it works
 Learned from the owners' reference videos (app launch films). Setup: `bash launch/setup.sh` after the normal setup -> work in /tmp/mo.
 - NOTHING CUTS. Every picture turns into the next: photo -> message card -> sucked into the app icon -> the icon opens into a phone -> the last message lifts off and becomes a table plan -> it shrinks -> a ring of people -> the logo -> the logo's blue fills the screen. Plan this chain first; it is the idea of the film.
 - Bright background, almost white, with soft moving light in CYWEB blue and a little peach. Calm and pale in the problem, more blue in the solution, full blue at the end.
 - Headline 128 px, navy, two lines, words arrive one by one: blurred and light blue, then sharp and dark. 2 to 4 words at a time, said by the voice. It never touches a card.
 - Movement is springs (`S`), eased moves (`io`), small floating (sin). A group never moves together: 0.05 to 0.1 s between items. Real motion blur (`film.sh`).
 - Real app icon, real chat, real phone frame. Cards white, round, soft blue shadow.
-- No zooming while people read. Music: electronic, calm in the problem, beat starts when our service starts; a soft sound on every pop.
+- No zooming while people read. Music: a real track, see above; a soft sound on every pop.
 How to make one: write the chain and the seconds; rebuild `scene.html` (functions `box`, `at`, `say`, `S`, `io`) with OTHER objects, another trade, another chain; `snd.py` with the same times; stills with `./sheet.sh`; `./film.sh start 23.6`, `wait`, `join 23.6 reel-1.mp4` -> PASS. The call-centre film with other words is not acceptable. Ideas for other chains: a phone order that becomes a kitchen ticket; an appointment card that becomes a full week; a photo that becomes a menu, then an order; a pile of notes that becomes one clean list.
 
 ## What makes this style good
@@ -47,7 +67,7 @@ How to make one: write the chain and the seconds; rebuild `scene.html` (function
 6. MOVEMENT HAS WEIGHT: fast start, soft landing, a small wobble, shadow grows with height. Something new every 0.5 to 1 s. The camera only sways a little. Never zoom while people read.
 7. A SOUND ON EVERY MOVEMENT (paper, thump, tap, pop), soft guitar and bass, no whoosh. 1 to 4 words at a time on screen, all said by the voice.
 8. ONE CLEAR ENDING linked to the first line ("We only have one photo" -> "Send us your photo"), CYWEB logo.
-Never: a customer going to another shop, lists of missing hours or phone numbers, "Want a website like this?", prices, emojis, the word AI, statistics, real client names, Google review cards.
+Never: a customer going to another shop, lists of missing hours or phone numbers, "Want a website like this?", prices, emojis, the word AI, statistics, client names other than Arax Bakery and MS Reinigung, Google review cards.
 
 ## Files
 | File | What it is |
