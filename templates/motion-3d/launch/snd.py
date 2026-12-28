@@ -1,6 +1,6 @@
 import os,wave,numpy as np
 os.environ.setdefault('KOKORO','/tmp/kokoro')
-from soundkit import dec,nz,room,lowpass,load,SR
+from soundkit import mix7030,dec,nz,room,lowpass,load,SR
 from voice import speak
 D=23.6;N=int(D*SR)+SR*4;m=np.zeros((N,2),np.float32);f=m.copy();v=m.copy();dr=m.copy()
 def put(b,a,t,g):
@@ -85,5 +85,5 @@ T=[('You opened a restaurant.',.1,1.9),('Not a call centre.',2.6,1.8),('There go
 VF='highpass=f=75,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3600:t=q:w=1.2:g=3.5,equalizer=f=9000:t=q:w=1:g=2,acompressor=threshold=-22dB:ratio=3.2:attack=6:release=120:makeup=3'
 for p,_,t in speak('vo',T,'bm_george',1.03):put(v,dec(['-i',p,'-af',VF]),t,1)
 m=room(m,1.6);f=room(f,.7);rms=lambda x:np.sqrt((x[np.abs(x)>1e-3]**2).mean());ev=np.convolve(np.abs(v[:,0]),np.ones(6000)/6000,'same');du=1-.40*np.clip(ev/.05,0,1)
-v*=.13/rms(v);m*=.062/rms(m);x=(v+(m+dr*.36)*du[:,None]+f*.55)[:int(D*SR)];q=int(.7*SR);x[-q:]*=np.linspace(1,0,q)[:,None]
+m*=.062/rms(m);x=mix7030(v,m+dr*.36+f*.55,D);q=int(.7*SR);x[-q:]*=np.linspace(1,0,q)[:,None]
 with wave.open('mix.wav','wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.tanh(x)*32000).astype('<i2').tobytes())

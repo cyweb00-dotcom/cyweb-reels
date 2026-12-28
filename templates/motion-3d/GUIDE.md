@@ -13,6 +13,11 @@ Watch the example of today's style first (`./sheet.sh <file>`). Every reel must 
 4. THE ENDING SHOWS THE NEXT STEP, bright, inside the same world: a short line that answers the first line ("You cut. We answer.", "Get your evenings back."), then a DM being typed to CYWEB and our reply, or a "Send us a DM" button that is pressed. The owners rejected a dark empty screen with only a logo and "Send us a DM".
 5. Real footage of hands at work (Mixkit) makes a story believable. No faces needed.
 
+## Sound: speaking 70%, everything else 30%, no swish (owners, 28 Dec 2026)
+This wins over every other line about sound, for every reel in both styles and both languages.
+- The voice is 70% and all other sound together (the music and the effects) is 30%. Always finish snd.py with `x=mix7030(v,music_and_effects,D)` from soundkit.py; it must print VOICE 70 / SOUNDS 30. Do not set the levels by hand and do not change the share.
+- NEVER a swish or whoosh, also not from another library. The swish files are deleted. A movement gets a pop, click, thump, typing or scroll sound, or no sound.
+
 ## Repeats: 1 of the 5 reels a week comes from our own best reel (owners, 25 Dec 2026)
 A plan item with `kind` "repeat" is based on our own reel that got the most views that week (weekly/videowinners says why it worked).
 - KEEP the idea: the kind of opening, the shape of the story, the turn, the rhythm, about the same length. That is what people watched.
@@ -47,7 +52,7 @@ What makes it good, keep all of it:
 4. THINGS TURN INTO THINGS: receipt -> photo in the chat -> all messages pulled into one dot -> dot becomes the address bar and types -> bar docks into the phone -> blocks land and become the real page. Plan this chain first. No cuts, no fades to empty screens.
 5. DEPTH: cards circle around the phone, in front and behind; a page flies out of a wall of pages and turns over. New pictures arrive in CYWEB blue and then get their real colours.
 6. REAL CLICKS: a cursor presses a real button of a real page and the page really changes.
-7. MUSIC is a real track, never notes made by code: `python3 music.py 893 12 23.1`. The owners chose the ELECTRONIC sound with deep bass (893, Walking Dead). Take 893, 1153, 1280 or 429 in turn, so two reels in a row do not sound the same. It must print DROP OK. Never a famous song: business accounts may not use them and the video can be muted. The voice stays (bm_george in English, voice 9 in Russian); the music goes down while it speaks.
+7. MUSIC is a real track, never notes made by code: `python3 music.py 893 12 23.1`. The owners chose the ELECTRONIC sound with deep bass (893, Walking Dead). Take 893, 1153, 1280 or 429 in turn, so two reels in a row do not sound the same. It must print DROP OK. Never a famous song: business accounts may not use them and the video can be muted. The voice stays (bm_george in English, voice 9 in Russian); the levels are set by mix7030 (voice 70%, the rest 30%).
 How to make one: list of beats -> rebuild `scene.html` and `film.js` with another story, trade, objects, colours and chain -> `snd.py` with the same beats (`s(name,beat,volume)`) -> `./sheet.sh` with 40 or more moments -> `./film.sh start 23.1`, `wait`, `join 23.1 reel-1.mp4` -> PASS (about 15 minutes). Russian: headline font Onest and the voice lines from `ru/`; check that no letter falls back to another font.
 The websites film with other words is NOT acceptable: opening, chain and final picture must be new.
 

@@ -1,6 +1,6 @@
 import glob,os,random,subprocess,wave,numpy as np
 os.environ.setdefault('KOKORO','/home/claude/kokoro')
-from soundkit import dec,nz,room,piano,lowpass,load,bass,SR,IN
+from soundkit import mix7030,dec,nz,room,piano,lowpass,load,bass,SR,IN
 from voice import speak
 D=22.6;N=int(D*SR)+SR*4;m=np.zeros((N,2),np.float32);f=m.copy();v=m.copy()
 def put(b,a,t,g):
@@ -57,5 +57,5 @@ s('switch',22.45,.5)
 T=[('We didn\'t touch the honey.',.38,1.75),('Only what\'s around it.',2.72,1.5),('The light.',5.45,.95),('The set.',7.35,.95),('The photos.',9.95,1.05),('The page.',12.55,1.0),('Same honey.',16.1,1.15),('What do you make?',18.62,1.3),('Send us a dee em.',20.2,1.5)]
 for p,_,t in speak('vo',T,'bm_george',1.0):put(v,dec(['-i',p]),t,1)
 m=room(m,1.4);f=room(f,.8);rms=lambda x:np.sqrt((x[np.abs(x)>1e-3]**2).mean());e=np.convolve(np.abs(v[:,0]),np.ones(6000)/6000,'same');du=1-.42*np.clip(e/.05,0,1)
-v*=.13/rms(v);m*=.066/rms(m);x=(v+m*du[:,None]+f*.62)[:int(D*SR)];q=int(.8*SR);x[-q:]*=np.linspace(1,0,q)[:,None]
+m*=.066/rms(m);x=mix7030(v,m+f*.62,D);q=int(.8*SR);x[-q:]*=np.linspace(1,0,q)[:,None]
 with wave.open('mix.wav','wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.tanh(x)*32000).astype('<i2').tobytes())

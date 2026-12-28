@@ -54,7 +54,12 @@ def build(out,dur,voice,phrases,fx,bars,drop=(5,8),dark_bar=8,tempo=1.1,climb=No
         end=t+len(x)/SR;put(v,x,t,1)
     if end>dur-.3:print('WARNING: the voice ends too close to the end',end)
     rms=lambda x:np.sqrt((x[np.abs(x)>1e-3]**2).mean());e=np.convolve(np.abs(v[:,0]),np.ones(6000)/6000,'same');duck=1-.45*np.clip(e/.05,0,1)
-    v*=.13/rms(v);m*=.055*music/rms(m);x=(v+m*duck[:,None]+f*.62)[:int(dur*SR)];q=int(.7*SR);x[-q:]*=np.linspace(1,0,q)[:,None]
+    m*=.055*music/rms(m);x=mix7030(v,m+f*.62,dur);q=int(.7*SR);x[-q:]*=np.linspace(1,0,q)[:,None]
     with wave.open(out,'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.tanh(x)*32000).astype('<i2').tobytes())
     print(out,'voice ends',round(end,2),'sounds',len(fx))
+def mix7030(v,bed,D,share=.30):
+    """The owners' rule (28 Dec 2026): speaking 70%, all other sound (music + effects together) 30%, measured while the voice speaks.
+    v = voice, bed = music + effects, stereo arrays, no ducking needed. Prints VOICE 70 / SOUNDS 30."""
+    n=int(D*SR);v=v[:n];bed=bed[:n];e=np.convolve(np.abs(v[:,0]),np.ones(6000)/6000,'same');on=e>.08*e.max();r=lambda x:float(np.sqrt((x[on]**2).mean()))
+    v=v*(.13/r(v));bed=bed*(r(v)*share/(1-share)/r(bed));a,b=r(v),r(bed);print(f'VOICE {100*a/(a+b):.0f} / SOUNDS {100*b/(a+b):.0f}');return v+bed
 def typing(t,n,d,g=.27):return [('type',t+i*d/n,g) for i in range(n)]
