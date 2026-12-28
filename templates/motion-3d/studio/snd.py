@@ -33,25 +33,20 @@ for i,(n,b,c) in enumerate(B):
             if drive:put(m,tick,t+j*.5+.25,.1);(j%2) and put(m,knock,t+j*.5,.10)
 for j,k in enumerate(['G3','B3','D4','G4','B4']):put(m,gtr(k,3),20.6+j*.045,.36)
 for j,k in enumerate(['D3','G3','A3','B3','D4','G4']):put(m,gtr(k,.6),6.35+j*.1,.2+.03*j)
-MAP={'pop1':('pop_1',4600),'pop2':('pop_2',4600),'pop3':('pop_4',4600),'click':('click_2',6000),'tick':('type_9',6000),'thump':('hit_3',420),'slam':('hit_1',1500),'clink':('confirm_2',7000),'switch':('switch_1',4500),'confirm':('confirm_1',6500),'scratch':('scroll_1',5000)}
+MAP={'pop1':('pop_1',4600),'pop2':('pop_2',4600),'pop3':('pop_4',4600),'click':('click_2',6000),'tick':('type_9',6000),'thump':('hit_3',420),'slam':('hit_1',1500),'clink':('confirm_2',7000),'switch':('switch_1',4500),'confirm':('confirm_1',6500)}
 ca={};rg=random.Random(3)
 def s(n,t,g):
     F,l=MAP[n]
     if F not in ca:ca[F]=nz(lowpass(load(F),l))
     put(f,ca[F],t,g)
-MAP['brush']=('scroll_2',3000)
 s('click',.17,.55);s('switch',.21,.5)
 s('pop2',2.62,.2)
 s('switch',4.45,.9);s('thump',4.47,.5)
 s('switch',5.0,.7);s('tick',5.12,.3);s('switch',5.2,.35);s('thump',5.26,.35)
 for i in range(22):s('thump' if i%3 else 'slam',7.12+i*.062,.34 if i%3 else .12);s('pop1' if i%2 else 'pop2',7.2+i*.062,.10)
-for a in(9.72,10.32,10.92):s('switch',a,.55);s('click',a+.03,.5);s('thump',a+.32,.5);s('brush',a+.18,.12)
-for q in range(4):s('brush',12.1+q*.07,.1)
+for a in(9.72,10.32,10.92):s('switch',a,.55);s('click',a+.03,.5);s('thump',a+.32,.5)
 s('thump',12.62,.6);s('pop3',13.05,.3);s('click',14.0,.5);s('pop2',14.24,.35);s('confirm',14.45,.35)
-for q in range(7):s('brush',15.75+q*.08,.1)
 s('thump',16.35,.4)
-for q in range(5):s('scratch',16.7+q*.09,.1)
-for q in range(5):s('brush',17.75+q*.08,.1)
 s('thump',18.55,.6);s('pop1',18.6,.25);s('thump',20.1,.45)
 s('switch',22.45,.5)
 T=[('We didn\'t touch the honey.',.38,1.75),('Only what\'s around it.',2.72,1.5),('The light.',5.45,.95),('The set.',7.35,.95),('The photos.',9.95,1.05),('The page.',12.55,1.0),('Same honey.',16.1,1.15),('What do you make?',18.62,1.3),('Send us a dee em.',20.2,1.5)]

@@ -3,7 +3,7 @@ All sounds here were made by people (recorded or designed by sound designers). N
 
 | Files | Source | Licence |
 |---|---|---|
-| click_1-2, pop_1-4, confirm, notif, scroll | Kenney "Interface Sounds" (kenney.nl), via github.com/Calinou/kenney-interface-sounds | CC0 1.0 |
+| click_1-2, pop_1-4, confirm, notif | Kenney "Interface Sounds" (kenney.nl), via github.com/Calinou/kenney-interface-sounds | CC0 1.0 |
 | click_3, pop_5, switch | Kenney "UI Audio" (kenney.nl), via github.com/Calinou/kenney-ui-audio | CC0 1.0 |
 | hit | Kenney "Impact Sounds" (kenney.nl), via github.com/Boyquotes/kenney-impact-sounds-for-godot | CC0 1.0 |
 | type | Keystrokes from "Keyboard Typing 8 (HHKB, Topre)" by grcekh on Freesound, cut by Lumea (github.com/hisaowo0222-prog/lumea-typing-sounds) | CC0 1.0 |

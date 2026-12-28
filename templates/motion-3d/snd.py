@@ -27,13 +27,12 @@ for i,(n,b,c) in enumerate(B):
             if drive:put(m,tick,t+j*.5+.25,.1);(j%2) and put(m,knock,t+j*.5,.10)
 for j,k in enumerate(['G3','B3','D4','G4','B4']):put(m,gtr(k,3),20.5+j*.045,.36)
 for j,k in enumerate(['D3','G3','A3','B3','D4','G4']):put(m,gtr(k,.6),4.75+j*.11,.2+.03*j)
-MAP={'pop1':('pop_1',4600),'pop2':('pop_2',4600),'pop3':('pop_4',4600),'click':('click_2',6000),'tick':('type_9',6000),'thump':('hit_3',420),'slam':('hit_1',1500),'clink':('confirm_2',7000),'switch':('switch_1',4500),'confirm':('confirm_1',6500),'scratch':('scroll_1',5000)}
+MAP={'pop1':('pop_1',4600),'pop2':('pop_2',4600),'pop3':('pop_4',4600),'click':('click_2',6000),'tick':('type_9',6000),'thump':('hit_3',420),'slam':('hit_1',1500),'clink':('confirm_2',7000),'switch':('switch_1',4500),'confirm':('confirm_1',6500)}
 ca={};rg=random.Random(3)
 def s(n,t,g):
     F,l=MAP[n]
     if F not in ca:ca[F]=nz(lowpass(load(F),l))
     put(f,ca[F],t,g)
-MAP['brush']=('scroll_2',3000)
 s('pop1',.02,.35)
 for i in range(11):s('tick',1.74+i*.071,.16)
 s('click',2.72,.35);s('pop2',2.80,.35)
@@ -41,15 +40,11 @@ for i in range(7):s('tick',3.78+i*.09,.07)
 s('confirm',4.42,.26);s('pop3',4.5,.35);s('thump',5.0,.3)
 for a in(5.5,6.9,8.15,9.45):
     s('thump',a+.28,.75);s('slam',a+.28,.20)
-    for q in range(4):s('brush',a+q*.06,.10)
 s('pop1',9.7,.2);s('thump',10.33,.8);s('click',10.34,.3)
 for i in range(8):s('pop2' if i%2 else 'pop1',10.64+i*.10,.20);s('tick',10.62+i*.10,.2)
 s('confirm',11.5,.16)
-for q in range(4):s('brush',12.42+q*.07,.1)
 s('thump',12.68,.7);s('slam',12.68,.16)
-for q in range(4):s('brush',14.18+q*.07,.1)
 s('thump',14.62,.55);s('pop3',14.9,.4);s('click',16.02,.4);s('confirm',16.1,.2)
-for q in range(5):s('brush',16.85+q*.07,.1)
 s('thump',17.25,.6);s('slam',17.80,.24);s('thump',17.80,.6)
 for i,a in enumerate((18.66,18.78,18.92,19.04)):s('thump',a,.5);s('click',a,.18)
 for i in range(4):s('pop1',19.15+i*.09,.2)

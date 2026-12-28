@@ -54,9 +54,6 @@ for i in range(int(D/.5)):
     if t>=8.5:
         put(dr,HH,t+.25,.12);put(dr,HH,t+.125,.05);put(dr,HH,t+.375,.05)
         if i%2:put(dr,CL,t,.13)
-# riser into the opening of the phone and into the logo
-for a,b in((7.2,8.45),(18.3,19.5)):
-    n=int((b-a)*SR);x=noise(b-a,0,2500);put(m,x*(np.linspace(0,1,n)**2.5)[:,None],a,.10)
 # side-chain: the music breathes with the kick
 e=np.ones(N)
 for i in range(int(D/.5)):
