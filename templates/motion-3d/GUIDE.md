@@ -16,7 +16,7 @@ Watch the example of today's style first (`./sheet.sh <file>`). Every reel must 
 ## Sound: speaking 70%, everything else 30%, no swish (owners, 28 Dec 2026)
 This wins over every other line about sound, for every reel in both styles and both languages.
 - The voice is 70% and all other sound together (the music and the effects) is 30%. Always finish snd.py with `x=mix7030(v,music_and_effects,D)` from soundkit.py; it must print VOICE 70 / SOUNDS 30. Do not set the levels by hand and do not change the share.
-- NEVER a swish or whoosh, also not from another library. The swish files are deleted. A movement gets a pop, click, thump, typing or scroll sound, or no sound.
+- NEVER a swish or whoosh, also not from another library. The swish files are deleted. Also nothing airy that sounds like a whisper or wind: the airy page-scroll sound (scroll_1) is deleted too. A movement gets a pop, click, thump or typing sound, or no sound.
 
 ## Repeats: 1 of the 5 reels a week comes from our own best reel (owners, 25 Dec 2026)
 A plan item with `kind` "repeat" is based on our own reel that got the most views that week (weekly/videowinners says why it worked).

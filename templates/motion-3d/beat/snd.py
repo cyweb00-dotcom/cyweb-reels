@@ -11,7 +11,7 @@ def put(B,a,t,g):
     B[i:i+len(a)]+=(a*g)[:max(0,N-i)].astype(np.float32)
 # music.wav comes from: python3 music.py 893 12 23.1 (track, beat of the drop, seconds)
 m=dec(['-i','music.wav']);m=np.asarray(m,np.float32);m=np.pad(m,((0,max(0,N-len(m))),(0,0)))[:N].copy()
-MAP={'pop1':('pop_1',4600),'pop2':('pop_2',4600),'pop3':('pop_4',4600),'click':('click_2',7000),'tick':('type_9',6500),'thump':('hit_3',420),'confirm':('confirm_1',6500),'notif':('confirm_2',5600),'scr':('scroll_1',6000)};ca={}
+MAP={'pop1':('pop_1',4600),'pop2':('pop_2',4600),'pop3':('pop_4',4600),'click':('click_2',7000),'tick':('type_9',6500),'thump':('hit_3',420),'confirm':('confirm_1',6500),'notif':('confirm_2',5600)};ca={}
 def s(n,k,g,dt=0):
     F,l=MAP[n]
     if F not in ca:ca[F]=nz(lowpass(load(F),l))
@@ -25,11 +25,11 @@ for i in range(14):s('tick',12.76+i*.075,.30)
 s('click',14.1,.45)
 s('thump',14.3,.6)
 for k in(14.75,15.25,15.5,16,16.5,17):s('pop3',k+.3,.30);s('click',k+.36,.22)
-s('confirm',17.75,.34);s('scr',18.6,.35);s('scr',19.8,.35);s('pop1',19.5,.3)
+s('confirm',17.75,.34);s('pop1',19.5,.3)
 for i in range(6):s('pop2',20.6+i*.15,.32)
 
 for i in range(14):s('pop2',24.9+i*.07,.07+.05*(i%3==0))
-s('confirm',27.2,.34);s('click',30,.75);s('confirm',30.15,.3);s('pop1',30.5,.3);s('scr',31.6,.32)
+s('confirm',27.2,.34);s('click',30,.75);s('confirm',30.15,.3);s('pop1',30.5,.3);
 for i in range(3):s('pop3',31.6+i*.5,.36)
 s('pop1',35,.34);s('pop1',37.6,.34);
 for i in range(3):s('pop1',43+i*.5,.40);s('confirm',43.05+i*.5,.15)
