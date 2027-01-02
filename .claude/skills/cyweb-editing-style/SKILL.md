@@ -69,6 +69,8 @@ Ready film to copy: `starter-cartoon/` ("My nephew does it!", finished film in `
 
 **Skin folds.** `human/skin.py` paints two pictures per person (relief and colour): knuckles, palm lines, nails, wrists, elbows, neck rings, face lines, freckles, stubble. Set `old` (0 to 1), `freckles`, `stubble`, `spots` in `people.py`. Needs pillow. Keep smile lines soft: under a lamp a full smile already makes its own shadow.
 
+**Normal people, normal faces (owners' choice, wins over older lines).** Real proportions: `head` about .95, eye scale .25 to .45, natural skin, hair and eye colours, a normal moustache. Every person gets their own face: a different `race` mix (MakeHuman face shapes) plus 6 to 10 small `detail` changes. No big noses, big eyes or wild eyebrows. Faces are smaller on screen, so move the camera closer (last number in `shot`).
+
 **Files.** `lines.py` who says what and when (one source for voice, mouths and words on screen). `human.js` the people: `person(scene,{who,skin,hair,shirt,...})`, `.pose({...},t)` (L and R are hand places, Lc and Rc close the fingers) and `tourist(group,i,sit)`. `cast.js` shapes and cloth. `film.js` sets and shots. `index.html` words, screens, end card. `sound.py` voices, music, sounds.
 
 1. `cp -r starter-cartoon /tmp/film`, change lines, people, places and jokes. Never the nephew story again with other words.

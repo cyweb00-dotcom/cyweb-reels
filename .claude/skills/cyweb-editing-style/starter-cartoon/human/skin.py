@@ -62,11 +62,11 @@ def paint(out,P,Nv,Tv,U,Tu,J,E,er,ey,mc,S,LIP,old,fre=0,stub=0,spots=0,seed=1,N=
         m=np.exp(-(ss/.02)**2-(la/.022)**2)*np.clip(-si*2,0,1);tint[R]*=1-m[:,None]*np.array([.03,.13,.13])
     # ---- neck rings
     nb=J['neck01'];R=np.where((np.abs(Q[:,1]-nb[1]-.05)<.1)&(np.hypot(Q[:,0],Q[:,2]-nb[2])<.12))[0];fz=np.clip(G[R][:,2]*1.6+.45,0,1);x=Q[R][:,0]
-    for k,(o_,dp) in enumerate(((.030,1.3),(.052,1.0),(.074,.8),(.012,.7))):press(R,Q[R][:,1]-nb[1]-o_-1.6*x**2+.0016*np.sin(x*60+k*2),1.7*mm,dp*mm*(.35+.95*old),fz)
+    for k,(o_,dp) in enumerate(((.022,1.2),(.036,.9),(.008,.7))):press(R,Q[R][:,1]-nb[1]-o_-1.6*x**2+.0016*np.sin(x*60+k*2),1.7*mm,dp*mm*(.3+.8*old),fz*np.clip((mc[1]-.058*S-Q[R][:,1])/.01,0,1)*np.clip((.075-np.hypot(x,Q[R][:,2]-nb[2]))/.01,0,1),.6)
     # ---- face: lines drawn from the front and pressed onto the surface
     fr=np.where((Q[:,1]>mc[1]-.06*S)&(Q[:,1]<ey[1]+.12*S)&(Q[:,2]>ey[2]-.06*S)&(G[:,2]>-.15))[0];fq=Q[fr];sub=np.random.default_rng(0).choice(len(fr),min(90000,len(fr)),False);outer=sub[G[fr[sub]][:,2]>.05];txy=cKDTree(fq[outer][:,:2]);ex=abs(E[0][0]);s_=S
     def face(L,wd,dp,tap=.6,mirror=True,c=.6):
-        L=np.array(L,float)
+        L=np.array(L,float);wd*=S/1.4;dp*=S/1.55
         for sg in((1,-1) if mirror else (1,)):
             j=np.array([sg,1.]);tt=np.linspace(0,len(L)-1,90);l=np.stack([np.interp(tt,range(len(L)),L[:,k]) for k in(0,1)],1);l=np.stack([gaussian_filter(l[:,k],6,mode='nearest') for k in(0,1)],1)*j;l=l+rng.normal(size=2)*.0009
             d_,i_=txy.query(l,k=6);z=fq[outer][i_][...,2].max(1);z=gaussian_filter(z,4,mode='nearest');p3=np.concatenate([l,z[:,None]],1);bb=np.where((np.abs(fq[:,1]-l[:,1].mean())<np.ptp(l[:,1])/2+.012)&(np.abs(fq[:,0]-l[:,0].mean())<np.ptp(l[:,0])/2+.012))[0];d,i=cKDTree(p3).query(fq[bb]);ok=d<.012;press(fr[bb[ok]],d[ok],wd*mm,dp*mm,np.sin(np.pi*np.clip(i[ok]/89*.94+.03,0,1))**tap,c)

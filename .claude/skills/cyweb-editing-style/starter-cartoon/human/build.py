@@ -71,7 +71,7 @@ def build(name,o):
     ax=lambda v,lo,mid,hi:[(lo,max(0,1-2*v)),(mid,1-abs(2*v-1)),(hi,max(0,2*v-1))]
     for a,wa in(('young',1-age),('old',age)):
         if wa<=0:continue
-        P+=wa*target(f'macrodetails/caucasian-{sex}-{a}')
+        for rc,rw in zip(('caucasian','african','asian'),o.get('race',(.7,.12,.18))):P+=wa*rw*target(f'macrodetails/{rc}-{sex}-{a}')
         for m,wm in ax(mus,'minmuscle','averagemuscle','maxmuscle'):
             for w,ww in ax(wei,'minweight','averageweight','maxweight'):
                 k=wa*wm*ww
@@ -260,7 +260,9 @@ def build(name,o):
     hs_=crease(qs,LS);qs=qs+normals(qs,T)*hs_[:,None]
     bd_=FV['body'];bd_=bd_[(hw[bd_].max(1)<.5)]
     if sim:
-        import time;t0=time.time();si,sf=sub(sc>-.012,qs);pin=np.clip(1-sc[si]/.012,0,1)*((Q[si][:,1]>sY-.12)|(ap[si]>.05));pin=np.maximum(pin,(Q[si][:,1]>sY-.015)*(ap[si]<.0)*.6);qn=drape('shirt',qs[si]+normals(qs,T)[si]*.004,sf,pin,P,tri(bd_),.04,bend=2.2);mv=qn-qs[si];mv*=np.clip(.09/np.maximum(np.linalg.norm(mv,axis=1),1e-9),0,1)[:,None];qs=qs.copy();qs[si]+=mv;print('   shirt',round(time.time()-t0,1),'s, moved mm',np.round(np.percentile(np.linalg.norm(mv,axis=1)*1000,[50,95,100]),1))
+        import time;t0=time.time();si,sf=sub(sc>-.012,qs);pin=np.clip(1-sc[si]/.012,0,1)*((Q[si][:,1]>sY-.12)|(ap[si]>.05));pin=np.maximum(pin,(Q[si][:,1]>sY-.015)*(ap[si]<.0)*.6);qn=drape('shirt',qs[si]+normals(qs,T)[si]*.004,sf,pin,P,tri(bd_),.04,bend=2.2);mv=qn-qs[si];L_=lap(sf,len(si));
+        for _ in range(3):mv=.4*mv+.6*(L_@mv)
+        mv*=np.clip(.09/np.maximum(np.linalg.norm(mv,axis=1),1e-9),0,1)[:,None];qs=qs.copy();qs[si]+=mv;print('   shirt',round(time.time()-t0,1),'s, moved mm',np.round(np.percentile(np.linalg.norm(mv,axis=1)*1000,[50,95,100]),1))
     def keepf(q,c,lo=-.02):
         ff=f[c[f].max(1)>lo];ix2,iv2=np.unique(ff,return_inverse=True);return ix2,tri(iv2.reshape(-1,4))
     def cloth(key,q,c,uvs):
@@ -278,7 +280,9 @@ def build(name,o):
         for k_ in range(6):t_=k_*2.1+jit(.5);LP.append((ring(K0,F0,.52+.085*k_,t_-1.5,t_+1.5,.035*(1 if k_%2 else -1),r=.07),(.005+.0008*k_)*FA,.011))
     leg=leg+normals(leg,T)*crease(leg,LP)[:,None]
     if sim:
-        t0=time.time();si,sf=sub(tc>-.012,leg);pin=np.clip((leg[si][:,1]-(hipY-.11))/.03,0,1);pin=np.maximum(pin,(tc[si]<.004)*.9);qn=drape('pants',leg[si]+normals(leg,T)[si]*.003,sf,pin,P,tri(bd_),.035,bend=2.6);mv=qn-leg[si];mv*=np.clip(.09/np.maximum(np.linalg.norm(mv,axis=1),1e-9),0,1)[:,None];leg=leg.copy();leg[si]+=mv;print('   pants',round(time.time()-t0,1),'s, moved mm',np.round(np.percentile(np.linalg.norm(mv,axis=1)*1000,[50,95,100]),1))
+        t0=time.time();si,sf=sub(tc>-.012,leg);pin=np.clip((leg[si][:,1]-(hipY-.11))/.03,0,1);pin=np.maximum(pin,(tc[si]<.004)*.9);qn=drape('pants',leg[si]+normals(leg,T)[si]*.003,sf,pin,P,tri(bd_),.035,bend=2.6);mv=qn-leg[si];L_=lap(sf,len(si))
+        for _ in range(2):mv=.5*mv+.5*(L_@mv)
+        mv*=np.clip(.09/np.maximum(np.linalg.norm(mv,axis=1),1e-9),0,1)[:,None];leg=leg.copy();leg[si]+=mv;print('   pants',round(time.time()-t0,1),'s, moved mm',np.round(np.percentile(np.linalg.norm(mv,axis=1)*1000,[50,95,100]),1))
     leg=np.where((q[:,1]>.02)[:,None],leg,q)
     sh=q.copy();As=A
     for _ in range(25):sh=np.where((q[:,1]<.16)[:,None],.4*sh+.6*(As@sh),sh)
