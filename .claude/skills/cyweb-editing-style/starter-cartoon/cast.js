@@ -18,7 +18,7 @@ function hand(p,m){const g0=grp(p),g=grp(g0);g.scale.setScalar(1.06);ball(g,m,0,
 
 const nz=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const tx=(w,f)=>{const t=canvas(w,w,f);t.colorSpace=T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t};
-const pores=tx(256,(c,w)=>{c.fillStyle='#808080';c.fillRect(0,0,w,w);for(let i=0;i<5200;i++){const g=nz(i)>.5?255:0;c.fillStyle=`rgba(${g},${g},${g},.16)`;c.beginPath();c.arc(nz(i+9e3)*w,nz(i+2e4)*w,.6+nz(i+5e4)*1.3,0,7);c.fill()}});pores.repeat.set(5,4);
+export const pores=tx(256,(c,w)=>{c.fillStyle='#808080';c.fillRect(0,0,w,w);for(let i=0;i<5200;i++){const g=nz(i)>.5?255:0;c.fillStyle=`rgba(${g},${g},${g},.16)`;c.beginPath();c.arc(nz(i+9e3)*w,nz(i+2e4)*w,.6+nz(i+5e4)*1.3,0,7);c.fill()}});pores.repeat.set(5,4);
 const knit=tx(128,(c,w)=>{c.fillStyle='#777';c.fillRect(0,0,w,w);for(let y=0;y<16;y++)for(let x=0;x<16;x++){c.fillStyle=(x+y)%2?'#b5b5b5':'#4c4c4c';c.beginPath();c.ellipse(x*8+4,y*8+4,3.6,2.4,.7,0,7);c.fill()}});knit.repeat.set(7,5);
 export const skinM=c=>cache['skin'+c]??=new T.MeshPhysicalMaterial({color:c,roughness:.5,bumpMap:pores,bumpScale:.4,sheen:.5,sheenColor:new T.Color('#ff7a5c'),sheenRoughness:.45,clearcoat:.1,clearcoatRoughness:.5});
 export const cloth=(c,o={})=>cache['cl'+c+(o.k||'')]??=new T.MeshPhysicalMaterial({color:c,roughness:.95,bumpMap:knit,bumpScale:.4,sheen:.35,sheenColor:new T.Color(c).lerp(new T.Color('#fff'),.5),sheenRoughness:.6,...o.m});
