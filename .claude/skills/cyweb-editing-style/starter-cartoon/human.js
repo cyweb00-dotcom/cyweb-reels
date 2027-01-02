@@ -2,7 +2,7 @@
 import * as T from './assets/three.module.js';
 import {M,V,ball,mini,cyl,box,grp,add,canvas,skinM,cloth,pores} from './cast.js';
 const UP=V(0,1,0),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-const load=async n=>{const[m,b]=await Promise.all([fetch(`${window.PB||""}assets/people/${n}.json`).then(r=>r.json()),fetch(`${window.PB||""}assets/people/${n}.bin`).then(r=>r.arrayBuffer())]);return{m,b}};
+const load=async n=>{const[m,b]=await Promise.all([fetch(`${window.PB||""}assets/people/${n}.json`).then(r=>r.json()),fetch(`${window.PB||""}assets/people/${n}.bin`).then(r=>r.arrayBuffer())]);if(/^(owner|neph|yia|cy)$/.test(n)){const L=new T.TextureLoader(),[c,r]=await Promise.all(['c','n'].map(k=>L.loadAsync(`${window.PB||''}assets/people/${n}-${k}.jpg`)));c.colorSpace=T.SRGBColorSpace;c.anisotropy=r.anisotropy=8;return{m,b,c,r}}return{m,b}};
 const DATA={};export const ready=async names=>{for(const[i,d]of(await Promise.all(names.map(load))).entries())DATA[names[i]]=d};
 const AT={f:Float32Array,u:Uint32Array,s:Int16Array,b:Uint8Array};
 // Mouth shapes from the real words (assets/words.js): each sound has its own mix of face shapes
@@ -25,7 +25,7 @@ export function person(scene,o){
     if(d.m){const f=(s,a)=>{const q=ar(a),r=new Float32Array(q.length);for(let i=0;i<q.length;i++)r[i]=q[i]*s;return B3(r)};G.morphAttributes.position=d.m.map(x=>f(x[0],x[1]));G.morphAttributes.normal=d.m.map(x=>f(x[2],x[3]));G.morphTargetsRelative=true}return G};
   const part=(n,mat)=>{const d=m.parts[n];if(!d)return;const q=new T.SkinnedMesh(geo(d),mat);q.userData.part=n;q.castShadow=q.receiveShadow=true;q.frustumCulled=false;g.add(q);q.bind(sk,new T.Matrix4());if(d.m)faces.push(q);return q};
   const po=pores.clone();po.repeat.set(26,26);po.needsUpdate=true;const sm=new T.MeshPhysicalMaterial({color:o.skin,vertexColors:true,roughness:.52,bumpMap:po,bumpScale:.35,sheen:.45,sheenColor:new T.Color('#ff8a66'),sheenRoughness:.5,clearcoat:.06,clearcoatRoughness:.45});
-  part('skin',sm);part('teeth',M('#fbf6ea',.25));part('tongue',M('#c9555a',.45));{const q=part('bag',new T.MeshStandardMaterial({color:'#3a0d0d',roughness:.7,side:T.DoubleSide,envMapIntensity:.3}));q.castShadow=false}part('shirt',cut(cloth(o.shirt)));part('pants',cut(cloth(o.pants)));part('shoe',cut(M(o.shoe||'#2b2522',.45)));
+  if(DATA[o.who].c){sm.map=DATA[o.who].c;sm.normalMap=DATA[o.who].r;sm.normalScale.set(1.25,1.25);sm.bumpMap=null;sm.color.multiplyScalar(1.12);sm.emissive.set('#c4734f');sm.emissiveIntensity=.12}part('skin',sm);part('teeth',M('#fbf6ea',.25));part('tongue',M('#c9555a',.45));{const q=part('bag',new T.MeshStandardMaterial({color:'#3a0d0d',roughness:.7,side:T.DoubleSide,envMapIntensity:.3}));q.castShadow=false}part('shirt',cut(cloth(o.shirt)));part('pants',cut(cloth(o.pants)));part('shoe',cut(M(o.shoe||'#2b2522',.45)));
   if(o.apron){const a=part('apron',cut(o.apron)),c=part('strap',M(o.strap||'#efe7d6',.9,{side:T.DoubleSide}));}if(o.scarf)part('scarf',cut(o.scarf));
   if(o.logo){const l=part('logo',new T.MeshStandardMaterial({map:o.logo,transparent:true,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2}));l.castShadow=false}
   // head space: children keep the coordinates of the built body

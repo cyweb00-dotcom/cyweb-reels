@@ -161,6 +161,8 @@ def build(name,o):
     mn=[]
     for k in MN:mn.append((MD[k],normals(P+MD[k],TB)-Nb))
     part('skin',P[vi],Nb[vi],tri(Fi),W[vi],{'c':col[vi]},VT[uq[:,1]],[(a[vi],b[vi]) for a,b in mn])
+    if not o.get('crowd'):
+        from skin import paint;import time;t0=time.time();old=o.get('old',.3);paint(f'{OUT}/{name}',P[vi],Nb[vi],tri(Fi),VT[uq[:,1]],tri(Fi),joint,E,er,ey,mc,S,LIP[vi],old,o.get('freckles',0),o.get('stubble',0),o.get('spots',0),sum(map(ord,name)));print('   skin',round(time.time()-t0,1),'s')
     # ---- teeth and tongue
     lo=body[(np.abs(P[body][:,0])<.008*S)&(P[body][:,2]>mc[2]-.02*S)&(P[body][:,1]<mc[1]-.012*S)&(P[body][:,1]>mc[1]-.03*S)];jaw={m:MD[m][lo].mean(0)*(1 if m in('open',) else 0) for m in MN};hw1=np.zeros(len(KEEP));hw1[KI['head']]=1
     fz=P[lipv][:,2].max()-.0125*S;rx,rz=.0215*S,.030*S

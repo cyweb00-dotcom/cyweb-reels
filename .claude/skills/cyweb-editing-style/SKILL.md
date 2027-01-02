@@ -67,6 +67,8 @@ Ready film to copy: `starter-cartoon/` ("My nephew does it!", finished film in `
 
 **Clothes, legs, village.** Shirts, trousers and aprons are dropped on the body by Blender's cloth (`human/drape.py`; `uv venv -p 3.13 /tmp/bpyenv`, then `uv pip install -p /tmp/bpyenv/bin/python bpy numpy`; about 45 seconds a person, kept for next time). Legs have bones and feet stay on the floor; `.pose` takes `cr` (bend the knees), `sway`, `step`. `village.js` builds different houses from a few rules: `village(group,[[x,z,turn,width,depth],...])`.
 
+**Skin folds.** `human/skin.py` paints two pictures per person (relief and colour): knuckles, palm lines, nails, wrists, elbows, neck rings, face lines, freckles, stubble. Set `old` (0 to 1), `freckles`, `stubble`, `spots` in `people.py`. Needs pillow. Keep smile lines soft: under a lamp a full smile already makes its own shadow.
+
 **Files.** `lines.py` who says what and when (one source for voice, mouths and words on screen). `human.js` the people: `person(scene,{who,skin,hair,shirt,...})`, `.pose({...},t)` (L and R are hand places, Lc and Rc close the fingers) and `tourist(group,i,sit)`. `cast.js` shapes and cloth. `film.js` sets and shots. `index.html` words, screens, end card. `sound.py` voices, music, sounds.
 
 1. `cp -r starter-cartoon /tmp/film`, change lines, people, places and jokes. Never the nephew story again with other words.
