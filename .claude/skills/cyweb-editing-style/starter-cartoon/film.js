@@ -3,6 +3,7 @@ import * as T from './assets/three.module.js';
 import {RoomEnvironment} from './assets/jsm/RoomEnvironment.js';
 import {V,M,add,ball,mini,cyl,box,grp,canvas,cloth} from './cast.js';
 import {person,tourist,ready} from './human.js';
+import {village} from './village.js';
 await ready(['owner','neph','yia','cy','m1','f1','m2']);
 const W=+(window.RW||720),HH=W*16/9,cv=document.getElementById('gl');
 const r=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setSize(W,HH,false);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;
@@ -73,7 +74,7 @@ const C=grp(S),line=[];{
   box(C,M('#1f6fd0',.55),.75,1.4,-.47,.8,.9,.05);box(C,M('#24344f',.2),.75,1.4,-.45,.62,.74,.05);for(const s of[-1,1])box(C,M('#1f6fd0',.55),.75+s*.56,1.4,-.45,.3,.9,.05);
   for(let i=0;i<60;i++)ball(C,M(['#e0218a','#f04fa8','#c2136f','#3e8e41'][i%4],.8),-1.95+rnd(i)*.75+(i>34?rnd(i+7)*2.6:0),i>34?2.45+rnd(i+3)*.3:.3+rnd(i+3)*2.2,-.42+rnd(i+9)*.18,.1+.06*rnd(i));
   for(const x of[.15,1.45]){add(C,new T.CylinderGeometry(.17,.12,.28,20),M('#c8613a',.9),x,.14,-.1);for(let i=0;i<7;i++)ball(C,M(i%2?'#e8402f':'#3e8e41',.8),x+Math.sin(i)*.12,.36+.05*(i%3),-.1+Math.cos(i)*.1,.08)}
-  for(let i=0;i<14;i++){const x=(i%2?1:-1)*(5+rnd(i)*9),z=-6-rnd(i+5)*18;cyl(C,M('#7a5a3a'),x,.6,z,.12,1.2);for(let k=0;k<9;k++)ball(C,M(['#7f9660','#647f48','#92a670'][k%3],.95),x+Math.sin(k*2.4)*.6,1.6+.5*rnd(i*9+k),z+Math.cos(k*2.4)*.6,.42+.16*rnd(k+i))}
+  for(let i=0;i<14;i++){const x=(i%2?1:-1)*(8.8+rnd(i)*8),z=-6-rnd(i+5)*18;cyl(C,M('#7a5a3a'),x,.6,z,.12,1.2);for(let k=0;k<9;k++)ball(C,M(['#7f9660','#647f48','#92a670'][k%3],.95),x+Math.sin(k*2.4)*.6,1.6+.5*rnd(i*9+k),z+Math.cos(k*2.4)*.6,.42+.16*rnd(k+i))}
   for(let i=0;i<6;i++)ball(C,M(['#a9b86a','#93a95c','#bcae6b'][i%3],1),-26+i*11,-2,-34,11,7+3*rnd(i),8);
   for(let i=0;i<4;i++){const c=grp(C,-14+i*9,9+rnd(i)*3,-30);for(let k=0;k<4;k++){const q=ball(c,new T.MeshBasicMaterial({color:'#fff'}),k*1.3,Math.sin(k*1.8)*.4,0,1.3-.2*Math.abs(k-1.5));q.castShadow=false}}
   for(let i=0;i<44;i++){const z=1.4+i*.62,p=tourist(C,i);p.position.set(road(z)+((i%3)-1)*.34,0,-z);p.userData.z=z;line.push(p)}
@@ -81,6 +82,7 @@ const C=grp(S),line=[];{
 function road(z){return 1.5+Math.sin(z*.17)*2.2+z*.05}
 // the line of tourists goes BEHIND the house corner and up the hill, so move it to the right side of the house
 line.forEach((p,i)=>{const z=i*.55;p.position.set(1.55+Math.sin(z*.16)*1.5+z*.06+((i%2)?.36:0),0,.9-z);p.rotation.y=-.9+rnd(i)*.5});
+village(C,[[-4.6,-5,.35,2.8,2.1],[-7.2,-10,.5,3.2,2.3],[-3.2,-11.5,.15,2.6,2.2],[-.8,-16,.1,3.3,2.3],[-5.2,-19,.3,3,2.2],[6.6,-5.5,-.5,2.9,2.2],[7.4,-11,-.55,3.3,2.3],[6.2,-17,-.35,2.7,2.1],[10.8,-15.5,-.5,3.2,2.3],[1.6,-26,0,3.4,2.4],[6.4,-26,-.2,3,2.2],[-3.6,-27,.2,3.2,2.2],[11,-24,-.4,3.2,2.2]]);
 const goat=grp(C,2.0,0,1.25);{const w=M('#f3e9da',.95),d=M('#6b4a33',.8);ball(goat,w,0,.5,0,.2,.22,.36);for(const s of[-1,1])for(const q of[-1,1])cyl(goat,w,s*.11,.18,q*.22,.04,.38);const h=grp(goat,0,.86,.36);h.name='h';ball(h,w,0,0,0,.13,.16,.15);ball(h,w,0,-.06,.14,.08,.075,.12);ball(h,M('#d98a86'),0,-.03,.25,.035);for(const s of[-1,1]){const e=ball(h,w,s*.19,.03,-.02,.11,.035,.06);e.rotation.z=-s*.3;const k=add(h,new T.TorusGeometry(.12,.026,8,16,1.8),d,s*.07,.13,-.1);k.rotation.y=1.57;ball(h,M('#fff'),s*.07,.05,.12,.04);ball(h,M('#111'),s*.07,.05,.155,.02)}ball(h,w,0,-.17,.14,.04,.09,.04);cyl(goat,w,0,.7,.28,.08,.32)}
 // ---------- cast
 const stripe=canvas(128,128,(c,w)=>{c.fillStyle='#fff';c.fillRect(0,0,w,w);c.fillStyle='#2b57a5';for(let i=0;i<4;i++)c.fillRect(i*32,0,15,w)});stripe.wrapS=T.RepeatWrapping;stripe.repeat.set(2,1);
