@@ -326,7 +326,7 @@ def build(name,o):
         part('apron',pa,Na,Ta,Wa,{'k':ka,'fo':fo_},uva)
         # no trousers or shirt right behind the apron, so nothing can poke through when they move
         for kk in(0,1):
-            g_=(leg,qs)[kk];ng=normals(g_,T);d_,j_=cKDTree(pa[m_][:,:2] if sim else pa[:,:2]).query(g_[:,:2]);hid=np.minimum(np.minimum(half-.022-np.abs(g_[:,0]),g_[:,1]-y0-.05),y1-.06-g_[:,1]);hid=np.minimum(hid,(ng[:,2]-.30)*.08);hid=np.minimum(hid,np.interp(g_[:,1],[mid-.01,mid+.05],[9,-9]) if True else hid)
+            g_=(leg,qs)[kk];ng=normals(g_,T);d_,j_=cKDTree(pa[m_][:,:2] if sim else pa[:,:2]).query(g_[:,:2]);hid=np.minimum(np.minimum(half-(.06 if kk else .03)-np.abs(g_[:,0]),g_[:,1]-y0-.05),y1-.06-g_[:,1]);hid=np.minimum(hid,(ng[:,2]-.30)*.08);hid=np.minimum(hid,np.interp(g_[:,1],[mid-.01,mid+.05],[9,-9]) if True else hid)
             if kk:sc2=np.where(hid>0,np.minimum(sc,-hid-.0005),np.minimum(sc,9))
             else:tc=np.where(hid>0,np.minimum(tc,-hid-.0005),tc)
         cloth('shirt',qs,sc2,1.0)

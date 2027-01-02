@@ -159,4 +159,4 @@ function final(t){look('A');guests.visible=true;food.forEach(f=>f.visible=true);
   else{const k=at(t,26.98,.1),c=at(t,27.75,.35);owner.pose({x:-.38,z:.3,ry:.12,lean:.12*k*(1-c),open:mix(eo*1.3,0,c),brow:-.4,raise:1.2-.8*c,lid:mix(-.02,.25,c),smile:mix(-.4,-.6,c),L:[-.4,.75,.34],R:[.34,.72,.4],Lt:1.2,Rt:-1.2,hy:.05,lx:mix(0,.6,c)},t);cy.pose({x:.4,z:.1,ry:-.12,lean:.1*k*(1-c),open:mix(ec*1.3,0,c),brow:-.3,raise:1.1-.7*c,lid:mix(-.02,.2,c),smile:mix(-.3,1,c),L:[-.3,.78,.36],R:[.36,.78,.34],Lt:1.2,Rt:-1.2,hy:-.05,lx:mix(0,0,c)},t);
     shot(t,0,1.5,mix(3.3,3.05,k)+.2*c,0,1.34+.0*c,0,31,.012*k*(1-at(t,27.3,.3)),1.55)}}
 export function draw(t){for(const o of all)o.visible=false;weed.visible=false;goat.visible=false;let s=SHOTS[0];for(const q of SHOTS)if(t>=q[0]-1e-4)s=q;pu.st.value=1;s[1](t);r.setRenderTarget(RT);r.render(S,cam);r.setRenderTarget(null);r.render(qs,qc)}
-window.draw=draw;window.dispatchEvent(new Event('film-ready'));
+window.FILM={S,cam,T,key,rim,hemi,pt,pu};window.draw=draw;window.dispatchEvent(new Event('film-ready'));
