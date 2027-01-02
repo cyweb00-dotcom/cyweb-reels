@@ -58,7 +58,9 @@ def subdiv(F,arrs):
 U='expression/units/caucasian/'
 both=lambda s:target(U+s.replace('*','left'))+target(U+s.replace('*','right'))
 MORPH={'open':target(U+'mouth-open')+.25*target(U+'mouth-part-later'),'smile':target(U+'mouth-corner-puller')+.25*both('eye-*-slit'),'frown':.9*target(U+'mouth-depression')+.3*target(U+'mouth-depression-retraction'),
- 'blink':both('eye-*-closure'),'wide':both('eye-*-opened-up'),'up':both('eyebrows-*-up'),'down':both('eyebrows-*-down')+.3*target(U+'nose-compression'),'oo':target(U+'mouth-pursing'),'inner':both('eyebrows-*-inner-up')}
+ 'blink':both('eye-*-closure'),'wide':both('eye-*-opened-up'),'up':both('eyebrows-*-up'),'down':both('eyebrows-*-down')+.3*target(U+'nose-compression'),'oo':target(U+'mouth-pursing'),'inner':both('eyebrows-*-inner-up'),
+ 'ee':target(U+'mouth-retraction')+.5*target(U+'mouth-part-later'),'ow':target(U+'mouth-protusion')+.5*target(U+'mouth-eversion'),'mbp':target(U+'mouth-compression'),'fv':target(U+'mouth-elevation'),
+ 'squint':both('eye-*-slit'),'nose':target(U+'nose-compression')+.5*both('nose-*-elevation'),'browL':target(U+'eyebrows-left-up')+.5*target(U+'eyebrows-left-extern-up'),'smirk':target(U+'mouth-corner-puller')*np.clip(.5+V0[:,0:1]/.5,0,1)}
 MN=list(MORPH)
 mask=lambda *p:np.clip(sum(np.linalg.norm(target(x),axis=1) for x in p)/.08,0,1)
 LIP=mask('mouth/mouth-upperlip-volume-incr','mouth/mouth-lowerlip-volume-incr');EAR=(mask('ears/l-ear-scale-incr','ears/r-ear-scale-incr')>.3)
@@ -151,7 +153,7 @@ def build(name,o):
         if len(zz) and (zz.max()>z_+.006*S or (Nb[v_,2]<.2 and zz.max()>z_+.0015*S)):ins[v_]=1
     col=col*(1-ins[:,None])+ins[:,None]*np.array([.16,.035,.035])
     im=(ins>0)&(P[:,1]-mc[1]<.013*S)&(P[:,1]-mc[1]>-.036*S);dz=np.clip(P[:,2]-(mc[2]-.040*S),0,1)*im;P[:,2]-=dz;P[:,0]*=1-.18*im;Nb=normals(P,TB)
-    for k in('blink','smile','wide'):            # eyelids always stay outside the eyeball
+    for k in('blink','smile','wide','squint'):            # eyelids always stay outside the eyeball
         k_=1.25 if k=='blink' else 1;MD[k]=MD[k]*k_;Q_=P+MD[k];mv=np.linalg.norm(MD[k],axis=1)>1e-5
         for e in E:
             d_=Q_-e;r_=np.linalg.norm(d_,axis=1);m=mv&(r_<er*1.055)&(P[:,2]>e[2]+.2*er)&(np.abs(d_[:,0])<er*1.3);Q_[m]=e+d_[m]/r_[m][:,None]*er*1.055

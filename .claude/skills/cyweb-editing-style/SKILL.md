@@ -63,6 +63,8 @@ Ready film to copy: `starter-cartoon/` ("My nephew does it!", finished film in `
 
 **The people.** Unpack first: `tar xJf assets/people.tar.xz -C assets`. That gives owner, neph, yia, cy (main people) and m1, f1, m2 (light people for crowds and tables). To change one or add a new one: edit `human/people.py` (age, weight, height, nose, hair, apron, scarf...), then `bash human/all.sh NAME` (about 20 seconds; needs numpy, scipy and fast-simplification in `/tmp/cyweb-venv`). It needs the free body data: `git clone --depth 1 https://github.com/makehumancommunity/makehuman` outside this repository and `MH=.../makehuman/makehuman/data` (the data is CC0, free for ads; do not copy its program code). Look at people alone with `node human/look.js out.jpg 'cy|face|{open:.8}' 'cy|body|{ry:1}'`.
 
+**Faces and joints.** 17 blend shapes move the face; mouths follow the real words: after new voices run `human/words.py` (writes `assets/words.js`). Extra looks in `.pose`: `smirk`, `browL` (one eyebrow up). Joints have human limits; `python3 human/stat.py && node human/joints.js` measures every frame: no elbow, twist, yaw, nod or roll lines means all good (jumps exactly at a cut are normal).
+
 **Files.** `lines.py` who says what and when (one source for voice, mouths and words on screen). `human.js` the people: `person(scene,{who,skin,hair,shirt,...})`, `.pose({...},t)` (L and R are hand places, Lc and Rc close the fingers) and `tourist(group,i,sit)`. `cast.js` shapes and cloth. `film.js` sets and shots. `index.html` words, screens, end card. `sound.py` voices, music, sounds.
 
 1. `cp -r starter-cartoon /tmp/film`, change lines, people, places and jokes. Never the nephew story again with other words.
