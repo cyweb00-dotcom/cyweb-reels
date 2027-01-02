@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/env.js"></script>
+<style>
+/* CYWEB cartoon: "My nephew does it". 3D picture = film.js + cast.js, words and screens = here. */
+@font-face{font-family:GSF;src:url(assets/gsf.woff2);font-weight:100 1000}
+@font-face{font-family:Rob;src:url(assets/roboto-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rob;src:url(assets/roboto-latin-500-normal.woff2);font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#ffe9c6}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:GSF}
+#root>div,#root>canvas,.abs{position:absolute}
+#gl{left:0;top:0;width:1080px;height:1920px}
+#hook{left:70px;top:236px;width:940px;text-align:center;white-space:nowrap;font:840 96px/1 GSF;letter-spacing:-4px;color:#fff}
+#hook span{display:inline-block;background:#0a62c9;padding:20px 34px 26px;border-radius:34px;box-shadow:0 14px 34px #0b1d3a40}
+.cap{left:60px;top:1352px;width:960px;text-align:center;font:780 72px/1.08 GSF;letter-spacing:-2px;color:#fff;-webkit-text-stroke:14px #14161f;paint-order:stroke fill}
+#years{left:90px;top:300px;width:900px;text-align:center;font:860 148px/.94 GSF;letter-spacing:-6px;color:#ffd23f;-webkit-text-stroke:20px #1b1440;paint-order:stroke fill}
+/* the nephew's website */
+#bad{inset:0;background:#00e5ff;overflow:hidden;font-family:Rob;text-align:center}
+#bad .r{inset:0;background:repeating-conic-gradient(from 0deg at 50% 46%,#ff3df2 0 12deg,#f6ff00 12deg 24deg)}
+#bad p{position:absolute;font-weight:500;color:#111}
+/* the real website */
+#ph{left:200px;top:250px;width:680px;height:1060px;border-radius:84px;background:#101218;padding:20px;box-shadow:0 50px 110px #2a160060}
+#sc{position:relative;width:640px;height:1020px;border-radius:66px;overflow:hidden;background:#fffaf0;color:#1b2740}
+#hero{left:0;top:0;width:640px;height:400px;background:linear-gradient(#1470b8,#7cc4ee 62%,#1c86c8 62.5%,#4cc0dc)}
+#hero b{position:absolute;left:0;width:640px;top:110px;text-align:center;font:860 82px/1 GSF;letter-spacing:-3px;color:#fff;text-shadow:0 4px 18px #0b3c6a88}
+#hero i{position:absolute;left:0;width:640px;top:206px;text-align:center;font:600 36px GSF;color:#0b3c6a}
+.d{left:36px;width:568px;height:100px;border-radius:26px;background:#fff;box-shadow:0 6px 20px #1b274018;font:680 42px/100px GSF;letter-spacing:-1px;padding-left:112px}
+.d:before{content:"";position:absolute;left:20px;top:16px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--c) 0 42%,#fff 44% 60%,#dfe5ee 62%)}
+#call{left:36px;top:778px;width:568px;height:96px;border-radius:48px;border:5px solid #0a62c9;color:#0a62c9;text-align:center;font:720 42px/84px GSF}
+#book{left:36px;top:890px;width:568px;height:104px;border-radius:52px;background:#0a62c9;color:#fff;text-align:center;font:760 48px/104px GSF}
+#ok{left:50px;top:300px;width:540px;height:400px;border-radius:48px;background:#fff;box-shadow:0 30px 80px #1b274055;text-align:center;font:820 60px/1.1 GSF;letter-spacing:-2px;padding-top:214px}
+#ok small{display:block;font:600 40px GSF;letter-spacing:-.5px;color:#4a5a76;margin-top:10px}
+#ok svg{position:absolute;left:205px;top:54px}
+#fin{left:640px;top:1190px;width:180px;height:180px;border-radius:50%;background:#ffffff66;border:8px solid #fff;box-shadow:0 8px 26px #0005}
+/* end */
+#end{left:110px;top:1210px;width:860px;height:262px;border-radius:60px;background:#fff;box-shadow:0 24px 60px #0b1d3a45}
+#end img{position:absolute;left:40px;top:41px;width:180px;height:180px;object-fit:contain}
+#end b{position:absolute;left:250px;top:50px;font:820 58px/1 GSF;letter-spacing:-2px;color:#0b1d3a;white-space:nowrap}
+#end i{position:absolute;left:250px;top:132px;height:86px;width:560px;border-radius:43px;background:#0a62c9;color:#fff;text-align:center;font:740 44px/84px GSF}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
+  <canvas id="gl"></canvas>
+  <div id="hook"><span>My nephew does it!</span></div>
+  <div id="years">2 years<br>later</div>
+  <div id="bad"><div class="abs r"></div>
+    <p style="left:60px;top:300px;width:960px;font-size:150px;transform:rotate(-5deg);color:#fff;background:#e60023;padding:16px 0">WELLCOME!!</p>
+    <p style="left:110px;top:560px;width:860px;font-size:84px;background:#fff;padding:14px;transform:rotate(3deg)">Best taverna in town</p>
+    <svg style="position:absolute;left:290px;top:735px" width="500" height="440" viewBox="0 0 250 220"><path fill="#f58a1f" d="M40 20L80 62Q125 44 170 62L210 20L214 120Q206 206 125 210Q44 206 36 120Z"/><path fill="#fff" d="M125 140Q82 140 80 176Q100 206 125 206Q150 206 170 176Q168 140 125 140Z"/><ellipse cx="88" cy="112" rx="19" ry="23" fill="#fff"/><ellipse cx="162" cy="112" rx="19" ry="23" fill="#fff"/><circle cx="94" cy="116" r="10"/><circle cx="156" cy="116" r="10"/><path d="M115 142H135L125 154Z" fill="#e0435c"/><path d="M125 154Q112 172 100 162M125 154Q138 172 150 162M70 150L24 142M70 160L26 168M180 150L226 142M180 160L224 168" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <p style="left:130px;top:1200px;width:820px;font-size:92px;background:#111;color:#39ff14;padding:12px;transform:rotate(-2deg)">Call: 99 GRANDMA</p>
+  </div>
+  <div id="ph"><div id="sc">
+    <div id="hero" class="abs"><b>Taverna</b><i>Fresh fish by the sea</i></div>
+    <div class="abs d" style="top:424px;--c:#e0703a">Grilled octopus</div><div class="abs d" style="top:540px;--c:#6ba539">Village salad</div><div class="abs d" style="top:656px;--c:#e7b53a">Halloumi</div>
+    <div id="call" class="abs">Call the taverna</div><div id="book" class="abs">Book a table</div>
+    <div id="ok" class="abs"><svg width="130" height="130" viewBox="0 0 130 130"><circle cx="65" cy="65" r="62" fill="#1fa35c"/><path id="tick" d="M36 67L57 88L96 46" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>Table booked<small>Tonight, 20:00</small></div>
+  </div></div>
+  <div id="fin"></div>
+  <div id="caps" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div id="end"><img src="assets/logo.png" alt=""><b>Ask us instead.</b><i>Send us a message</i></div>
+  <audio id="snd" src="assets/mix.wav" data-start="0" data-duration="29" data-track-index="9" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const show=(id,a,b)=>{tl.set(id,{autoAlpha:0},0);tl.set(id,{autoAlpha:1},a);if(b<29)tl.set(id,{autoAlpha:0},b)};
+const pop=(id,t,o)=>tl.fromTo(id,{scale:.55},{scale:1,duration:.3,ease:"back.out(2)",transformOrigin:o||"50% 50%"},t);
+tl.fromTo("#hook",{rotation:-3,scale:1.05},{rotation:-1.5,scale:1,duration:.4,ease:"back.out(2)"},0);tl.set("#hook",{autoAlpha:0},2.93);
+/* captions: the words of the voice, cut in short pieces */
+const box=document.getElementById("caps"),CUT={0:["Website?",.62,"My nephew does it!"],11:["We put the right",.9,"number on it."],12:["Real menu.",.82,"One tap to book."]};
+LINES.forEach(([w,x,a,b],i)=>{const c=CUT[i]?[[CUT[i][0],a,a+CUT[i][1]],[CUT[i][2],a+CUT[i][1],b]]:[[x,a,b]];
+  c.forEach(([x,a,b],j)=>{const d=document.createElement("div");d.className="cap abs";d.id="c"+i+"_"+j;d.textContent=x;box.appendChild(d);const n=j<c.length-1?b:Math.min(b+.18,(LINES[i+1]||[0,0,99])[2]-.01);show("#"+d.id,a,n);pop("#"+d.id,a)})});
+show("#years",4.3,5.3);pop("#years",4.3);
+show("#bad",8.42,9.3);tl.fromTo("#bad .r",{rotation:0,scale:1.9},{rotation:40,duration:.9,ease:"none"},8.42);tl.fromTo("#bad svg",{y:-20},{y:20,duration:.14,repeat:5,yoyo:true},8.42);
+show("#ph",19.65,22.1);tl.fromTo("#ph",{y:900,rotation:7},{y:0,rotation:0,duration:.42,ease:"back.out(1.3)"},19.65);
+gsap.utils.toArray(".d").forEach((e,i)=>tl.fromTo(e,{scale:.7,autoAlpha:0},{scale:1,autoAlpha:1,duration:.24,ease:"back.out(2)"},19.95+i*.14));
+show("#fin",20.6,21.35);tl.fromTo("#fin",{x:200,y:260},{x:-130,y:30,duration:.38,ease:"power2.out"},20.6);tl.to("#fin",{scale:.78,duration:.09,yoyo:true,repeat:1},21.0);tl.to("#book",{scale:.94,backgroundColor:"#084c9e",duration:.09,yoyo:true,repeat:1},21.02);
+show("#ok",21.22,22.1);pop("#ok",21.22);tl.fromTo("#tick",{strokeDasharray:100,strokeDashoffset:100},{strokeDashoffset:0,duration:.22},21.32);
+show("#end",27.72,29);tl.fromTo("#end",{y:420},{y:0,duration:.4,ease:"back.out(1.4)"},27.72);tl.to("#end i",{scale:.94,duration:.11,yoyo:true,repeat:1},28.5);
+window.__timelines["main"]=tl;
+/* the 3D picture follows the film time */
+let last=0;const paint=t=>{last=t;if(window.draw)window.draw(Math.max(0,Math.min(28.99,t)))};
+window.addEventListener("hf-seek",e=>paint(e.detail.time));
+window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
+window.__hf.buildReady.film=new Promise(ok=>window.addEventListener("film-ready",()=>{paint(last);ok()},{once:true}));
+tl.seek(0);
+</script>
+<script type="module" src="film.js"></script>
+</body>
+</html>

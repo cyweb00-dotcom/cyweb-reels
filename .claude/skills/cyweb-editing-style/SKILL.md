@@ -53,6 +53,20 @@ Hands reel: busy, she wants to book, nobody answers, she gives up | same message
 
 Russian reels: fonts and voice as in `templates/motion-3d/GUIDE.md`, part Languages.
 
+## Funny 3D cartoon (20 to 30 seconds)
+
+Ready film to copy: `starter-cartoon/` ("My nephew does it!", finished film in `reels/my-nephew-does-it.mp4`). Same free tools, the people are built and moved in code.
+
+**Story recipe** (timing learned from two agency cartoons and viral 3D comedy, 2 Jan 2027): the owner says the excuse we always hear > does it the wrong way > it gets absurd (2 years, a beard, 40 tourists at Grandma's house) > our short fix on a real screen > the last line repeats the excuse. One annoyance every owner knows, pushed much too far. The title is a sentence people say to each other, so they know whom to send it to. About 2 words per second, a new shot every 1.2 to 2.5 seconds, silence right at the joke.
+
+**Human look.** Head a little big, eyes small and set deep, soft nose, real lips, chest and shoulders, tapered arms, fingers, thousands of hair strands, skin with red cheeks, knitted clothes, warm evening light, blurred background. Not: ball eyes, tube arms, flat light.
+
+**Files.** `lines.py` who says what and when (one source for voice, mouths and words on screen). `cast.js` the people: `person(scene,{skin,hair,w,belly,style,...})` and `.pose({...},t)`. `film.js` sets and shots. `index.html` words, screens, end card. `sound.py` voices, music, sounds.
+
+1. `cp -r starter-cartoon /tmp/film`, change lines, people, places and jokes. Never the nephew story again with other words.
+2. `node peek.js out.jpg 0 1.2 2.4 ...` gives pictures in seconds: look often, also at frame 0.
+3. `make.sh` and `study.py` as above. The render takes some minutes, run it in the background.
+
 ## Learn from new reels
 
 `/tmp/cyweb-venv/bin/python scripts/study.py OUTDIR a.mp4 b.mp4` gives words with times, speed, cuts and picture sheets. Read hook, pacing, transitions and look, then change the style above. From other people's reels take only structure and timing. From our own reels compare with the Metricool numbers (brand 7496937: views, skip rate, watch time, shares) and keep what the best ones share.
