@@ -11,8 +11,8 @@ const RT=new T.WebGLRenderTarget(W,HH,{type:T.HalfFloatType,samples:4,depthTextu
 qs.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:pu,depthTest:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 v;uniform sampler2D c,d;uniform float n,f,fo,st,k,pr;uniform vec2 px;
 float Z(vec2 u){float z=texture2D(d,u).x;return n*f/(f-z*(f-n));}float B(float z){return clamp((abs(1./z-1./fo)*fo-.1)*12.*st,0.,11.)*k;}
 void main(){float z=Z(v),b=B(z);float h=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2831;
-vec3 s=texture2D(c,v).rgb;s=min(s,vec3(6.));float w=1.;for(int i=1;i<30;i++){float r=sqrt(float(i)/30.)*11.*k,a=float(i)*2.39996;vec2 u=v+vec2(cos(a),sin(a))*r*px;float q=Z(u),bb=B(q);if(q>z)bb=min(bb,b*1.0);float m=smoothstep(r-1.2,r+1.2,bb);vec3 t=min(texture2D(c,u).rgb,vec3(6.));m*=1.+2.*smoothstep(.9,2.2,dot(t,vec3(.33)));s+=t*m;w+=m;}s/=w;
-float ao=0.;for(int i=0;i<12;i++){float a=float(i)*2.39996+h,r=(float(i)+.6)/12.;vec2 u=v+vec2(cos(a),sin(a))*r*.085/z*vec2(pr/.5625,pr)*1.5;float e=z-Z(u);ao+=smoothstep(.006,.04,e)*(1.-smoothstep(.1,.28,e));}s*=mix(vec3(1.),vec3(.42,.3,.26),clamp(ao/12.*1.15,0.,1.)*(1.-smoothstep(2.,7.,b/k)));
+vec3 s=texture2D(c,v).rgb;s=min(s,vec3(6.));float w=1.;for(int i=1;i<22;i++){float r=sqrt(float(i)/22.)*11.*k,a=float(i)*2.39996;vec2 u=v+vec2(cos(a),sin(a))*r*px;float q=Z(u),bb=B(q);if(q>z)bb=min(bb,b*1.0);float m=smoothstep(r-1.2,r+1.2,bb);vec3 t=min(texture2D(c,u).rgb,vec3(6.));m*=1.+2.*smoothstep(.9,2.2,dot(t,vec3(.33)));s+=t*m;w+=m;}s/=w;
+float ao=0.;for(int i=0;i<9;i++){float a=float(i)*2.39996+h,r=(float(i)+.6)/9.;vec2 u=v+vec2(cos(a),sin(a))*r*.085/z*vec2(pr/.5625,pr)*1.5;float e=z-Z(u);ao+=smoothstep(.006,.04,e)*(1.-smoothstep(.1,.28,e));}s*=mix(vec3(1.),vec3(.42,.3,.26),clamp(ao/9.*1.15,0.,1.)*(1.-smoothstep(2.,7.,b/k)));
 vec2 q=v-.5;s*=1.-.62*smoothstep(.25,.85,length(q*vec2(.85,1.)));gl_FragColor=vec4(s,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>

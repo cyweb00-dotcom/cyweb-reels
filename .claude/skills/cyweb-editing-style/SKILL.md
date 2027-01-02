@@ -65,7 +65,7 @@ Ready film to copy: `starter-cartoon/` ("My nephew does it!", finished film in `
 
 1. `cp -r starter-cartoon /tmp/film`, change lines, people, places and jokes. Never the nephew story again with other words.
 2. `node peek.js out.jpg 0 1.2 2.4 ...` gives pictures in seconds: look often, also at frame 0.
-3. `make.sh` and `study.py` as above. The render takes some minutes, run it in the background.
+3. `make.sh` and `study.py` as above. The render takes 30 to 60 minutes: run it in the background with a 2 hour limit, and look at `hyperframes snapshot` sheets first so it is needed only once.
 
 ## Learn from new reels
 
